@@ -1,7 +1,7 @@
 Applies to the fsaverage5 surface data and the Destrieux atlas labels in
-public/data/brain/ (mesh/ and atlas/destrieux.*, atlas/lobes.*). These files
+public/data/brain/ (mesh/, atlas/destrieux.*, atlas/lobes.*) and public/images/. These files
 were MODIFIED from the FreeSurfer originals: converted to raw arrays, with
-vertex positions and sulcal depth quantised. See CREDITS.md.
+vertex positions and sulcal depth quantised. See sources/README.md.
 
 All or portions of this licensed product (such portions are the "Software")
 have been obtained under license from The General Hospital Corporation "MGH"
