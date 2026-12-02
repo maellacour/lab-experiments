@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/layout/page-shell";
+import { brainIntro } from "@/content/brain/anatomy";
+import { BrainExperience } from "@/components/brain/brain-experience";
 
-// Placeholder until the viewer lands (Phase 3).
 export const metadata: Metadata = {
-  title: "Your brain, every day",
+  title: brainIntro.title,
+  description: brainIntro.description,
   alternates: { canonical: "/brain" },
+  // Not indexed until v1 is complete.
   robots: { index: false },
 };
 
 export default function BrainPage() {
   return (
-    <PageShell>
-      <section className="py-32 text-center">
-        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          Your brain, every day
-        </h1>
-        <p className="text-muted-foreground mt-3">Coming soon.</p>
-      </section>
-    </PageShell>
+    <main>
+      <BrainExperience />
+    </main>
   );
 }
