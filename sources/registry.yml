@@ -100,7 +100,7 @@
       - {name: white_right.gii.gz, path: nilearn/datasets/data/fsaverage5/white_right.gii.gz}
       - {name: sulc_left.gii.gz, path: nilearn/datasets/data/fsaverage5/sulc_left.gii.gz}
       - {name: sulc_right.gii.gz, path: nilearn/datasets/data/fsaverage5/sulc_right.gii.gz}
-  version: "as shipped in nilearn 0.14.1 (GIfTI conversions); the FreeSurfer release they were converted from is UNVERIFIED"
+  version: "as shipped in nilearn 0.14.1 (GIfTI conversions); same geometry as FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)"
   licence:
     spdx: LicenseRef-FreeSurfer-1.0
     as_stated: "FreeSurfer Software License Agreement (\"Agreement\") Version 1.0 (February 2011)"
@@ -113,8 +113,8 @@
   verified:
     method: fetched
     date: 2026-12-02
-    evidence: "nilearn 0.14.1's bundled description (datasets/description/fsaverage5.rst) says: 'Fsaverage5 standard surface as distributed with Freesurfer'. The FreeSurfer repository at commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261 lists distribution/average/fsaverage5.tar.gz, and its LICENSE.txt Part B grants, for 'the software, and data, if any', 'a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software' with conditions (b) to (d). File hashes are in lock.json and match nilearn's wheel RECORD."
-  notes: "Two things a reviewer should know. (1) nilearn's own description file states 'License: unknown' for fsaverage5; the FreeSurfer licence is applied here because FreeSurfer distributes fsaverage5 under it. (2) The SPDX licence list (data release dated 2026-11-25) has no entry for the FreeSurfer licence, hence the LicenseRef id. Conditions followed: the licence text is shipped with the required MGH notice in front, modified files are marked as modified, and the site says the data is not for clinical use (licence section 4). That nilearn's GIfTI files hold the same geometry as FreeSurfer's fsaverage5 files is UNVERIFIED (not compared in this session)."
+    evidence: "nilearn 0.14.1's bundled description (datasets/description/fsaverage5.rst) says: 'Fsaverage5 standard surface as distributed with Freesurfer'. The FreeSurfer repository at commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261 lists distribution/average/fsaverage5.tar.gz, and its LICENSE.txt Part B grants, for 'the software, and data, if any', 'a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software' with conditions (b) to (d). File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py against the archive downloaded from FreeSurfer's annex (72198617 bytes, sha256 matching the annex key): for pial, inflated and white surfaces of both hemispheres, faces identical and maximum coordinate difference 0.000000 mm; sulcal depth maximum difference 0.000000."
+  notes: "Two things a reviewer should know. (1) nilearn's own description file states 'License: unknown' for fsaverage5; the FreeSurfer licence is applied here because FreeSurfer distributes fsaverage5 under it. (2) The SPDX licence list (data release dated 2026-11-25) has no entry for the FreeSurfer licence, hence the LicenseRef id. Conditions followed: the licence text is shipped with the required MGH notice in front, modified files are marked as modified, and the site says the data is not for clinical use (licence section 4). Which numbered FreeSurfer release nilearn's developers converted the files from was not looked up; the comparison above ties them to the archive in FreeSurfer's repository at the stated commit."
 
 - id: destrieux-2009
   name: Destrieux atlas (aparc.a2009s) on fsaverage5
@@ -128,7 +128,7 @@
         url: https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot
       - name: rh.aparc.a2009s.annot
         url: https://www.nitrc.org/frs/download.php/9342/rh.aparc.a2009s.annot
-  version: "NITRC file ids 9343 (lh) and 9342 (rh); the FreeSurfer release of origin is UNVERIFIED"
+  version: "NITRC file ids 9343 (lh) and 9342 (rh); byte-identical to label/?h.aparc.a2009s.annot in FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)"
   licence:
     spdx: LicenseRef-FreeSurfer-1.0
     as_stated: "FreeSurfer Software License Agreement (\"Agreement\") Version 1.0 (February 2011)"
@@ -141,8 +141,8 @@
   verified:
     method: fetched
     date: 2026-12-02
-    evidence: "nilearn 0.14.1 source (datasets/atlas.py) builds the URLs from 'https://www.nitrc.org/frs/download.php/' and ids {'lh annot': 9343, 'rh annot': 9342}; its bundled description says the parcellation is 'distributed with Freesurfer ... in fsaverage5 standard surface space'. The Crossref abstract of Destrieux et al. 2010 says 'This parcellation is available in the FreeSurfer package.' Licence grant: see the fsaverage5 entry. File hashes are in lock.json."
-  notes: "nilearn's description file states 'License: unknown' for this atlas; the FreeSurfer licence is applied because the atlas is distributed with FreeSurfer. That the NITRC files are byte-identical to the label files inside FreeSurfer's fsaverage5 archive is UNVERIFIED (not compared in this session)."
+    evidence: "nilearn 0.14.1 source (datasets/atlas.py) builds the URLs from 'https://www.nitrc.org/frs/download.php/' and ids {'lh annot': 9343, 'rh annot': 9342}; its bundled description says the parcellation is 'distributed with Freesurfer ... in fsaverage5 standard surface space'. The Crossref abstract of Destrieux et al. 2010 says 'This parcellation is available in the FreeSurfer package.' Licence grant: see the fsaverage5 entry. File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py: both annotation files have the same sha256 as fsaverage5/label/lh.aparc.a2009s.annot and rh.aparc.a2009s.annot inside FreeSurfer's fsaverage5.tar.gz."
+  notes: "nilearn's description file states 'License: unknown' for this atlas; the FreeSurfer licence is applied because the atlas is distributed with FreeSurfer, in the same archive as the surfaces."
 
 - id: yeo2011-7networks
   name: Yeo 2011 7-network parcellation (1000 subjects) on fsaverage5
