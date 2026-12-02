@@ -9,7 +9,7 @@ import {
   brainIntro,
   type AtlasId,
 } from "@/content/brain/anatomy";
-import { activitiesIntro } from "@/content/brain/activities";
+import { activities, activitiesIntro } from "@/content/brain/activities";
 import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames } from "@/content/brain/regions";
 import { ReviewBadge } from "@/components/review-badge";
@@ -46,6 +46,8 @@ const MODES: { id: Mode; label: string }[] = [
 
 // The page opens on the Activities tab with this activity.
 const FIRST_ACTIVITY = "music";
+// Autoplay: time each activity stays on screen before the next one.
+const AUTOPLAY_MS = 7000;
 
 export function BrainExperience() {
   const [mode, setMode] = useState<Mode>("activity");
@@ -59,6 +61,7 @@ export function BrainExperience() {
     id: "default",
     nonce: 0,
   });
+  const [playing, setPlaying] = useState(false);
   const reducedMotion = useReducedMotion();
   const webgl = useWebGL2();
   const { resolvedTheme } = useTheme();
@@ -89,6 +92,21 @@ export function BrainExperience() {
     };
   }, [mode, doc]);
 
+  // Autoplay starts on its own once the brain can render, unless the
+  // visitor prefers reduced motion. It stops for good when they take over.
+  useEffect(() => {
+    if (webgl && !reducedMotion) setPlaying(true);
+  }, [webgl, reducedMotion]);
+
+  useEffect(() => {
+    if (!playing || mode !== "activity") return;
+    const timer = window.setTimeout(() => {
+      const index = activities.findIndex((a) => a.id === activityId);
+      setActivityId(activities[(index + 1) % activities.length].id);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, mode, activityId]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
@@ -103,11 +121,11 @@ export function BrainExperience() {
     setSelected(null);
   };
   const changeMode = (next: Mode) => {
+    setPlaying(false);
     setMode(next);
     if (next === "activity" && !activityId) setActivityId(FIRST_ACTIVITY);
   };
 
-  // The explainer keeps the current activity map on screen.
   // Arrow keys move between tabs (WAI-ARIA tabs pattern).
   const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     const index = MODES.findIndex((m) => m.id === mode);
@@ -127,6 +145,7 @@ export function BrainExperience() {
     document.getElementById(`tab-${MODES[next].id}`)?.focus();
   };
 
+  // The explainer keeps the current activity map on screen.
   const activity =
     mode !== "anatomy"
       ? (doc?.activities.find((a) => a.id === activityId) ?? null)
@@ -257,7 +276,13 @@ export function BrainExperience() {
                 doc={doc}
                 error={docError}
                 selected={activityId}
-                onSelect={setActivityId}
+                onSelect={(id) => {
+                  setPlaying(false);
+                  setActivityId(id);
+                }}
+                playing={playing}
+                onTogglePlay={webgl ? () => setPlaying((p) => !p) : undefined}
+                autoplayMs={AUTOPLAY_MS}
                 onExplain={() => changeMode("explain")}
               />
             )}

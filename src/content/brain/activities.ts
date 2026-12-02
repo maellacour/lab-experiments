@@ -34,6 +34,8 @@ export const activitiesIntro = {
   reviewed: false,
   label: "Activities",
   prompt: "Pick an everyday activity to see where studies report activity.",
+  play: "Play all activities",
+  pause: "Pause",
   reminder:
     "Each map sums up thousands of published brain imaging studies. It shows where activity is often reported for this kind of task, not a scan of one person.",
   queryLabel: "Query sent to NeuroQuery",

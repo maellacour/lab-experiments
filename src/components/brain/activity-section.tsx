@@ -10,6 +10,8 @@ import {
   Languages,
   Mic,
   OctagonX,
+  Pause,
+  Play,
   ScanFace,
   Target,
   Utensils,
@@ -53,12 +55,19 @@ export function ActivitySection({
   selected,
   onSelect,
   onExplain,
+  playing,
+  onTogglePlay,
+  autoplayMs,
 }: {
   doc: ActivitiesDoc | null;
   error: boolean;
   selected: string | null;
   onSelect: (id: string) => void;
   onExplain: () => void;
+  playing: boolean;
+  /** Absent when autoplay is not available (no 3D brain). */
+  onTogglePlay?: () => void;
+  autoplayMs: number;
 }) {
   const copy = activities.find((a) => a.id === selected);
   const data = doc?.activities.find((a) => a.id === selected);
@@ -79,6 +88,35 @@ export function ActivitySection({
           <ReviewBadge reviewed={intro.reviewed} />
         </span>
       </p>
+
+      {onTogglePlay && (
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onTogglePlay}
+            className="border-border/60 hover:bg-muted focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          >
+            {playing ? (
+              <Pause aria-hidden className="size-4" />
+            ) : (
+              <Play aria-hidden className="size-4" />
+            )}
+            {playing ? intro.pause : intro.play}
+          </button>
+          <div
+            aria-hidden
+            className="bg-muted h-1 flex-1 overflow-hidden rounded-full"
+          >
+            {playing && (
+              // Restarts with each activity (key) and fills over one step.
+              <div
+                key={selected}
+                className="bg-primary h-full origin-left rounded-full motion-safe:animate-[autoplay-progress_linear_forwards]"
+                style={{ animationDuration: `${autoplayMs}ms` }}
+              />
+            )}
+          </div>
+        </div>
+      )}
 
       <div
         role="group"
@@ -110,7 +148,12 @@ export function ActivitySection({
       {error && <p className="text-sm">Could not load the activity data.</p>}
 
       {copy && (
-        <section aria-live="polite" className="flex flex-col gap-4">
+        // Silent while autoplay runs, so screen readers are not
+        // interrupted every few seconds.
+        <section
+          aria-live={playing ? "off" : "polite"}
+          className="flex flex-col gap-4"
+        >
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight">
               {copy.name}

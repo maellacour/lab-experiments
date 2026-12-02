@@ -151,3 +151,14 @@
 ::view-transition-old(root) {
   z-index: 1;
 }
+
+/* Brain autoplay: the progress bar under the play button fills once per
+   activity. */
+@keyframes autoplay-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
