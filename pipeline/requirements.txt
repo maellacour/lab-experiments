@@ -1,0 +1,8 @@
+# Direct dependencies of the offline pipeline. Exact versions of everything
+# (including transitive deps) are frozen in requirements.lock.
+nilearn==0.14.1
+nibabel==5.5.0
+numpy==2.5.5
+neuroquery==1.1.0
+matplotlib==3.11.2
+PyYAML==6.0.4
