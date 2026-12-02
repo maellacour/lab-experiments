@@ -50,10 +50,12 @@ export function ActivitySection({
         </span>
       </p>
 
+      {/* Compact picker: one icon per activity. The name of the current one
+          is the heading right below. */}
       <div
         role="group"
         aria-label={intro.label}
-        className="grid grid-cols-2 gap-1.5"
+        className="grid grid-cols-7 gap-1.5"
       >
         {activities.map((a) => {
           const Icon = activityIcons[a.icon];
@@ -62,16 +64,17 @@ export function ActivitySection({
             <button
               key={a.id}
               aria-pressed={active}
+              aria-label={a.name}
+              title={a.name}
               onClick={() => onSelect(a.id)}
               className={cn(
-                "focus-visible:ring-ring flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                "focus-visible:ring-ring grid h-10 place-items-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 active
                   ? "border-primary/50 bg-primary/10 text-foreground"
                   : "border-border/60 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
               )}
             >
-              <Icon aria-hidden className="size-4 shrink-0" />
-              <span className="leading-tight">{a.name}</span>
+              <Icon aria-hidden className="size-4.5" />
             </button>
           );
         })}
