@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Experiment } from "@/content/experiments";
 import { ReviewBadge } from "@/components/review-badge";
 
 // Image-forward card with a gradient scrim, like the portfolio's project cards.
-// The visual is a placeholder glow until the pipeline renders a real preview.
+// The preview picture sits on a soft accent glow.
 export function ExperimentCard({ experiment }: { experiment: Experiment }) {
   return (
     <Link
@@ -12,13 +13,19 @@ export function ExperimentCard({ experiment }: { experiment: Experiment }) {
       className="group border-border/60 bg-card/40 hover:border-primary/40 focus-visible:ring-ring relative flex flex-col overflow-hidden rounded-2xl border transition-colors focus-visible:ring-2 focus-visible:outline-none"
     >
       <div
-        aria-hidden
         className="relative aspect-[16/10] overflow-hidden"
         style={{
           background:
             "radial-gradient(60% 70% at 35% 45%, oklch(0.75 0.17 60 / 0.55), transparent 60%), radial-gradient(55% 65% at 65% 55%, oklch(var(--accent-l) var(--accent-c) var(--accent-h) / 0.6), transparent 65%), oklch(0.12 0.02 280)",
         }}
       >
+        <Image
+          src={experiment.image.src}
+          alt={experiment.image.alt}
+          fill
+          sizes="(min-width: 640px) 36rem, 100vw"
+          className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+        />
         <div className="from-card/90 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
         <span className="bg-background/70 absolute top-3 left-3 rounded-full px-2.5 py-1 font-mono text-[0.7rem] tracking-wide uppercase backdrop-blur">
           {experiment.status}

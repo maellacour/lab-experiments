@@ -6,6 +6,8 @@ export type Experiment = Reviewable & {
   description: string;
   tags: string[];
   status: "live" | "in progress";
+  /** Preview picture in public/, transparent background. */
+  image: { src: string; alt: string };
 };
 
 // One card per experiment on the Lab index, in display order.
@@ -17,6 +19,10 @@ export const experiments: Experiment[] = [
     description:
       "A 3D brain you can turn and explore. Pick an everyday activity, like reading or listening to music, and see which areas thousands of published studies link to it.",
     tags: ["Neuroscience", "3D", "Meta-analysis"],
-    status: "in progress",
+    status: "live",
+    image: {
+      src: "/images/brain-music.png",
+      alt: "A brain seen from the left, with the hearing areas glowing for listening to music.",
+    },
   },
 ];
