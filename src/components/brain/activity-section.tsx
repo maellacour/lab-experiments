@@ -2,7 +2,6 @@ import {
   BookOpen,
   Calculator,
   Compass,
-  Cookie,
   Ear,
   EighthNotes,
   Hand,
@@ -13,6 +12,7 @@ import {
   OctagonX,
   ScanFace,
   Target,
+  Utensils,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -40,7 +40,7 @@ const icons: Record<ActivityIcon, LucideIcon> = {
   compass: Compass,
   calculator: Calculator,
   stop: OctagonX,
-  cookie: Cookie,
+  utensils: Utensils,
   languages: Languages,
 };
 

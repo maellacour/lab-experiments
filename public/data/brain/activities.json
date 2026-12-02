@@ -1227,86 +1227,84 @@
       }
     },
     {
-      "id": "food",
-      "query": "food reward craving",
+      "id": "taste",
+      "query": "taste",
       "recognisedTerms": [
-        "reward",
-        "craving",
-        "food"
+        "taste"
       ],
       "relatedTerms": [
-        "reward",
         "insula",
-        "striatum",
-        "visual",
-        "parahippocampal",
-        "ofc",
-        "prefrontal",
-        "somatosensory"
+        "thalamus",
+        "orbitofrontal",
+        "reward",
+        "amygdala",
+        "putamen",
+        "frontal",
+        "striatum"
       ],
-      "peakZ": 11.81,
-      "coverage": 0.009,
+      "peakZ": 20.04,
+      "coverage": 0.073,
       "topRegions": [
         {
+          "hemi": "left",
+          "key": "S_circular_insula_sup",
+          "lobe": "insula",
+          "share": 0.174
+        },
+        {
           "hemi": "right",
-          "key": "G_subcallosal",
-          "lobe": "cingulate",
-          "share": 0.163
+          "key": "S_circular_insula_sup",
+          "lobe": "insula",
+          "share": 0.145
+        },
+        {
+          "hemi": "right",
+          "key": "Lat_Fis-post",
+          "lobe": "temporal",
+          "share": 0.086
         },
         {
           "hemi": "left",
-          "key": "S_orbital_med-olfact",
-          "lobe": "frontal",
-          "share": 0.162
+          "key": "S_circular_insula_inf",
+          "lobe": "insula",
+          "share": 0.081
         },
         {
           "hemi": "right",
-          "key": "S_orbital_med-olfact",
-          "lobe": "frontal",
-          "share": 0.151
-        },
-        {
-          "hemi": "right",
-          "key": "G_and_S_cingul-Ant",
-          "lobe": "cingulate",
-          "share": 0.12
+          "key": "G_Ins_lg_and_S_cent_ins",
+          "lobe": "insula",
+          "share": 0.063
         },
         {
           "hemi": "left",
-          "key": "G_subcallosal",
-          "lobe": "cingulate",
-          "share": 0.112
-        },
-        {
-          "hemi": "right",
-          "key": "G_rectus",
-          "lobe": "frontal",
-          "share": 0.053
+          "key": "G_insular_short",
+          "lobe": "insula",
+          "share": 0.057
         }
       ],
       "networks": [
         {
-          "key": "limbic",
-          "share": 0.713
-        },
-        {
-          "key": "default",
-          "share": 0.172
-        },
-        {
-          "key": "frontoparietal",
-          "share": 0.106
-        },
-        {
           "key": "ventral-attention",
-          "share": 0.01
-        },
-        {
-          "key": "visual",
-          "share": 0.0
+          "share": 0.559
         },
         {
           "key": "somatomotor",
+          "share": 0.366
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.054
+        },
+        {
+          "key": "default",
+          "share": 0.017
+        },
+        {
+          "key": "limbic",
+          "share": 0.004
+        },
+        {
+          "key": "visual",
           "share": 0.0
         },
         {
@@ -1315,12 +1313,12 @@
         }
       ],
       "left": {
-        "file": "activity/food.left.u8.bin",
+        "file": "activity/taste.left.u8.bin",
         "dtype": "uint8",
         "length": 10242
       },
       "right": {
-        "file": "activity/food.right.u8.bin",
+        "file": "activity/taste.right.u8.bin",
         "dtype": "uint8",
         "length": 10242
       }

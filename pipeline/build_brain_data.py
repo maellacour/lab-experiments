@@ -319,6 +319,10 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
     fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
     model = load_neuroquery()
 
+    # Start from an empty folder so removed activities leave no stale files.
+    for stale in (OUT / "activity").glob("*.bin"):
+        stale.unlink()
+
     destrieux_keys, destrieux_maps = atlas_raw["destrieux"]
     not_cortex = {"Unknown", "Medial_wall"}
     non_cortex_ids = [destrieux_keys.index(k) for k in not_cortex]

@@ -18,7 +18,7 @@ export type ActivityIcon =
   | "compass"
   | "calculator"
   | "stop"
-  | "cookie"
+  | "utensils"
   | "languages";
 
 export type ActivityCopy = Reviewable & {
@@ -146,12 +146,11 @@ export const activities: ActivityCopy[] = [
   },
   {
     reviewed: false,
-    id: "food",
-    name: "Craving food",
-    icon: "cookie",
+    id: "taste",
+    name: "Tasting food",
+    icon: "utensils",
     summary:
-      "On the cortex, food reward shows up on the underside of the frontal lobe, an area linked to how much we value things.",
-    note: "Most of the activity for food reward is in deep structures, like the striatum, which this surface does not show. That is why this map looks almost empty.",
+      "Taste first reaches the cortex in the insula and the nearby frontal operculum, hidden inside the deep fold on each side of the brain.",
   },
   {
     reviewed: false,

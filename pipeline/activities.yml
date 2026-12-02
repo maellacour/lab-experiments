@@ -33,7 +33,7 @@ activities:
     query: mental calculation
   - id: inhibition
     query: response inhibition
-  - id: food
-    query: food reward craving
+  - id: taste
+    query: taste
   - id: languages
     query: bilingual language switching
