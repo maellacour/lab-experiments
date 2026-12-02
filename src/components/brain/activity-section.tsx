@@ -4,9 +4,13 @@ import { networks } from "@/content/brain/anatomy";
 import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames, lobeNames } from "@/content/brain/regions";
 import type { ActivitiesDoc } from "@/lib/brain/activities";
+import { authorsShort, references } from "@/lib/brain/references";
 import { cn } from "@/lib/utils";
 import { activityIcons } from "./activity-icons";
 import { ColorScale } from "./color-scale";
+import { Sources } from "./sources";
+
+const neuroquery = references["dockes2020neuroquery"];
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
@@ -28,7 +32,7 @@ export function ActivitySection({
   onExplain: () => void;
   playing: boolean;
 }) {
-  const copy = activities.find((a) => a.id === selected);
+  const copy = activities.find((a) => a.key === selected);
   const data = doc?.activities.find((a) => a.id === selected);
   const intro = activitiesIntro;
 
@@ -38,7 +42,7 @@ export function ActivitySection({
       <p className="text-muted-foreground flex gap-2 text-xs text-pretty">
         <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
         <span>
-          {intro.reminder}{" "}
+          {intro.reminder.text}{" "}
           <button
             onClick={onExplain}
             className="text-foreground focus-visible:ring-ring rounded font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
@@ -57,14 +61,14 @@ export function ActivitySection({
       >
         {activities.map((a) => {
           const Icon = activityIcons[a.icon];
-          const active = a.id === selected;
+          const active = a.key === selected;
           return (
             <button
-              key={a.id}
+              key={a.key}
               aria-pressed={active}
               aria-label={a.name}
               title={a.name}
-              onClick={() => onSelect(a.id)}
+              onClick={() => onSelect(a.key)}
               className={cn(
                 "focus-visible:ring-ring grid h-10 place-items-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 active
@@ -91,12 +95,15 @@ export function ActivitySection({
             <h2 className="font-display text-xl font-bold tracking-tight">
               {copy.name}
             </h2>
-            <p className="mt-2 text-pretty">{copy.summary}</p>
-            {copy.note && (
+            <p className="mt-2 text-pretty">{copy.text}</p>
+            {copy.aside && (
               <p className="border-border/60 bg-muted/40 mt-3 rounded-xl border px-3 py-2 text-sm text-pretty">
-                {copy.note}
+                {copy.aside.text}
               </p>
             )}
+            <div className="mt-3">
+              <Sources claims={[copy, copy.aside, intro.reminder]} />
+            </div>
           </div>
 
           {doc && data && (
@@ -178,6 +185,16 @@ export function ActivitySection({
                 </div>
                 <div>
                   <p className="text-muted-foreground text-xs">
+                    {intro.modelLabel}
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm">
+                    {doc.model.name} {doc.model.version} ·{" "}
+                    {doc.model.corpusStudies.toLocaleString("en")}{" "}
+                    {intro.studies}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground text-xs">
                     {intro.termsLabel}
                   </p>
                   <ul className="mt-1.5 flex flex-wrap gap-1.5">
@@ -194,10 +211,11 @@ export function ActivitySection({
                 <ColorScale doc={doc} />
                 <p className="text-muted-foreground text-xs text-pretty">
                   <a
-                    href={doc.model.paper}
+                    href={neuroquery.url}
                     className="hover:text-foreground underline underline-offset-4"
                   >
-                    {intro.source}
+                    {intro.source} ({authorsShort(neuroquery)},{" "}
+                    {neuroquery.container} {neuroquery.year})
                   </a>{" "}
                   {intro.scaleNote}
                 </p>

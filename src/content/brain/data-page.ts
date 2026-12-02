@@ -1,0 +1,45 @@
+// Labels for /brain/data ("About the data"). The facts on that page are not
+// typed here: they are read at build time from sources/registry.yml,
+// sources/references.json, sources/derived.json and the pipeline outputs.
+export const dataPage = {
+  eyebrow: "Your brain, every day",
+  title: "About the data",
+  intro:
+    "Everything the brain page shows comes from open scientific sources. This page lists them, explains how the maps are made, and says how to check it all yourself.",
+  back: "Back to the brain",
+  sourcesTitle: "Where it comes from",
+  usedFor: "Used for",
+  from: "From",
+  version: "Version",
+  licence: "Licence",
+  asStated: "as the source states it",
+  shipped: "Derived files are shipped on this site",
+  notShipped: "Used to build the data, not shipped",
+  stepsTitle: "How the maps are made",
+  model: "Model",
+  trainedOn: "trained on",
+  studies: "published studies",
+  queriesTitle: "The exact queries",
+  queriesIntro:
+    "Each map is the model's answer to a short text. These are the texts, word for word.",
+  activity: "Activity",
+  query: "Query sent to NeuroQuery",
+  readTitle: "How to read these maps",
+  checkTitle: "Check it yourself",
+  checkIntro:
+    "The sources folder of the repository holds the registry of sources, the checksum of every input file, the recipe of every file on this site, the bibliography and a script that verifies all of it.",
+  folderLink: "Open the sources folder on GitHub",
+  builtFrom: "Data built from pipeline code at commit",
+  uncommitted: "(built with uncommitted changes)",
+  inputs: "input files locked by checksum",
+  outputs: "files shipped, each with its recipe",
+  reviewTitle: "Review status of the texts",
+  reviewIntro:
+    "Each text on the brain page points to the publications it relies on. Checking every text against its sources is in progress; this is the current state.",
+  approved: "approved",
+  needsReview: "awaiting review",
+  needsSource: "without a source",
+  notClinical: "The brain data is for education. It is not for clinical use.",
+  referencesTitle: "References",
+  reportError: "Found a mistake? Open an issue on GitHub",
+};

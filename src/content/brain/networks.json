@@ -1,0 +1,116 @@
+{
+  "id": "yeo7",
+  "label": "Networks",
+  "credit": "Yeo et al., 2011, 7-network parcellation.",
+  "intro": {
+    "id": "networks-intro",
+    "text": "Seven networks found in resting brain scans of 1,000 people. Areas in the same network tend to be active together, even at rest. Some networks stay within the sensory and motor areas; others link distant parts of the cortex.",
+    "refs": ["yeo2011networks"],
+    "status": "needs-review",
+    "reviewed_by": null,
+    "reviewed_on": null,
+    "note": "'Seven' and the network names come from the data release (sources/registry.yml, yeo2011-7networks); the rest from the paper's abstract."
+  },
+  "regions": [
+    {
+      "key": "visual",
+      "name": "Visual network",
+      "color": "#CC79A7",
+      "examples": ["Watching a film"],
+      "id": "network-visual",
+      "text": "The visual areas of the cortex. In this map it covers most of the occipital lobe, at the back of the brain.",
+      "refs": ["yeo2011networks", "grillspector2004visual"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "88% of this network's vertices are in the occipital lobe. Numbers from the site's own files: run `python sources/atlas_facts.py`."
+    },
+    {
+      "key": "somatomotor",
+      "name": "Somatomotor network",
+      "color": "#56B4E9",
+      "examples": ["Typing a message", "Feeling a tap on your shoulder"],
+      "id": "network-somatomotor",
+      "text": "A strip on either side of the central sulcus, where electrical stimulation produces movements in front and sensations of touch behind. In this map it also covers the upper temporal lobe, where this site's maps for music and speech fall.",
+      "refs": [
+        "yeo2011networks",
+        "roux2020motor",
+        "roux2018somatosensory",
+        "dockes2020neuroquery"
+      ],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "91% of the precentral gyrus, central sulcus and postcentral gyrus vertices, and 100% of the transverse temporal (Heschl's) gyrus vertices, carry this label. Numbers from the site's own files: run `python sources/atlas_facts.py`. The music map has 64% of its activation in this network (public/data/brain/activities.json)."
+    },
+    {
+      "key": "dorsal-attention",
+      "name": "Dorsal attention network",
+      "color": "#009E73",
+      "examples": ["Looking for your keys"],
+      "id": "network-dorsal-attention",
+      "text": "Linked to directing attention on purpose: getting ready to pick out what you are looking for.",
+      "refs": ["corbetta2002attention", "yeo2011networks"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "The function comes from the cited review of a system with this name; that the network of this map is the same system is suggested by its name and not checked."
+    },
+    {
+      "key": "ventral-attention",
+      "name": "Salience / ventral attention network",
+      "color": "#0072B2",
+      "examples": ["Turning toward a sudden noise"],
+      "id": "network-ventral-attention",
+      "text": "Linked to detecting things that matter when they appear, especially unexpected ones, and turning attention toward them.",
+      "refs": ["corbetta2002attention", "uddin2014salience", "yeo2011networks"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "The function comes from the cited review of a system with this name; that the network of this map is the same system is suggested by its name and not checked."
+    },
+    {
+      "key": "limbic",
+      "name": "Limbic network",
+      "color": "#F0E442",
+      "examples": [],
+      "id": "network-limbic",
+      "text": "Covers the underside of the frontal lobe and the front and underside of the temporal lobe. Brain scans lose part of their signal in these areas, so this network is harder to measure.",
+      "refs": ["ojemann1997susceptibility", "yeo2011networks"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "Location: 54% of its vertices are in the temporal lobe (temporal pole, parahippocampal and inferior temporal gyri) and 39% in the frontal lobe (orbital gyri, gyrus rectus). Numbers from the site's own files: run `python sources/atlas_facts.py`. 'Harder to measure' is the drafter's reading of the signal loss reported by Ojemann et al."
+    },
+    {
+      "key": "frontoparietal",
+      "name": "Control network",
+      "color": "#E69F00",
+      "examples": ["Deciding what to do next"],
+      "id": "network-frontoparietal",
+      "text": "Linked to cognitive control and decision-making: guiding what you do according to your goals.",
+      "refs": [
+        "vincent2008frontoparietal",
+        "miller2001prefrontal",
+        "yeo2011networks"
+      ],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "Vincent et al. describe a 'frontoparietal control system'; the data release names this network 'Control'. That they are the same network is not checked."
+    },
+    {
+      "key": "default",
+      "name": "Default network",
+      "color": "#D55E00",
+      "examples": ["Daydreaming", "Imagining tomorrow"],
+      "id": "network-default",
+      "text": "Most active when you are not focused on the outside world: recalling your own past, imagining the future, or thinking about what other people think.",
+      "refs": ["buckner2008default", "yeo2011networks"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "The function comes from the cited review of a system with this name; that the network of this map is the same system is suggested by its name and not checked."
+    }
+  ]
+}

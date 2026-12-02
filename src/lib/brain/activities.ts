@@ -25,7 +25,7 @@ export type ActivityData = {
 
 export type ActivitiesDoc = {
   pipelineVersion: string;
-  model: { name: string; version: string; data: string; paper: string };
+  model: { name: string; version: string; data: string; corpusStudies: number };
   projection: string;
   normalisation: { zMin: number; zMax: number; rule: string };
   colormap: { name: string; range: [number, number]; stops: string[] };

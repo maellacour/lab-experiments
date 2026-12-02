@@ -89,7 +89,7 @@ export function NowShowing({
       {transport.playing && content.kind === "activity" && (
         // Restarts with each activity (key) and fills over one step.
         <div
-          key={content.copy.id}
+          key={content.copy.key}
           className="bg-primary h-full origin-left rounded-full motion-safe:animate-[autoplay-progress_linear_forwards]"
           style={{ animationDuration: `${transport.durationMs}ms` }}
         />

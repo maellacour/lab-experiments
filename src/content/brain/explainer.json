@@ -1,0 +1,65 @@
+{
+  "sections": [
+    {
+      "title": "Thousands of studies, not one brain",
+      "id": "explainer-meta-analysis",
+      "text": "Each activity map comes from NeuroQuery, a tool built from 13,459 published brain imaging studies. Given a text, it predicts where studies report activity. It is a summary of the scientific literature, not a scan of you or of anyone in particular.",
+      "refs": ["dockes2020neuroquery"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "13,459 is in the paper's abstract, in the model's README and is the number of rows counted by the pipeline in the model's corpus file (activities.json, model.corpusStudies)."
+    },
+    {
+      "title": "One area, many jobs",
+      "id": "explainer-reverse-inference",
+      "text": "A highlighted area is not “the music area” or “the pain area”. Brain areas take part in many functions. Concluding from an active area that a particular mental process was at work is called reverse inference. It is not a valid deduction, and it is weakest when the area responds to many different things.",
+      "refs": ["poldrack2006reverse", "price2012language"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "title": "Grey does not mean switched off",
+      "id": "explainer-relative",
+      "text": "Brain imaging maps changes in activity between situations. A grey area is not switched off: the brain's ongoing activity never stops, and it probably makes up most of what the brain does.",
+      "refs": ["raichle2006brainwork"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "title": "Only the outer layer is shown",
+      "id": "explainer-surface-only",
+      "text": "This 3D model shows the cortex, the folded outer layer of the brain. Deep structures, like the hippocampus, essential for memory, or the striatum, part of the reward circuit, are not on this surface, so activity there does not appear here.",
+      "refs": ["fischl1999inflation", "squire2004mtl", "haber2009reward"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "title": "How the colours are set",
+      "id": "explainer-colours",
+      "text": "Every map uses the same rule. Only areas with a z-score of 3.1 or more are coloured, and the colour is at its brightest from z = 8. Maps are never rescaled one by one, so a faint map really is weaker than a bright one.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": [
+        "pipeline/build_brain_data.py",
+        "public/data/brain/activities.json"
+      ]
+    },
+    {
+      "title": "An average brain",
+      "id": "explainer-average-brain",
+      "text": "The brain shape is FreeSurfer's fsaverage, an average built from many people's brain scans. The inflated view smooths out the folds, so activity hidden inside the grooves becomes visible.",
+      "refs": ["fischl1999average", "fischl1999inflation"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "nilearn's description of fsaverage5 cites 'Fischl1999' without saying which of the two 1999 papers; both are given."
+    }
+  ]
+}

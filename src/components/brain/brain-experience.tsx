@@ -106,9 +106,9 @@ export function BrainExperience() {
   const goTo = (id: ViewId) => setView((v) => ({ id, nonce: v.nonce + 1 }));
   const stepActivity = (delta: number) =>
     setActivityId((id) => {
-      const index = activities.findIndex((a) => a.id === id);
+      const index = activities.findIndex((a) => a.key === id);
       const count = activities.length;
-      return activities[(index + delta + count) % count].id;
+      return activities[(index + delta + count) % count].key;
     });
 
   // Autoplay starts on its own once the brain can render, unless the
@@ -195,7 +195,7 @@ export function BrainExperience() {
       ? { kind: "anatomy", layer: currentLayer.label, region }
       : {
           kind: "activity",
-          copy: activities.find((a) => a.id === activityId)!,
+          copy: activities.find((a) => a.key === activityId)!,
           query: activity?.query,
           doc,
         };

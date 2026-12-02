@@ -1,6 +1,12 @@
+import Link from "next/link";
 import { X } from "lucide-react";
-import { anatomyLayers, type AtlasId } from "@/content/brain/anatomy";
+import {
+  anatomyLayers,
+  brainIntro,
+  type AtlasId,
+} from "@/content/brain/anatomy";
 import { cn } from "@/lib/utils";
+import { Sources } from "./sources";
 
 export function AnatomySection({
   layer,
@@ -56,20 +62,30 @@ export function AnatomySection({
           <h2 className="font-display pr-8 text-xl font-bold tracking-tight">
             {region.name}
           </h2>
-          <p className="mt-2 text-pretty">{region.summary}</p>
-          <h3 className="text-muted-foreground mt-3 font-mono text-xs tracking-wider uppercase">
-            For example
-          </h3>
-          <ul className="mt-1 list-disc space-y-0.5 pl-5">
-            {region.examples.map((ex) => (
-              <li key={ex}>{ex}</li>
-            ))}
-          </ul>
+          <p className="mt-2 text-pretty">{region.text}</p>
+          {region.examples.length > 0 && (
+            <>
+              <h3 className="text-muted-foreground mt-3 font-mono text-xs tracking-wider uppercase">
+                For example
+              </h3>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                {region.examples.map((ex) => (
+                  <li key={ex}>{ex}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <div className="mt-3">
+            <Sources claims={[region]} />
+          </div>
         </section>
       ) : (
-        <p className="text-muted-foreground text-sm text-pretty">
-          {current.intro}
-        </p>
+        <div className="flex flex-col gap-2">
+          <p className="text-muted-foreground text-sm text-pretty">
+            {current.intro.text}
+          </p>
+          <Sources claims={[current.intro]} />
+        </div>
       )}
 
       <ul className="flex flex-col gap-1" aria-label={current.label}>
@@ -97,13 +113,13 @@ export function AnatomySection({
       </ul>
 
       <p className="text-muted-foreground border-border/60 border-t pt-4 text-xs text-pretty">
-        {current.source} Brain surface: FreeSurfer fsaverage5.{" "}
-        <a
-          href="https://github.com/maellacour/lab-experiments/blob/main/CREDITS.md"
+        {current.credit} Brain surface: FreeSurfer fsaverage5.{" "}
+        <Link
+          href="/brain/data"
           className="hover:text-foreground underline underline-offset-4"
         >
-          Credits
-        </a>
+          {brainIntro.aboutData}
+        </Link>
       </p>
     </div>
   );
