@@ -24,6 +24,9 @@ each sentence.
 | `schema/` | JSON Schemas for the files above and for the site's texts | hand |
 | `verify.py` | Runs every check below | hand |
 | `atlas_facts.py` | Prints the atlas overlap numbers that some texts quote | hand |
+| `check_freesurfer_origin.py` | Compares the surfaces and Destrieux labels we use with FreeSurfer's own fsaverage5 archive | hand |
+| `check_neuroquery_origin.py` | Compares the model archive we use with the copy the neuroquery package downloads from OSF | hand |
+| `fetch_references.py`, `render_readme.py` | Build the bibliography and the generated parts of this README | hand |
 
 The site's texts live in `src/content/brain/*.json`. Each factual text there
 has an `id`, a list of `refs` (keys of `references.bib`) and a review
@@ -76,7 +79,7 @@ comparison):
 - **Shipped on the site (as derived files):** yes
 - **Cite:** Dockès et al. (2020). NeuroQuery, comprehensive meta-analysis of human brain mapping. *eLife* [doi:10.7554/elife.53385](https://doi.org/10.7554/elife.53385)
 - **Checked:** 2026-12-02 (fetched). LICENSE at the pinned commit read through the GitHub API (first line 'BSD 3-Clause License'; the API reports spdx_id BSD-3-Clause). neuroquery_model/README.md at the same commit gives the training corpus size: 'n : number of studies in the training corpus = 13459'. The archive's sha256 is in lock.json.
-- **Notes:** The neuroquery package's own downloader points to https://osf.io/598tj/download, which returned HTTP 500 on 2026-12-02, so the pipeline takes neuroquery_model.zip from the authors' GitHub data repository instead. That the two archives are identical is UNVERIFIED: when OSF works again, download https://osf.io/598tj/download and compare its sha256 with lock.json. The licence covers the model files; the maps we ship are outputs computed from them, and no separate statement about outputs was found.
+- **Notes:** The neuroquery package's own downloader points to https://osf.io/598tj/download, which returned HTTP 500 earlier on 2026-12-02, so the pipeline takes neuroquery_model.zip from the authors' GitHub data repository instead. Later the same day OSF answered again and sources/check_neuroquery_origin.py compared the two: 14 files in each, all with identical sha256. The licence covers the model files; the maps we ship are outputs computed from them, and no separate statement about outputs was found.
 
 ### neuroquery (Python package)
 
@@ -106,25 +109,25 @@ comparison):
 - **Id:** `fsaverage5` (mesh)
 - **Used for:** The 3D brain: folded (pial) and inflated surfaces, the sulcal depth shading, and the white surface used when sampling volumes.
 - **From:** FreeSurfer, Laboratory for Computational Neuroimaging, Martinos Center for Biomedical Imaging; licensor: The General Hospital Corporation (MGH). <https://github.com/freesurfer/freesurfer>
-- **Version:** as shipped in nilearn 0.14.1 (GIfTI conversions); the FreeSurfer release they were converted from is UNVERIFIED
+- **Version:** as shipped in nilearn 0.14.1 (GIfTI conversions); same geometry as FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)
 - **Licence:** `LicenseRef-FreeSurfer-1.0`, text in [LICENSES/FreeSurfer-1.0.txt](LICENSES/FreeSurfer-1.0.txt). As stated by the source: “FreeSurfer Software License Agreement ("Agreement") Version 1.0 (February 2011)”
 - **Shipped on the site (as derived files):** yes
 - **Cite:** Fischl et al. (1999). High-resolution intersubject averaging and a coordinate system for the cortical surface. *Human Brain Mapping* [doi:10.1002/(sici)1097-0193(1999)8:4<272::aid-hbm10>3.0.co;2-4](https://doi.org/10.1002/(sici)1097-0193(1999)8:4<272::aid-hbm10>3.0.co;2-4)
 - **Cite:** Fischl et al. (1999). Cortical Surface-Based Analysis. *NeuroImage* [doi:10.1006/nimg.1998.0396](https://doi.org/10.1006/nimg.1998.0396)
-- **Checked:** 2026-12-02 (fetched). nilearn 0.14.1's bundled description (datasets/description/fsaverage5.rst) says: 'Fsaverage5 standard surface as distributed with Freesurfer'. The FreeSurfer repository at commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261 lists distribution/average/fsaverage5.tar.gz, and its LICENSE.txt Part B grants, for 'the software, and data, if any', 'a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software' with conditions (b) to (d). File hashes are in lock.json and match nilearn's wheel RECORD.
-- **Notes:** Two things a reviewer should know. (1) nilearn's own description file states 'License: unknown' for fsaverage5; the FreeSurfer licence is applied here because FreeSurfer distributes fsaverage5 under it. (2) The SPDX licence list (data release dated 2026-11-25) has no entry for the FreeSurfer licence, hence the LicenseRef id. Conditions followed: the licence text is shipped with the required MGH notice in front, modified files are marked as modified, and the site says the data is not for clinical use (licence section 4). That nilearn's GIfTI files hold the same geometry as FreeSurfer's fsaverage5 files is UNVERIFIED (not compared in this session).
+- **Checked:** 2026-12-02 (fetched). nilearn 0.14.1's bundled description (datasets/description/fsaverage5.rst) says: 'Fsaverage5 standard surface as distributed with Freesurfer'. The FreeSurfer repository at commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261 lists distribution/average/fsaverage5.tar.gz, and its LICENSE.txt Part B grants, for 'the software, and data, if any', 'a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software' with conditions (b) to (d). File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py against the archive downloaded from FreeSurfer's annex (72198617 bytes, sha256 matching the annex key): for pial, inflated and white surfaces of both hemispheres, faces identical and maximum coordinate difference 0.000000 mm; sulcal depth maximum difference 0.000000.
+- **Notes:** Two things a reviewer should know. (1) nilearn's own description file states 'License: unknown' for fsaverage5; the FreeSurfer licence is applied here because FreeSurfer distributes fsaverage5 under it. (2) The SPDX licence list (data release dated 2026-11-25) has no entry for the FreeSurfer licence, hence the LicenseRef id. Conditions followed: the licence text is shipped with the required MGH notice in front, modified files are marked as modified, and the site says the data is not for clinical use (licence section 4). Which numbered FreeSurfer release nilearn's developers converted the files from was not looked up; the comparison above ties them to the archive in FreeSurfer's repository at the stated commit.
 
 ### Destrieux atlas (aparc.a2009s) on fsaverage5
 
 - **Id:** `destrieux-2009` (atlas)
 - **Used for:** Fine anatomical labels: region names on hover, the 'where the map falls' lists, the lobes layer (grouped with pipeline/lobes.yml) and the medial-wall mask.
 - **From:** FreeSurfer (files hosted on NITRC; URLs taken from nilearn 0.14.1's fetch_atlas_surf_destrieux). <https://github.com/freesurfer/freesurfer>
-- **Version:** NITRC file ids 9343 (lh) and 9342 (rh); the FreeSurfer release of origin is UNVERIFIED
+- **Version:** NITRC file ids 9343 (lh) and 9342 (rh); byte-identical to label/?h.aparc.a2009s.annot in FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)
 - **Licence:** `LicenseRef-FreeSurfer-1.0`, text in [LICENSES/FreeSurfer-1.0.txt](LICENSES/FreeSurfer-1.0.txt). As stated by the source: “FreeSurfer Software License Agreement ("Agreement") Version 1.0 (February 2011)”
 - **Shipped on the site (as derived files):** yes
 - **Cite:** Destrieux et al. (2010). Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature. *NeuroImage* [doi:10.1016/j.neuroimage.2010.06.010](https://doi.org/10.1016/j.neuroimage.2010.06.010)
-- **Checked:** 2026-12-02 (fetched). nilearn 0.14.1 source (datasets/atlas.py) builds the URLs from 'https://www.nitrc.org/frs/download.php/' and ids {'lh annot': 9343, 'rh annot': 9342}; its bundled description says the parcellation is 'distributed with Freesurfer ... in fsaverage5 standard surface space'. The Crossref abstract of Destrieux et al. 2010 says 'This parcellation is available in the FreeSurfer package.' Licence grant: see the fsaverage5 entry. File hashes are in lock.json.
-- **Notes:** nilearn's description file states 'License: unknown' for this atlas; the FreeSurfer licence is applied because the atlas is distributed with FreeSurfer. That the NITRC files are byte-identical to the label files inside FreeSurfer's fsaverage5 archive is UNVERIFIED (not compared in this session).
+- **Checked:** 2026-12-02 (fetched). nilearn 0.14.1 source (datasets/atlas.py) builds the URLs from 'https://www.nitrc.org/frs/download.php/' and ids {'lh annot': 9343, 'rh annot': 9342}; its bundled description says the parcellation is 'distributed with Freesurfer ... in fsaverage5 standard surface space'. The Crossref abstract of Destrieux et al. 2010 says 'This parcellation is available in the FreeSurfer package.' Licence grant: see the fsaverage5 entry. File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py: both annotation files have the same sha256 as fsaverage5/label/lh.aparc.a2009s.annot and rh.aparc.a2009s.annot inside FreeSurfer's fsaverage5.tar.gz.
+- **Notes:** nilearn's description file states 'License: unknown' for this atlas; the FreeSurfer licence is applied because the atlas is distributed with FreeSurfer, in the same archive as the surfaces.
 
 ### Yeo 2011 7-network parcellation (1000 subjects) on fsaverage5
 
@@ -153,7 +156,7 @@ comparison):
 ## Current build
 
 <!-- BEGIN GENERATED outputs -->
-- **Pipeline code:** commit `6d42086da2d5938e2e1c49d96ad522a071a8ead4`
+- **Pipeline code:** commit `b53331dc05ec2741a9af99b0f723dc547710b816`
 - **Environment:** Python 3.14.7, nilearn 0.14.1, neuroquery 1.1.0, nibabel 5.5.0, numpy 2.5.5, scipy 1.18.1, scikit-learn 1.9.1, pandas 3.1.2, matplotlib 3.11.2, pillow 13.0.0, PyYAML 6.0.4
 - **Input files locked:** 13 (see `lock.json`)
 - **Output files:** 44 (see `derived.json`): 28 × activity-map, 1 × activity-summary, 2 × atlas-destrieux, 2 × atlas-lobes, 2 × atlas-yeo7, 1 × manifest, 1 × mesh-faces, 4 × mesh-positions, 2 × mesh-sulcal-depth, 1 × static-image

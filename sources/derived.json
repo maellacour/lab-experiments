@@ -27,7 +27,7 @@
     }
   },
   "built_from": {
-    "commit": "6d42086da2d5938e2e1c49d96ad522a071a8ead4",
+    "commit": "b53331dc05ec2741a9af99b0f723dc547710b816",
     "dirty": false,
     "paths": [
       "pipeline",

@@ -129,7 +129,7 @@ def http(url: str, method: str = "GET", accept: str | None = None, follow: bool 
     request = urllib.request.Request(url, headers=headers, method=method)
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(_NoRedirect)
     try:
-        with opener.open(request, timeout=60) as response:
+        with opener.open(request, timeout=30) as response:
             return response.status, response.read() if method == "GET" else b""
     except urllib.error.HTTPError as error:
         return error.code, b""
@@ -457,16 +457,21 @@ def main() -> int:
     references = load_json(HERE / "references.json")
 
     report = Report()
-    check_schemas(report, registry, lock, derived, references)
-    check_integrity(report, derived, args.strict)
-    check_lineage(report, registry, lock, derived)
-    check_references(report, registry, references, args.offline)
-    check_links(report, registry, args.offline)
-    check_licences(report, registry, args.strict)
-    check_content(report, args.strict)
-    check_readme(report)
+    steps = [
+        ("schemas", lambda: check_schemas(report, registry, lock, derived, references)),
+        ("integrity", lambda: check_integrity(report, derived, args.strict)),
+        ("lineage", lambda: check_lineage(report, registry, lock, derived)),
+        ("references", lambda: check_references(report, registry, references, args.offline)),
+        ("links", lambda: check_links(report, registry, args.offline)),
+        ("licences", lambda: check_licences(report, registry, args.strict)),
+        ("content", lambda: check_content(report, args.strict)),
+        ("readme", lambda: check_readme(report)),
+    ]
     if args.rebuild:
-        check_rebuild(report, derived)
+        steps.append(("rebuild", lambda: check_rebuild(report, derived)))
+    for name, run in steps:
+        print(f"checking {name} ...", flush=True)
+        run()
     return 0 if report.print_summary() else 1
 
 
