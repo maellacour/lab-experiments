@@ -607,6 +607,64 @@ def make_plots(manifest: dict, mesh_raw: dict, atlas_raw: dict) -> None:
 # --------------------------------------------------------------------------
 
 
+def make_images(manifest: dict, activity_raw: dict) -> None:
+    """Static brain picture for the site: no-WebGL fallback, share images and
+    the Lab index card. Left hemisphere, folded, with the music map."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from nilearn import plotting
+
+    images = ROOT.parent / "public" / "images"
+    images.mkdir(parents=True, exist_ok=True)
+    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    sulc = np.fromfile(
+        OUT / manifest["mesh"]["sulc"]["left"]["file"], dtype=np.uint8
+    ).astype(float)
+    values = activity_raw["music"]["q"]["left"].astype(float)
+    cmap = matplotlib.colors.ListedColormap(colormap_stops(256))
+
+    fig = plt.figure(figsize=(8, 5.6))
+    ax = fig.add_axes((0, 0, 1, 1), projection="3d")
+    plotting.plot_surf_stat_map(
+        fs["pial_left"],
+        np.where(values > 0, values, np.nan),
+        hemi="left",
+        view="lateral",
+        bg_map=sulc,
+        cmap=cmap,
+        vmin=1,
+        vmax=255,
+        colorbar=False,
+        axes=ax,
+        figure=fig,
+    )
+    ax.set_axis_off()
+    # No version string in the PNG metadata, so the file is reproducible.
+    fig.savefig(
+        images / "brain-music.png",
+        dpi=150,
+        transparent=True,
+        bbox_inches="tight",
+        pad_inches=0,
+        metadata={"Software": None},
+    )
+    plt.close(fig)
+
+    # Crop the empty margin matplotlib leaves around 3D axes.
+    from PIL import Image
+
+    path = images / "brain-music.png"
+    with Image.open(path) as im:
+        left, top, right, bottom = im.getchannel("A").getbbox()
+        pad = 12
+        im.crop(
+            (max(left - pad, 0), max(top - pad, 0), right + pad, bottom + pad)
+        ).save(path, optimize=True)
+    print(f"  image written to {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plots", action="store_true", help="write check plots")
@@ -638,6 +696,8 @@ def main() -> None:
     if not args.skip_activities:
         print("Activities")
         activity_raw = build_activities(manifest, atlas_raw)
+        print("Images")
+        make_images(manifest, activity_raw)
 
     print("Checks")
     check_roundtrip(manifest, mesh_raw)
