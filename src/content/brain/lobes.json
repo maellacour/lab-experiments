@@ -1,0 +1,103 @@
+{
+  "id": "lobes",
+  "label": "Lobes",
+  "credit": "Lobes grouped from the Destrieux atlas (Destrieux et al., 2010) on the FreeSurfer average brain.",
+  "intro": {
+    "id": "lobes-intro",
+    "text": "This map groups the cortex, the brain's outer layer, into the four lobes plus two areas often shown on their own: the insula and the cingulate cortex. The grouping was made for this site from a finer anatomical atlas, and the borders between lobes are conventions.",
+    "refs": ["destrieux2010parcellation"],
+    "status": "needs-review",
+    "reviewed_by": null,
+    "reviewed_on": null,
+    "kind": "method",
+    "evidence": ["pipeline/lobes.yml"],
+    "note": "The grouping is hand-written in pipeline/lobes.yml; it is not a published atlas. That the cortex is usually divided into four lobes is textbook knowledge with no reference attached here."
+  },
+  "regions": [
+    {
+      "key": "frontal",
+      "name": "Frontal lobe",
+      "color": "#E69F00",
+      "examples": ["Keeping a goal in mind while you cook", "Moving your hand"],
+      "id": "lobe-frontal",
+      "text": "The front part, the prefrontal cortex, helps steer thoughts and actions toward your goals. At its back edge lies the precentral gyrus, where electrical stimulation during surgery produces movements.",
+      "refs": ["miller2001prefrontal", "roux2020motor"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "parietal",
+      "name": "Parietal lobe",
+      "color": "#56B4E9",
+      "examples": ["Feeling a tap on your shoulder", "Reaching for a cup"],
+      "id": "lobe-parietal",
+      "text": "At its front edge, the postcentral gyrus, electrical stimulation produces sensations of touch in different parts of the body. Further back, areas are specialised for actions guided by sight, such as reaching, grasping and moving the eyes.",
+      "refs": ["roux2018somatosensory", "culham2006parietal"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "temporal",
+      "name": "Temporal lobe",
+      "color": "#009E73",
+      "examples": [
+        "Recognising a friend's face",
+        "Remembering what you did yesterday"
+      ],
+      "id": "lobe-temporal",
+      "text": "Its upper part is where studies of hearing speech and music report the most activity. Its underside holds an area that responds to faces, and its inner side, with the hippocampus, is essential for remembering facts and events.",
+      "refs": ["dockes2020neuroquery", "haxby2000faces", "squire2004mtl"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "First sentence: read from this site's NeuroQuery maps (music and understanding-speech have their largest shares in the superior temporal sulcus and gyrus, see public/data/brain/activities.json), not from a review article."
+    },
+    {
+      "key": "occipital",
+      "name": "Occipital lobe",
+      "color": "#CC79A7",
+      "examples": ["Looking at a painting"],
+      "id": "lobe-occipital",
+      "text": "Most of this lobe belongs to the visual network (see the Networks map). The visual cortex is made of many specialised areas organised in a hierarchy.",
+      "refs": ["yeo2011networks", "grillspector2004visual"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "88% of this lobe's vertices carry the visual network label. Numbers from the site's own files: run `python sources/atlas_facts.py`."
+    },
+    {
+      "key": "insula",
+      "name": "Insula",
+      "color": "#F0E442",
+      "examples": ["Feeling your heartbeat", "Tasting your coffee"],
+      "id": "lobe-insula",
+      "text": "Hidden under the folds on the side of the brain. It is linked to sensing the state of your own body, to taste, and to noticing what matters around you.",
+      "refs": [
+        "craig2009insula",
+        "veldhuizen2011gustatory",
+        "uddin2014salience"
+      ],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "cingulate",
+      "name": "Cingulate cortex",
+      "color": "#0072B2",
+      "examples": [
+        "The unpleasant side of pain",
+        "Staying on task when it gets hard"
+      ],
+      "id": "lobe-cingulate",
+      "text": "A band on the inner side of each hemisphere. Its front and middle parts are active in studies of negative emotion, pain and cognitive control.",
+      "refs": ["shackman2011cingulate"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "note": "Its position is read from the atlas itself (use the 'Inside' views)."
+    }
+  ]
+}

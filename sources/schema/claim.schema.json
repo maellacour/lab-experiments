@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A claim in src/content/brain/*.json",
+  "description": "Any object with id, text and status in the content files. Extra display fields (name, key, color, examples, title, ...) are allowed.",
+  "type": "object",
+  "required": ["id", "text", "refs", "status", "reviewed_by", "reviewed_on"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "text": {"type": "string", "minLength": 10},
+    "refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "status": {"enum": ["needs-source", "needs-review", "approved"]},
+    "reviewed_by": {"type": ["string", "null"]},
+    "reviewed_on": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "kind": {"const": "method"},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "note": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"required": ["kind"]},
+      "then": {"required": ["evidence"]},
+      "else": {
+        "if": {"properties": {"status": {"enum": ["needs-review", "approved"]}}},
+        "then": {"properties": {"refs": {"minItems": 1}}}
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "approved"}}},
+      "then": {"properties": {"reviewed_by": {"type": "string"}, "reviewed_on": {"type": "string"}}},
+      "else": {"properties": {"reviewed_by": {"type": "null"}, "reviewed_on": {"type": "null"}}}
+    }
+  ]
+}

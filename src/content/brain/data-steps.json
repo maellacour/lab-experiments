@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "id": "data-step-query",
+      "text": "Each activity has a short query text. It is given to the NeuroQuery model, which returns a map of z-scores over the whole brain volume.",
+      "refs": ["dockes2020neuroquery"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": ["pipeline/activities.yml", "pipeline/build_brain_data.py"]
+    },
+    {
+      "id": "data-step-projection",
+      "text": "The map is sampled on the fsaverage5 cortical surface with nilearn, between the white and pial surfaces, giving one value per vertex.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": ["pipeline/build_brain_data.py"]
+    },
+    {
+      "id": "data-step-mask",
+      "text": "Vertices on the medial wall, which is not cortex, are set to zero: sampling there would pick up values from deep structures.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": ["pipeline/build_brain_data.py"]
+    },
+    {
+      "id": "data-step-encoding",
+      "text": "One rule for every map: values below z = 3.1 are not shown, values from 3.1 to 8 are spread linearly over 255 levels, and anything above 8 gets the top level.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": [
+        "pipeline/build_brain_data.py",
+        "public/data/brain/activities.json"
+      ]
+    },
+    {
+      "id": "data-step-regions",
+      "text": "The list of regions under each map gives each anatomical region's share of the map's total encoded activation, over both hemispheres.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": ["pipeline/build_brain_data.py"]
+    },
+    {
+      "id": "data-step-mesh",
+      "text": "Brain shapes are stored as 16-bit positions, within 0.01 mm of the source files; sulcal depth and labels as 8-bit values.",
+      "refs": [],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "kind": "method",
+      "evidence": ["pipeline/build_brain_data.py", "sources/derived.json"]
+    }
+  ]
+}

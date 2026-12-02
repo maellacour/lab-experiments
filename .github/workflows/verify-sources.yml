@@ -1,0 +1,26 @@
+name: Verify sources
+
+# Runs sources/verify.py: schemas, checksums, lineage, DOIs, links, licences
+# and the review status of every text. On main (and pull requests into main)
+# it runs in strict mode: content without a source fails the build.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r sources/requirements.txt
+      - name: Verify
+        run: >
+          python sources/verify.py
+          ${{ (github.ref == 'refs/heads/main' || github.base_ref == 'main') && '--strict' || '' }}

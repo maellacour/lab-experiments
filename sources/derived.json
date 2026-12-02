@@ -1,0 +1,1174 @@
+{
+  "_comment": "Written by pipeline/build_brain_data.py on every run. Do not edit by hand.",
+  "script": "pipeline/build_brain_data.py",
+  "pipeline_version": "2",
+  "space": "fsaverage5",
+  "model": {
+    "source_id": "neuroquery-model",
+    "package": "neuroquery 1.1.0"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "packages": {
+      "nilearn": "0.14.1",
+      "neuroquery": "1.1.0",
+      "nibabel": "5.5.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "PyYAML": "6.0.4"
+    },
+    "requirements": {
+      "path": "pipeline/requirements.lock",
+      "sha256": "c7657e7eb7f9fc8f810a4fe1921651f406d512d7188bb1b2a1c51cceb340ec93"
+    }
+  },
+  "built_from": {
+    "commit": "b53331dc05ec2741a9af99b0f723dc547710b816",
+    "dirty": false,
+    "paths": [
+      "pipeline",
+      "sources/registry.yml"
+    ]
+  },
+  "files": [
+    {
+      "path": "public/data/brain/activities.json",
+      "sha256": "b851c818af075370db714de95ac7b723f4211de447e25bf2530aeeea362367b1",
+      "bytes": 30481,
+      "step": "activity-summary",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip",
+        "yeo2011-7networks/lh.Yeo2011_7Networks_N1000.annot",
+        "yeo2011-7networks/rh.Yeo2011_7Networks_N1000.annot"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        },
+        {
+          "path": "pipeline/lobes.yml",
+          "sha256": "7797628566f359157f6727a6f66331d4cb178d193f5476fb8b8262d69e74290b"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "path": "public/data/brain/activity/arithmetic.left.u8.bin",
+      "sha256": "aa16e8393020f34a882be89d27d58e8e67cb1e6cc286d46257115046226db7b7",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "arithmetic",
+        "query": "mental calculation",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/arithmetic.right.u8.bin",
+      "sha256": "886e155ac2148dd9a820794c13a7713f61f457a861ecd2241d471545549d6488",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "arithmetic",
+        "query": "mental calculation",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/faces.left.u8.bin",
+      "sha256": "4227a7c1b0cfe3a9ead13e3f9377bc965381d3c24570faf011039a520dafabf1",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "faces",
+        "query": "face recognition",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/faces.right.u8.bin",
+      "sha256": "317cb9b311673be21ff39c39fc0427cfe6e6bc9fa333575729747f11fe62b974",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "faces",
+        "query": "face recognition",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/hands.left.u8.bin",
+      "sha256": "c971d2ff1b1cd503a7f271cac2d48267e4dc2011aee132bc2a742128f0b91766",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "hands",
+        "query": "finger tapping hand movement",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/hands.right.u8.bin",
+      "sha256": "5103ccb16ea60c61b7fd50f896f125d734c87095e91d58370d5b4bc42f1a7580",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "hands",
+        "query": "finger tapping hand movement",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/inhibition.left.u8.bin",
+      "sha256": "5c1134c3888732bbdef81dd2eea0befeedc095b794a8cef3aa99e1498aeb1ed1",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "inhibition",
+        "query": "response inhibition",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/inhibition.right.u8.bin",
+      "sha256": "5f4a6a37de1441be3945e9bd9887a89421235c173d0ff3b7ffc9479271debdcd",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "inhibition",
+        "query": "response inhibition",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/languages.left.u8.bin",
+      "sha256": "875f764498aee525116eac3e4392f3b9087a9a91319c915f5861842078ff55a7",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "languages",
+        "query": "bilingual language switching",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/languages.right.u8.bin",
+      "sha256": "ff58678f2c4aeea396bbe9c0292f504c66e65d9692980db9d7a5bd4f1524a0bb",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "languages",
+        "query": "bilingual language switching",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/memories.left.u8.bin",
+      "sha256": "cdb199ed0768a0c2129cff5ab613729a92efd22cf91ca3e24164e38fe013a89b",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "memories",
+        "query": "episodic memory retrieval",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/memories.right.u8.bin",
+      "sha256": "249600f14affdd27f96c1384614ad745681b915a967e840de08402e45bd78851",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "memories",
+        "query": "episodic memory retrieval",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/motor-planning.left.u8.bin",
+      "sha256": "f7249fd961ffb22f8b94ce3d413b658ef10c5f21d3dcb8e0c39c1f1c0d90a3d6",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "motor-planning",
+        "query": "motor planning",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/motor-planning.right.u8.bin",
+      "sha256": "4a56c3cad7b65429e75f38eb0adb8b4b739a4041a644f6c49de6dc6f87763b76",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "motor-planning",
+        "query": "motor planning",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/music.left.u8.bin",
+      "sha256": "e1df142e55a219b8bf99b894350878bb30ab2973260699425650038b63ca3210",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "music",
+        "query": "listening to music",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/music.right.u8.bin",
+      "sha256": "206edf1556c7fc89c8bd802b2e0ae559fc230d5b4ab5e2feffebbaf356154844",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "music",
+        "query": "listening to music",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/navigation.left.u8.bin",
+      "sha256": "fd94d48d9a48090fc22b65582d215940bc1f576f7cdca33245e0b2fd98304c73",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "navigation",
+        "query": "spatial navigation",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/navigation.right.u8.bin",
+      "sha256": "c30dd2efb5a0e3f53a577d4ca9d6bfd421f2c150d4a6cef4fa42e1e78ca18e14",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "navigation",
+        "query": "spatial navigation",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/pain.left.u8.bin",
+      "sha256": "6c86a011077b4cb4ad219d300b4ff59439b7847bbba779ffa3a5864215df42b4",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "pain",
+        "query": "pain",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/pain.right.u8.bin",
+      "sha256": "13c0b0c33eece8460af686e2f957312658159e6fd8fcef4568176cf2e957025e",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "pain",
+        "query": "pain",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/reading.left.u8.bin",
+      "sha256": "a87e83f808a23acaef6bed7ccdbb2986072d90ab33d24bd7555d92c854aa9ad5",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "reading",
+        "query": "reading words",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/reading.right.u8.bin",
+      "sha256": "1a814a0d7d0a96ddee812072639d4b292133dd7c51d356dba3e4cf993bb8a354",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "reading",
+        "query": "reading words",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/speaking.left.u8.bin",
+      "sha256": "828f933924f19657ca9bd77e25190a065f9925ac5924433a17bfc156f396bb46",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "speaking",
+        "query": "speech production",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/speaking.right.u8.bin",
+      "sha256": "82df217fc8ea1fcd7dafd45e979958c9db9a6ecd2f8c9d86d9fa9d3cd4791e33",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "speaking",
+        "query": "speech production",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/taste.left.u8.bin",
+      "sha256": "ec1015360f8b366b94ea74cf5ad63bcce863eef68f81a7e6b815938d441d65b9",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "taste",
+        "query": "taste",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/taste.right.u8.bin",
+      "sha256": "ab357f88a1ac22c299de5ed5dbd0ac7d6d4e65883eb40a59d1e4942b0c6489a1",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "taste",
+        "query": "taste",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/understanding-speech.left.u8.bin",
+      "sha256": "be1334d1c7f9f8b6ddce0d03c0536e1d4026707e9804261741938bb1b0caca1d",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "understanding-speech",
+        "query": "speech comprehension",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/activity/understanding-speech.right.u8.bin",
+      "sha256": "fbe2397376ac67ee9707c6dedf009dd244bf9a0231c4cb387ae1b53ec24ac2d9",
+      "bytes": 10242,
+      "step": "activity-map",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/white_right.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "activity": "understanding-speech",
+        "query": "speech comprehension",
+        "model": "neuroquery 1.1.0",
+        "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+        "mask": "Destrieux Unknown and Medial_wall set to 0",
+        "z_min": 3.1,
+        "z_max": 8.0,
+        "encoding": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/destrieux.left.u8.bin",
+      "sha256": "85e8421dc8edba504c8ba72228eaea2646f0a2e052dbb64394e120ba44ff84ac",
+      "bytes": 10242,
+      "step": "atlas-destrieux",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "values": "label index, as stored in the annotation file"
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/destrieux.right.u8.bin",
+      "sha256": "ea9baffd65b897ba9c4a1397bf4dec6e607c0d92f9cdf7eed246a2da0cfd0361",
+      "bytes": 10242,
+      "step": "atlas-destrieux",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "values": "label index, as stored in the annotation file"
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/lobes.left.u8.bin",
+      "sha256": "5fafb0f850ca02a83dd8cab73b602f59ef704eb1359130c2839e06edacf3ff23",
+      "bytes": 10242,
+      "step": "atlas-lobes",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot"
+      ],
+      "config": [
+        {
+          "path": "pipeline/lobes.yml",
+          "sha256": "7797628566f359157f6727a6f66331d4cb178d193f5476fb8b8262d69e74290b"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "values": "0 = none, then 1-based index into lobes.yml `lobes`"
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/lobes.right.u8.bin",
+      "sha256": "f04a2213c26097655404933da856533bda97376975188509a6326d8a2e7bc222",
+      "bytes": 10242,
+      "step": "atlas-lobes",
+      "inputs": [
+        "destrieux-2009/rh.aparc.a2009s.annot"
+      ],
+      "config": [
+        {
+          "path": "pipeline/lobes.yml",
+          "sha256": "7797628566f359157f6727a6f66331d4cb178d193f5476fb8b8262d69e74290b"
+        }
+      ],
+      "params": {
+        "dtype": "uint8",
+        "values": "0 = none, then 1-based index into lobes.yml `lobes`"
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/yeo7.left.u8.bin",
+      "sha256": "d1fd9fe6f08b8256cff24470c1baa62e48156b4c94fcc872a13f6d5b95b1bdda",
+      "bytes": 10242,
+      "step": "atlas-yeo7",
+      "inputs": [
+        "yeo2011-7networks/lh.Yeo2011_7Networks_N1000.annot"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "values": "0 = none, 1..7 = network order of the annotation file"
+      }
+    },
+    {
+      "path": "public/data/brain/atlas/yeo7.right.u8.bin",
+      "sha256": "314b65f1d95943d0df55c2b53b1b6b2c411334ca36761a55535d8c4c5e730274",
+      "bytes": 10242,
+      "step": "atlas-yeo7",
+      "inputs": [
+        "yeo2011-7networks/rh.Yeo2011_7Networks_N1000.annot"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "values": "0 = none, 1..7 = network order of the annotation file"
+      }
+    },
+    {
+      "path": "public/data/brain/manifest.json",
+      "sha256": "c1fa56b1a95bd91e6aa719a8e9d342406be1ec2ae3899af3c35e97d879154c76",
+      "bytes": 10588,
+      "step": "manifest",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "destrieux-2009/rh.aparc.a2009s.annot",
+        "fsaverage5/infl_left.gii.gz",
+        "fsaverage5/infl_right.gii.gz",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/pial_right.gii.gz",
+        "fsaverage5/sulc_left.gii.gz",
+        "fsaverage5/sulc_right.gii.gz",
+        "yeo2011-7networks/lh.Yeo2011_7Networks_N1000.annot",
+        "yeo2011-7networks/rh.Yeo2011_7Networks_N1000.annot"
+      ],
+      "config": [
+        {
+          "path": "pipeline/lobes.yml",
+          "sha256": "7797628566f359157f6727a6f66331d4cb178d193f5476fb8b8262d69e74290b"
+        }
+      ],
+      "params": {}
+    },
+    {
+      "path": "public/data/brain/mesh/faces.u16.bin",
+      "sha256": "4d1485332641888c2b5ad0c05cf900b96e5c2c5d14bb7ff5896b62306002dfd1",
+      "bytes": 122880,
+      "step": "mesh-faces",
+      "inputs": [
+        "fsaverage5/infl_left.gii.gz",
+        "fsaverage5/infl_right.gii.gz",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/pial_right.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint16",
+        "note": "triangles, identical for both hemispheres and surfaces"
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/left.inflated.u16.bin",
+      "sha256": "62093d7c36cc1b77921a5110358a8a817246b28248cc105a72b33e7840735d3b",
+      "bytes": 61452,
+      "step": "mesh-positions",
+      "inputs": [
+        "fsaverage5/infl_left.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint16",
+        "quantisation": "per axis, min + q * (max - min) / 65535",
+        "min": [
+          -41.5033,
+          -107.992859,
+          -72.938942
+        ],
+        "max": [
+          41.491089,
+          107.983215,
+          72.953262
+        ],
+        "maxErrorMm": 0.001647
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/left.pial.u16.bin",
+      "sha256": "63acbf6c6e209e45797c3808bb12bbfecea8753a45145d3913c21127d2f627cb",
+      "bytes": 61452,
+      "step": "mesh-positions",
+      "inputs": [
+        "fsaverage5/pial_left.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint16",
+        "quantisation": "per axis, min + q * (max - min) / 65535",
+        "min": [
+          -68.788803,
+          -104.692032,
+          -48.324432
+        ],
+        "max": [
+          1.221563,
+          68.947372,
+          78.123993
+        ],
+        "maxErrorMm": 0.001325
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/left.sulc.u8.bin",
+      "sha256": "448d51582d9c4edd23a90f2eec006ab172a62a21ade60355c3add1d1bfd247c9",
+      "bytes": 10242,
+      "step": "mesh-sulcal-depth",
+      "inputs": [
+        "fsaverage5/sulc_left.gii.gz",
+        "fsaverage5/sulc_right.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "quantisation": "-limit + q * 2 * limit / 255",
+        "limit": 1.353644,
+        "limit_rule": "99th percentile of |sulc| over both hemispheres"
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/right.inflated.u16.bin",
+      "sha256": "4e18df0b407a2c9e9d9dd4d49535639a149dd51d9de76c43b0f3711d35b75b9c",
+      "bytes": 61452,
+      "step": "mesh-positions",
+      "inputs": [
+        "fsaverage5/infl_right.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint16",
+        "quantisation": "per axis, min + q * (max - min) / 65535",
+        "min": [
+          -40.896538,
+          -107.674767,
+          -73.290001
+        ],
+        "max": [
+          40.881977,
+          107.651215,
+          73.312653
+        ],
+        "maxErrorMm": 0.001643
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/right.pial.u16.bin",
+      "sha256": "f94ee96c729733832b726516242461fc9d94478a9535290a595363077bacf283",
+      "bytes": 61452,
+      "step": "mesh-positions",
+      "inputs": [
+        "fsaverage5/pial_right.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint16",
+        "quantisation": "per axis, min + q * (max - min) / 65535",
+        "min": [
+          -0.124603,
+          -104.431068,
+          -48.392254
+        ],
+        "max": [
+          69.846436,
+          69.156105,
+          79.210953
+        ],
+        "maxErrorMm": 0.001324
+      }
+    },
+    {
+      "path": "public/data/brain/mesh/right.sulc.u8.bin",
+      "sha256": "b2c05273b2633e1995f9b8c31213bd13d768e1827491e42461efc1510fb9aed8",
+      "bytes": 10242,
+      "step": "mesh-sulcal-depth",
+      "inputs": [
+        "fsaverage5/sulc_left.gii.gz",
+        "fsaverage5/sulc_right.gii.gz"
+      ],
+      "config": [],
+      "params": {
+        "dtype": "uint8",
+        "quantisation": "-limit + q * 2 * limit / 255",
+        "limit": 1.353644,
+        "limit_rule": "99th percentile of |sulc| over both hemispheres"
+      }
+    },
+    {
+      "path": "public/images/brain-music.png",
+      "sha256": "1ff22c8c1f5ecfd900b28809c18222c4d85c43bf1b6dbface066ad56b6db1f61",
+      "bytes": 107268,
+      "step": "static-image",
+      "inputs": [
+        "destrieux-2009/lh.aparc.a2009s.annot",
+        "fsaverage5/pial_left.gii.gz",
+        "fsaverage5/sulc_left.gii.gz",
+        "fsaverage5/sulc_right.gii.gz",
+        "fsaverage5/white_left.gii.gz",
+        "neuroquery-model/neuroquery_model.zip"
+      ],
+      "config": [
+        {
+          "path": "pipeline/activities.yml",
+          "sha256": "fea1f92b362edad3bc8bb2817cab4b42d09fa3904e5f65aa5af364d2821801d5"
+        }
+      ],
+      "params": {
+        "activity": "music",
+        "view": "left hemisphere, lateral, folded surface",
+        "renderer": "nilearn plot_surf_stat_map, matplotlib 3.11.2"
+      }
+    }
+  ]
+}

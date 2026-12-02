@@ -1,0 +1,198 @@
+# External sources used to build the brain data of lab.maellacour.com/brain.
+#
+# Hand-maintained, validated by schema/registry.schema.json and checked by
+# verify.py. The pipeline reads its download URLs and versions from here.
+# Every value was read from a fetched file, a package's metadata or a command
+# output on the `verified.date`; `verified.evidence` says which.
+# UNVERIFIED means "could not be checked", with the reason in `notes`.
+
+- id: neuroquery-model
+  name: NeuroQuery pre-trained model
+  kind: model
+  publisher: "neuroquery (GitHub organisation); licence copyright holder: jeromedockes"
+  homepage: https://github.com/neuroquery/neuroquery_data
+  download:
+    type: url
+    files:
+      - name: neuroquery_model.zip
+        url: https://raw.githubusercontent.com/neuroquery/neuroquery_data/4580f86267fb7c14ac1f601e298cbed898d79f2d/neuroquery_model.zip
+  version: "neuroquery_data commit 4580f86267fb7c14ac1f601e298cbed898d79f2d (committed 2021-09-24)"
+  licence:
+    spdx: BSD-3-Clause
+    as_stated: "BSD 3-Clause License. Copyright (c) 2019, jeromedockes"
+    text_file: LICENSES/BSD-3-Clause-neuroquery-data.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: [dockes2020neuroquery]
+  used_for: "Predicts, for each activity's query text, the brain map shown on the site."
+  redistributed: true
+  verified:
+    method: fetched
+    date: 2026-12-02
+    evidence: "LICENSE at the pinned commit read through the GitHub API (first line 'BSD 3-Clause License'; the API reports spdx_id BSD-3-Clause). neuroquery_model/README.md at the same commit gives the training corpus size: 'n : number of studies in the training corpus = 13459'. The archive's sha256 is in lock.json."
+  notes: "The neuroquery package's own downloader points to https://osf.io/598tj/download, which returned HTTP 500 earlier on 2026-12-02, so the pipeline takes neuroquery_model.zip from the authors' GitHub data repository instead. Later the same day OSF answered again and sources/check_neuroquery_origin.py compared the two: 14 files in each, all with identical sha256. The licence covers the model files; the maps we ship are outputs computed from them, and no separate statement about outputs was found."
+
+- id: neuroquery
+  name: neuroquery (Python package)
+  kind: software
+  publisher: "Jérôme Dockès (copyright holder in the package's LICENSE)"
+  homepage: https://github.com/neuroquery/neuroquery
+  download:
+    type: package
+    package: neuroquery
+    version: "1.1.0"
+  version: "1.1.0"
+  licence:
+    spdx: BSD-3-Clause
+    as_stated: "BSD 3-Clause License. Copyright (c) 2019, Jérôme Dockès"
+    text_file: LICENSES/BSD-3-Clause-neuroquery.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: [dockes2020neuroquery]
+  used_for: "Loads the model and turns a query text into a brain map (a z-score volume)."
+  redistributed: false
+  verified:
+    method: package-metadata
+    date: 2026-12-02
+    evidence: "Installed distribution neuroquery 1.1.0: METADATA has 'Classifier: License :: OSI Approved :: BSD License' and 'Project-URL: Source code, https://github.com/neuroquery/neuroquery'; the bundled licenses/LICENSE starts 'BSD 3-Clause License'."
+  notes: "Not redistributed: only used to run the offline pipeline."
+
+- id: nilearn
+  name: nilearn (Python package)
+  kind: software
+  publisher: "The nilearn developers (copyright holder in the package's LICENSE)"
+  homepage: https://github.com/nilearn/nilearn
+  download:
+    type: package
+    package: nilearn
+    version: "0.14.1"
+  version: "0.14.1"
+  licence:
+    spdx: BSD-3-Clause
+    as_stated: "License-Expression: BSD-3-Clause"
+    text_file: LICENSES/BSD-3-Clause-nilearn.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: []
+  used_for: "Samples each brain volume on the cortical surface (vol_to_surf) and reads surface files."
+  redistributed: false
+  verified:
+    method: package-metadata
+    date: 2026-12-02
+    evidence: "Installed distribution nilearn 0.14.1: METADATA 'License-Expression: BSD-3-Clause' and 'Project-URL: Development, https://github.com/nilearn/nilearn'; bundled licenses/LICENSE starts 'Copyright (c) The nilearn developers.'"
+  notes: "Not redistributed. It also ships the fsaverage5 files (see the fsaverage5 entry). No publication is cited for it: none was looked up."
+
+- id: fsaverage5
+  name: fsaverage5 cortical surfaces (FreeSurfer average subject)
+  kind: mesh
+  publisher: "FreeSurfer, Laboratory for Computational Neuroimaging, Martinos Center for Biomedical Imaging; licensor: The General Hospital Corporation (MGH)"
+  homepage: https://github.com/freesurfer/freesurfer
+  download:
+    type: package
+    package: nilearn
+    version: "0.14.1"
+    files:
+      - {name: pial_left.gii.gz, path: nilearn/datasets/data/fsaverage5/pial_left.gii.gz}
+      - {name: pial_right.gii.gz, path: nilearn/datasets/data/fsaverage5/pial_right.gii.gz}
+      - {name: infl_left.gii.gz, path: nilearn/datasets/data/fsaverage5/infl_left.gii.gz}
+      - {name: infl_right.gii.gz, path: nilearn/datasets/data/fsaverage5/infl_right.gii.gz}
+      - {name: white_left.gii.gz, path: nilearn/datasets/data/fsaverage5/white_left.gii.gz}
+      - {name: white_right.gii.gz, path: nilearn/datasets/data/fsaverage5/white_right.gii.gz}
+      - {name: sulc_left.gii.gz, path: nilearn/datasets/data/fsaverage5/sulc_left.gii.gz}
+      - {name: sulc_right.gii.gz, path: nilearn/datasets/data/fsaverage5/sulc_right.gii.gz}
+  version: "as shipped in nilearn 0.14.1 (GIfTI conversions); same geometry as FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)"
+  licence:
+    spdx: LicenseRef-FreeSurfer-1.0
+    as_stated: "FreeSurfer Software License Agreement (\"Agreement\") Version 1.0 (February 2011)"
+    text_file: LICENSES/FreeSurfer-1.0.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: [fischl1999average, fischl1999inflation]
+  used_for: "The 3D brain: folded (pial) and inflated surfaces, the sulcal depth shading, and the white surface used when sampling volumes."
+  redistributed: true
+  verified:
+    method: fetched
+    date: 2026-12-02
+    evidence: "nilearn 0.14.1's bundled description (datasets/description/fsaverage5.rst) says: 'Fsaverage5 standard surface as distributed with Freesurfer'. The FreeSurfer repository at commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261 lists distribution/average/fsaverage5.tar.gz, and its LICENSE.txt Part B grants, for 'the software, and data, if any', 'a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software' with conditions (b) to (d). File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py against the archive downloaded from FreeSurfer's annex (72198617 bytes, sha256 matching the annex key): for pial, inflated and white surfaces of both hemispheres, faces identical and maximum coordinate difference 0.000000 mm; sulcal depth maximum difference 0.000000."
+  notes: "Two things a reviewer should know. (1) nilearn's own description file states 'License: unknown' for fsaverage5; the FreeSurfer licence is applied here because FreeSurfer distributes fsaverage5 under it. (2) The SPDX licence list (data release dated 2026-11-25) has no entry for the FreeSurfer licence, hence the LicenseRef id. Conditions followed: the licence text is shipped with the required MGH notice in front, modified files are marked as modified, and the site says the data is not for clinical use (licence section 4). Which numbered FreeSurfer release nilearn's developers converted the files from was not looked up; the comparison above ties them to the archive in FreeSurfer's repository at the stated commit."
+
+- id: destrieux-2009
+  name: Destrieux atlas (aparc.a2009s) on fsaverage5
+  kind: atlas
+  publisher: "FreeSurfer (files hosted on NITRC; URLs taken from nilearn 0.14.1's fetch_atlas_surf_destrieux)"
+  homepage: https://github.com/freesurfer/freesurfer
+  download:
+    type: url
+    files:
+      - name: lh.aparc.a2009s.annot
+        url: https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot
+      - name: rh.aparc.a2009s.annot
+        url: https://www.nitrc.org/frs/download.php/9342/rh.aparc.a2009s.annot
+  version: "NITRC file ids 9343 (lh) and 9342 (rh); byte-identical to label/?h.aparc.a2009s.annot in FreeSurfer's fsaverage5.tar.gz (repository commit 574afc7b1903b1908ef5bacb62e8fbafc91a2261, distribution/average/fsaverage5.tar.gz, git-annex key SHA256E-s72198617--d36756e40c53e920749ee19314c35f90b37a32e74e96d1aedb46ed273a7c7020.tar.gz)"
+  licence:
+    spdx: LicenseRef-FreeSurfer-1.0
+    as_stated: "FreeSurfer Software License Agreement (\"Agreement\") Version 1.0 (February 2011)"
+    text_file: LICENSES/FreeSurfer-1.0.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: [destrieux2010parcellation]
+  used_for: "Fine anatomical labels: region names on hover, the 'where the map falls' lists, the lobes layer (grouped with pipeline/lobes.yml) and the medial-wall mask."
+  redistributed: true
+  verified:
+    method: fetched
+    date: 2026-12-02
+    evidence: "nilearn 0.14.1 source (datasets/atlas.py) builds the URLs from 'https://www.nitrc.org/frs/download.php/' and ids {'lh annot': 9343, 'rh annot': 9342}; its bundled description says the parcellation is 'distributed with Freesurfer ... in fsaverage5 standard surface space'. The Crossref abstract of Destrieux et al. 2010 says 'This parcellation is available in the FreeSurfer package.' Licence grant: see the fsaverage5 entry. File hashes are in lock.json. Comparison run on 2026-12-02 with sources/check_freesurfer_origin.py: both annotation files have the same sha256 as fsaverage5/label/lh.aparc.a2009s.annot and rh.aparc.a2009s.annot inside FreeSurfer's fsaverage5.tar.gz."
+  notes: "nilearn's description file states 'License: unknown' for this atlas; the FreeSurfer licence is applied because the atlas is distributed with FreeSurfer, in the same archive as the surfaces."
+
+- id: yeo2011-7networks
+  name: Yeo 2011 7-network parcellation (1000 subjects) on fsaverage5
+  kind: atlas
+  publisher: "Computational Brain Imaging Group (CBIG)"
+  homepage: https://github.com/ThomasYeoLab/CBIG
+  download:
+    type: url
+    files:
+      - name: lh.Yeo2011_7Networks_N1000.annot
+        url: https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering/1000subjects_reference/Yeo_JNeurophysiol11_SplitLabels/fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot
+      - name: rh.Yeo2011_7Networks_N1000.annot
+        url: https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering/1000subjects_reference/Yeo_JNeurophysiol11_SplitLabels/fsaverage5/label/rh.Yeo2011_7Networks_N1000.annot
+  version: "CBIG commit 634f676630929a71297852d01dd92a287103e861 (committed 2026-10-01)"
+  licence:
+    spdx: MIT
+    as_stated: "Copyright (c) 2016 Computational Brain Imaging Group (CBIG). Permission is hereby granted, free of charge, ..."
+    text_file: LICENSES/MIT-CBIG.txt
+    redistribution_allowed: true
+    attribution_required: true
+  citation_keys: [yeo2011networks]
+  used_for: "The Networks layer and the per-activity network shares."
+  redistributed: true
+  verified:
+    method: fetched
+    date: 2026-12-02
+    evidence: "LICENSE.md at the pinned commit read through the GitHub API (MIT wording, 'Copyright (c) 2016 Computational Brain Imaging Group (CBIG)'). The folder's README names the reference (Yeo et al., J Neurophysiol 2011) and describes fsaverage5/label/?h.Yeo2011_7Networks_N1000.annot as 'the 7-network parcellation for 1000 subjects'. Network names come from 1000subjects_reference/7NetworksOrderedNames.csv at the same commit: 1 Visual, 2 Somatomotor, 3 Dorsal Attention, 4 Salience / Ventral Attention, 5 Limbic, 6 Control, 7 Default."
+  notes: "The licence file is the repository's; the parcellation folder itself has no separate licence statement."
+
+- id: magma-colormap
+  name: magma colour map
+  kind: software
+  publisher: "Nathaniel J. Smith and Stefan van der Walt (as stated in the source file header)"
+  homepage: https://github.com/BIDS/colormap
+  download:
+    type: package
+    package: matplotlib
+    version: "3.11.2"
+  version: "matplotlib 3.11.2 ('magma'); values identical to BIDS/colormap colormaps.py at commit bc549477db0c12b54a5928087552ad2cf274980f"
+  licence:
+    spdx: CC0-1.0
+    as_stated: "This file and the colormaps in it are released under the CC0 license / public domain dedication. We would appreciate credit if you use or redistribute these colormaps, but do not impose any legal restrictions."
+    text_file: LICENSES/CC0-1.0.txt
+    redistribution_allowed: true
+    attribution_required: false
+  citation_keys: []
+  used_for: "Colours of the activity maps: 32 stops sampled from part of magma are written to activities.json."
+  redistributed: true
+  verified:
+    method: fetched
+    date: 2026-12-02
+    evidence: "Header of colormaps.py in BIDS/colormap at commit bc549477db0c12b54a5928087552ad2cf274980f read through the GitHub API. Its 256 magma values were compared with matplotlib 3.11.2's matplotlib.colormaps['magma'].colors: maximum absolute difference 0.0."
+  notes: "The pipeline takes the values from matplotlib, whose own licence file (in the wheel) does not mention these colour maps; the CC0 statement is the original authors'. The authors ask for credit without requiring it; they are credited in sources/README.md."

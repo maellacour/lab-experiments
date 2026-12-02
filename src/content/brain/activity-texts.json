@@ -1,0 +1,188 @@
+{
+  "reminder": {
+    "id": "activities-reminder",
+    "text": "Each map sums up thousands of published brain imaging studies. It shows where activity is often reported for this kind of task. It is not a scan of one person.",
+    "refs": ["dockes2020neuroquery"],
+    "status": "needs-review",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "activities": [
+    {
+      "key": "reading",
+      "name": "Reading",
+      "icon": "book",
+      "id": "activity-reading",
+      "text": "Reading consistently activates a spot in a groove on the underside of the left hemisphere, known as the visual word form area. Damage there can leave people unable to recognise written words.",
+      "refs": ["dehaene2011vwfa"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "music",
+      "name": "Listening to music",
+      "icon": "music",
+      "id": "activity-music",
+      "text": "Listening to music engages the hearing areas. Reviews also describe how these interact with areas that prepare movements, such as the premotor cortex.",
+      "refs": ["zatorre2007music"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "faces",
+      "name": "Recognising a face",
+      "icon": "face",
+      "id": "activity-faces",
+      "text": "Seeing faces engages an area of the fusiform gyrus that is more involved in telling who someone is. An area in the superior temporal sulcus responds more to what changes on a face, such as gaze and expression.",
+      "refs": ["kanwisher2006ffa", "haxby2000faces"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "speaking",
+      "name": "Speaking",
+      "icon": "mic",
+      "id": "activity-speaking",
+      "text": "Producing speech brings together hearing areas and the areas that control articulation. One pathway, much stronger on the left, links speech sounds to the frontal areas that plan how to say them.",
+      "refs": ["price2012language", "hickok2007speech"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "understanding-speech",
+      "name": "Understanding speech",
+      "icon": "ear",
+      "id": "activity-understanding-speech",
+      "text": "Understanding speech relies on a pathway that turns speech sounds into meaning. It works largely on both sides of the brain.",
+      "refs": ["hickok2007speech"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "hands",
+      "name": "Moving your hands",
+      "icon": "hand",
+      "id": "activity-hands",
+      "text": "Finger movements consistently activate the motor and touch areas on either side of the central sulcus, along with areas that prepare movements, such as the premotor cortex and the supplementary motor area.",
+      "refs": [
+        "witt2008fingertapping",
+        "roux2020motor",
+        "roux2018somatosensory"
+      ],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "motor-planning",
+      "name": "Planning a movement",
+      "icon": "target",
+      "id": "activity-motor-planning",
+      "text": "Planning a movement involves the back of the parietal cortex and the frontal areas it connects to, which turn what you sense into a plan for action.",
+      "refs": ["andersen2009planning"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "aside": {
+        "id": "activity-motor-planning-aside",
+        "text": "Walking is hard to study in an MRI scanner. Studies there use imagined walking; real walking is measured with other methods.",
+        "refs": ["hamacher2015walking"],
+        "status": "needs-review",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "key": "pain",
+      "name": "Feeling pain",
+      "icon": "zap",
+      "id": "activity-pain",
+      "text": "Painful stimuli activate a network that includes the touch areas, the insula and the cingulate cortex. The same network also responds to other striking events, so it may signal what matters for the body, not pain as such.",
+      "refs": ["apkarian2005pain", "legrain2011painmatrix"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "memories",
+      "name": "Remembering an event",
+      "icon": "images",
+      "id": "activity-memories",
+      "text": "Recalling a past event engages the hippocampus and the areas around it on the inner side of the temporal lobe, together with a network of cortical areas connected to them.",
+      "refs": ["rugg2013retrieval", "squire2004mtl"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "aside": {
+        "id": "activity-memories-aside",
+        "text": "The hippocampus is not part of this surface, so the map only shows the cortex around it.",
+        "refs": [],
+        "status": "needs-review",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "kind": "method",
+        "evidence": ["pipeline/README.md"]
+      }
+    },
+    {
+      "key": "navigation",
+      "name": "Finding your way",
+      "icon": "compass",
+      "id": "activity-navigation",
+      "text": "Finding your way engages the parahippocampal cortex, which responds to the scene around you, and the retrosplenial cortex, which helps place that scene in the wider environment. The hippocampus, which is not on this surface, holds map-like codes of space.",
+      "refs": ["epstein2008navigation", "epstein2017cognitivemap"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "arithmetic",
+      "name": "Mental arithmetic",
+      "icon": "calculator",
+      "id": "activity-arithmetic",
+      "text": "Working with numbers consistently activates the intraparietal sulcus, a groove in the parietal lobe linked to our sense of quantity, along with areas of the prefrontal cortex.",
+      "refs": ["dehaene2003number", "arsalidou2011arithmetic"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "inhibition",
+      "name": "Stopping yourself",
+      "icon": "stop",
+      "id": "activity-inhibition",
+      "text": "Stopping an action that is about to happen relies on a part of the right inferior frontal cortex, which researchers have described as a brake.",
+      "refs": ["aron2014inhibition"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "taste",
+      "name": "Tasting food",
+      "icon": "utensils",
+      "id": "activity-taste",
+      "text": "Taste activates several parts of the insula and of the operculum that covers it, on both sides of the brain.",
+      "refs": ["veldhuizen2011gustatory", "small2010taste"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "languages",
+      "name": "Switching languages",
+      "icon": "languages",
+      "id": "activity-languages",
+      "text": "Switching between two languages engages areas linked to control, among them the left inferior frontal gyrus and the pre-SMA, on the midline of the frontal lobe.",
+      "refs": ["luk2012switching"],
+      "status": "needs-review",
+      "reviewed_by": null,
+      "reviewed_on": null
+    }
+  ]
+}

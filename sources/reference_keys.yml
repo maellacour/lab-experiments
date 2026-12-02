@@ -1,0 +1,50 @@
+# Publications cited by the site, the registry or the content files.
+# Hand-maintained: citation key -> DOI. Everything else in references.bib and
+# references.json is fetched from Crossref by fetch_references.py.
+#
+# Every DOI below was found on 2026-12-02 with
+# `python sources/fetch_references.py search "<authors and title words>"`
+# (a Crossref search), and its abstract was read with the `abstract` command
+# before it was cited.
+
+- {key: dockes2020neuroquery, doi: 10.7554/elife.53385}
+- {key: poldrack2006reverse, doi: 10.1016/j.tics.2005.12.004}
+- {key: raichle2006brainwork, doi: 10.1146/annurev.neuro.29.051605.112819}
+- {key: fischl1999inflation, doi: 10.1006/nimg.1998.0396}
+- {key: fischl1999average, doi: "10.1002/(sici)1097-0193(1999)8:4<272::aid-hbm10>3.0.co;2-4"}
+- {key: destrieux2010parcellation, doi: 10.1016/j.neuroimage.2010.06.010}
+- {key: yeo2011networks, doi: 10.1152/jn.00338.2011}
+- {key: buckner2008default, doi: 10.1196/annals.1440.011}
+- {key: corbetta2002attention, doi: 10.1038/nrn755}
+- {key: vincent2008frontoparietal, doi: 10.1152/jn.90355.2008}
+- {key: ojemann1997susceptibility, doi: 10.1006/nimg.1997.0289}
+- {key: dehaene2011vwfa, doi: 10.1016/j.tics.2011.04.003}
+- {key: zatorre2007music, doi: 10.1038/nrn2152}
+- {key: kanwisher2006ffa, doi: 10.1098/rstb.2006.1934}
+- {key: haxby2000faces, doi: "10.1016/s1364-6613(00)01482-0"}
+- {key: price2012language, doi: 10.1016/j.neuroimage.2012.04.062}
+- {key: hickok2007speech, doi: 10.1038/nrn2113}
+- {key: witt2008fingertapping, doi: 10.1016/j.neuroimage.2008.04.025}
+- {key: roux2020motor, doi: 10.1113/jp280156}
+- {key: roux2018somatosensory, doi: 10.1113/jp275243}
+- {key: andersen2009planning, doi: 10.1016/j.neuron.2009.08.028}
+- {key: hamacher2015walking, doi: 10.1016/j.neubiorev.2015.08.002}
+- {key: apkarian2005pain, doi: 10.1016/j.ejpain.2004.11.001}
+- {key: legrain2011painmatrix, doi: 10.1016/j.pneurobio.2010.10.005}
+- {key: rugg2013retrieval, doi: 10.1016/j.conb.2012.11.005}
+- {key: squire2004mtl, doi: 10.1146/annurev.neuro.27.070203.144130}
+- {key: epstein2017cognitivemap, doi: 10.1038/nn.4656}
+- {key: epstein2008navigation, doi: 10.1016/j.tics.2008.07.004}
+- {key: dehaene2003number, doi: 10.1080/02643290244000239}
+- {key: arsalidou2011arithmetic, doi: 10.1016/j.neuroimage.2010.10.009}
+- {key: aron2014inhibition, doi: 10.1016/j.tics.2013.12.003}
+- {key: veldhuizen2011gustatory, doi: 10.1002/hbm.21188}
+- {key: small2010taste, doi: 10.1007/s00429-010-0266-9}
+- {key: luk2012switching, doi: 10.1080/01690965.2011.613209}
+- {key: craig2009insula, doi: 10.1038/nrn2555}
+- {key: uddin2014salience, doi: 10.1038/nrn3857}
+- {key: shackman2011cingulate, doi: 10.1038/nrn2994}
+- {key: grillspector2004visual, doi: 10.1146/annurev.neuro.27.070203.144220}
+- {key: culham2006parietal, doi: 10.1016/j.conb.2006.03.005}
+- {key: miller2001prefrontal, doi: 10.1146/annurev.neuro.24.1.167}
+- {key: haber2009reward, doi: 10.1038/npp.2009.129}

@@ -90,8 +90,11 @@ Mobile matters as much as desktop.
 
 - All user-visible copy lives in `src/content/` (TypeScript, typed), ready for
   a later FR version. Components never hard-code copy.
-- Every drafted entry has `reviewed: false` until Maël approves it. In
-  development a "needs review" badge shows next to it.
+- Brain texts are claims in `src/content/brain/*.json`: `id`, `text`, `refs`
+  (keys of `sources/references.bib`), `status`. Set `needs-source` or
+  `needs-review`, **never `approved`**: only Maël approves.
+- Other drafted copy (`home.ts`, `experiments.ts`) has `reviewed: false` until
+  Maël approves it.
 - Copy rules (same as the portfolio): plain verbs, sentence case, active voice.
   No em dashes as sentence punctuation, no "not just X, but Y", no forced lists
   of three, no hollow connectors.
@@ -120,8 +123,15 @@ Experiments may go canvas-first and full-bleed.
 
 - Pipeline versions are pinned (`pipeline/requirements.lock`); the script is
   idempotent. Generated files in `public/data/` are committed.
-- Every redistributed dataset, mesh, atlas and library is listed with its
-  licence in `CREDITS.md`. If a licence is unclear, stop and ask Maël.
+- Provenance lives in `sources/` (see its README). **Never write a URL, DOI,
+  version, licence, author, title, year or number from memory**: take it from
+  something fetched or run in the session and record how. If it cannot be
+  checked, write `UNVERIFIED` with the reason.
+- References come from Crossref by DOI (`sources/fetch_references.py`); never
+  type a citation by hand. `lock.json`, `derived.json`, `references.*` and the
+  generated parts of `sources/README.md` are written by scripts only.
+- Run `python sources/verify.py` before calling data or content work done.
+- If a licence is unclear for something we ship, stop and ask Maël.
 
 ---
 

@@ -1,0 +1,143 @@
+{
+  "_comment": "Written by pipeline/provenance.py when the pipeline first obtains a file. Do not edit by hand.",
+  "files": [
+    {
+      "id": "destrieux-2009/lh.aparc.a2009s.annot",
+      "source_id": "destrieux-2009",
+      "name": "lh.aparc.a2009s.annot",
+      "url": "https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot",
+      "fetched_by": "pipeline/provenance.py",
+      "sha256": "c2401d6137949f33788283a4926cb61cb3b0bfe5bda1b368c22aa921ea06d38d",
+      "bytes": 85260,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "destrieux-2009/rh.aparc.a2009s.annot",
+      "source_id": "destrieux-2009",
+      "name": "rh.aparc.a2009s.annot",
+      "url": "https://www.nitrc.org/frs/download.php/9342/rh.aparc.a2009s.annot",
+      "fetched_by": "pipeline/provenance.py",
+      "sha256": "99c028f9f9d8dce617e9f29a5ebdc2f1b187d83650b68128fae53c3669588da7",
+      "bytes": 85260,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/infl_left.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "infl_left.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/infl_left.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "1a571c9d598a476a202c7295c235a709de63360047b92c0e7b75ed18b0f37e74",
+      "bytes": 200495,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/infl_right.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "infl_right.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/infl_right.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "9f66b009e1da72158d75b4e739c6289aba0c1b08d818b2f0f9f61204aa4ba895",
+      "bytes": 200532,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/pial_left.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "pial_left.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/pial_left.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "1e76fe43ac194c15fd272643f7ae7995621e2a496b3102b2d6175f0f8e6d7fc8",
+      "bytes": 200168,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/pial_right.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "pial_right.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/pial_right.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "fdfae008bc10acf7cba82737ea5db9a7298948c41884a2d3330a785783a60a91",
+      "bytes": 200202,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/sulc_left.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "sulc_left.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/sulc_left.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "bd0f87e0cba153e9d5c5281edc7267f631b1967e5883d4027924766c8430eb62",
+      "bytes": 38996,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/sulc_right.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "sulc_right.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/sulc_right.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "97afe76225903205a16b88f88cd796945f2a27011328e98decaa9128ff063afb",
+      "bytes": 39026,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/white_left.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "white_left.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/white_left.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "ecd590c1405e5553604fd4b113cee13d62638e5fb4084438201db82a4c711c64",
+      "bytes": 200092,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "fsaverage5/white_right.gii.gz",
+      "source_id": "fsaverage5",
+      "name": "white_right.gii.gz",
+      "url": "https://pypi.org/project/nilearn/0.14.1/",
+      "member": "nilearn/datasets/data/fsaverage5/white_right.gii.gz",
+      "fetched_by": "pip (nilearn 0.14.1)",
+      "sha256": "bd0f184539c82eae3b5b22297c4b5f64f901e276152f79d9fa62337f7e0d30d8",
+      "bytes": 200089,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "neuroquery-model/neuroquery_model.zip",
+      "source_id": "neuroquery-model",
+      "name": "neuroquery_model.zip",
+      "url": "https://raw.githubusercontent.com/neuroquery/neuroquery_data/4580f86267fb7c14ac1f601e298cbed898d79f2d/neuroquery_model.zip",
+      "fetched_by": "pipeline/provenance.py",
+      "sha256": "74c9963496ce56302e7385f4573df3ead6a5721dd3043888e0532639738b3f6f",
+      "bytes": 56389784,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "yeo2011-7networks/lh.Yeo2011_7Networks_N1000.annot",
+      "source_id": "yeo2011-7networks",
+      "name": "lh.Yeo2011_7Networks_N1000.annot",
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering/1000subjects_reference/Yeo_JNeurophysiol11_SplitLabels/fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot",
+      "fetched_by": "pipeline/provenance.py",
+      "sha256": "4d2ea20fa33afa722d35884d27b3577486d8d7e15520d7d23efdd84956139190",
+      "bytes": 82278,
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "id": "yeo2011-7networks/rh.Yeo2011_7Networks_N1000.annot",
+      "source_id": "yeo2011-7networks",
+      "name": "rh.Yeo2011_7Networks_N1000.annot",
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering/1000subjects_reference/Yeo_JNeurophysiol11_SplitLabels/fsaverage5/label/rh.Yeo2011_7Networks_N1000.annot",
+      "fetched_by": "pipeline/provenance.py",
+      "sha256": "53fa768b6c33a3bc8fb5b147d18049684514fcd07e2cbacceeca17cfc21d9e9b",
+      "bytes": 82278,
+      "retrieved_at": "2026-12-02"
+    }
+  ]
+}
