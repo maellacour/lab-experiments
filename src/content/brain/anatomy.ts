@@ -135,7 +135,7 @@ export const networks: AnatomyLayer = {
       name: "Somatomotor network",
       color: "#56B4E9",
       summary:
-        "A strip running from ear to ear over the top of the head. It controls movement and processes touch, with each body part mapped to its own patch.",
+        "A strip running from ear to ear over the top of the head. It controls movement and processes touch, with each body part mapped to its own patch. In this parcellation it also includes the hearing areas on the upper temporal lobe.",
       examples: ["Typing a message", "Feeling a tap on your shoulder"],
     },
     {

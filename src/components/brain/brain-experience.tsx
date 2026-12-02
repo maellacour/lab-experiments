@@ -3,11 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import { anatomyLayers, type AtlasId } from "@/content/brain/anatomy";
+import {
+  anatomyLayers,
+  brainIntro,
+  type AtlasId,
+} from "@/content/brain/anatomy";
+import { activitiesIntro } from "@/content/brain/activities";
+import { destrieuxNames } from "@/content/brain/regions";
+import { ReviewBadge } from "@/components/review-badge";
+import { loadActivities, type ActivitiesDoc } from "@/lib/brain/activities";
 import type { Surface } from "@/lib/brain/load";
 import type { ViewId } from "@/lib/brain/views";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { AnatomyPanel } from "./anatomy-panel";
+import { cn } from "@/lib/utils";
+import { ActivitySection } from "./activity-section";
+import { AnatomySection } from "./anatomy-section";
 import { ViewControls } from "./view-controls";
 
 const BrainCanvas = dynamic(() => import("./brain-canvas"), {
@@ -21,10 +31,24 @@ const BrainCanvas = dynamic(() => import("./brain-canvas"), {
   ),
 });
 
+type Mode = "anatomy" | "activity";
+
+const MODES: { id: Mode; label: string }[] = [
+  { id: "anatomy", label: "Anatomy" },
+  { id: "activity", label: activitiesIntro.label },
+];
+
+// Activity shown when the Activities tab is first opened.
+const FIRST_ACTIVITY = "music";
+
 export function BrainExperience() {
+  const [mode, setMode] = useState<Mode>("anatomy");
   const [layer, setLayer] = useState<AtlasId>("lobes");
   const [surface, setSurface] = useState<Surface>("pial");
   const [selected, setSelected] = useState<string | null>(null);
+  const [activityId, setActivityId] = useState<string | null>(null);
+  const [doc, setDoc] = useState<ActivitiesDoc | null>(null);
+  const [docError, setDocError] = useState(false);
   const [view, setView] = useState<{ id: ViewId; nonce: number }>({
     id: "default",
     nonce: 0,
@@ -43,6 +67,21 @@ export function BrainExperience() {
     return { colors, names };
   }, []);
 
+  // Activity metadata is only fetched once the Activities tab is opened.
+  useEffect(() => {
+    if (mode !== "activity" || doc) return;
+    let cancelled = false;
+    loadActivities()
+      .then((d) => !cancelled && setDoc(d))
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setDocError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, doc]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
@@ -56,6 +95,15 @@ export function BrainExperience() {
     setLayer(id);
     setSelected(null);
   };
+  const changeMode = (next: Mode) => {
+    setMode(next);
+    if (next === "activity" && !activityId) setActivityId(FIRST_ACTIVITY);
+  };
+
+  const activity =
+    mode === "activity"
+      ? (doc?.activities.find((a) => a.id === activityId) ?? null)
+      : null;
 
   const controls = (
     <ViewControls
@@ -76,6 +124,10 @@ export function BrainExperience() {
       {/* Canvas: top of the screen on mobile, left of the panel on desktop. */}
       <div className="fixed inset-x-0 top-0 z-0 h-[60svh] lg:right-[27rem] lg:bottom-0 lg:h-auto">
         <BrainCanvas
+          mode={mode}
+          activity={activity}
+          colormap={doc?.colormap.stops ?? null}
+          regionNames={destrieuxNames.names}
           layer={layer}
           surface={surface}
           selected={selected}
@@ -101,13 +153,69 @@ export function BrainExperience() {
           aria-hidden
           className="bg-border mx-auto mb-4 h-1.5 w-10 rounded-full lg:hidden"
         />
-        <AnatomyPanel
-          layer={layer}
-          onLayer={changeLayer}
-          selected={selected}
-          onSelect={setSelected}
-          controls={<div className="lg:hidden">{controls}</div>}
-        />
+        <div className="flex flex-col gap-5">
+          <header>
+            <p className="text-primary font-mono text-xs tracking-widest uppercase">
+              {brainIntro.eyebrow}
+            </p>
+            <h1 className="font-display mt-2 text-3xl leading-tight font-bold tracking-tight">
+              {brainIntro.title}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-pretty">
+              {brainIntro.description}
+              <ReviewBadge reviewed={brainIntro.reviewed} />
+            </p>
+          </header>
+
+          <div className="lg:hidden">{controls}</div>
+
+          <div
+            role="tablist"
+            aria-label="Mode"
+            className="border-border/60 flex gap-4 border-b"
+          >
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                role="tab"
+                id={`tab-${m.id}`}
+                aria-selected={mode === m.id}
+                aria-controls={`panel-${m.id}`}
+                onClick={() => changeMode(m.id)}
+                className={cn(
+                  "focus-visible:ring-ring -mb-px border-b-2 px-1 pb-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                  mode === m.id
+                    ? "border-primary text-foreground"
+                    : "text-muted-foreground hover:text-foreground border-transparent",
+                )}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            role="tabpanel"
+            id={`panel-${mode}`}
+            aria-labelledby={`tab-${mode}`}
+          >
+            {mode === "anatomy" ? (
+              <AnatomySection
+                layer={layer}
+                onLayer={changeLayer}
+                selected={selected}
+                onSelect={setSelected}
+              />
+            ) : (
+              <ActivitySection
+                doc={doc}
+                error={docError}
+                selected={activityId}
+                onSelect={setActivityId}
+              />
+            )}
+          </div>
+        </div>
       </aside>
     </div>
   );
