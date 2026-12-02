@@ -9,4 +9,5 @@ export const home = {
   description:
     "Small experiments by Maël Lacour, Lead Engineer at Fondation Campus Biotech Geneva. Each one takes real research data and makes it something you can explore.",
   experimentsHeading: "Experiments",
+  ogSubtitle: "Interactive pieces you can explore on any screen.",
 } satisfies Reviewable & Record<string, unknown>;

@@ -32,6 +32,8 @@ export const brainIntro = {
   title: "Your brain, every day",
   description:
     "Explore the main parts of the human brain. Drag to turn it, scroll or pinch to zoom, and pick an area to see what it does.",
+  ogSubtitle:
+    "A 3D brain showing where thousands of studies report activity for everyday tasks.",
   fallbackAlt:
     "The left side of the brain, with the hearing areas highlighted for listening to music.",
   fallback:
