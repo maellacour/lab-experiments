@@ -16,7 +16,8 @@ use**.
 | Destrieux 2009 atlas (`aparc.a2009s`) on fsaverage5 | Anatomical labels; the lobes layer is derived from it | FreeSurfer, fetched by nilearn (`fetch_atlas_surf_destrieux`) | [FreeSurfer Software License v1.0](licenses/FreeSurfer-LICENSE.txt) |
 | Lobes layer | Coarse anatomy | Derived here from Destrieux with a hand-written table (`pipeline/lobes.yml`) | Same as Destrieux |
 | Yeo 2011, 7 networks (1000 subjects), fsaverage5 labels | Functional networks layer | [ThomasYeoLab/CBIG](https://github.com/ThomasYeoLab/CBIG) at commit `634f676` | [MIT](licenses/CBIG-LICENSE.md), © 2016 Computational Brain Imaging Group |
-| NeuroQuery pre-trained model | Activity maps | [neuroquery](https://github.com/neuroquery/neuroquery), model from [OSF](https://osf.io/5qjpb) | BSD-3-Clause, © 2019–2020 Jérôme Dockès |
+| NeuroQuery pre-trained model | Activity maps | [neuroquery](https://github.com/neuroquery/neuroquery) package; model from [neuroquery/neuroquery_data](https://github.com/neuroquery/neuroquery_data) at commit `4580f86` (same model as the OSF copy) | BSD-3-Clause, © 2019 Jérôme Dockès |
+| Matplotlib "magma" colour map | Activation colours (stops exported to `activities.json`) | [Matplotlib](https://matplotlib.org) (colour map by Nathaniel Smith and Stéfan van der Walt) | CC0 |
 
 ## Citations
 

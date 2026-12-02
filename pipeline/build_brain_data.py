@@ -59,6 +59,28 @@ YEO_NETWORKS = [
     (7, "default"),
 ]
 
+# NeuroQuery pre-trained model (BSD-3-Clause), from the authors' data
+# repository on GitHub (the OSF copy used by `fetch_neuroquery_model` was
+# returning HTTP 500). Same model, pinned to a commit and checked by hash.
+NEUROQUERY_COMMIT = "4580f86267fb7c14ac1f601e298cbed898d79f2d"
+NEUROQUERY_URL = (
+    "https://raw.githubusercontent.com/neuroquery/neuroquery_data/"
+    "{commit}/neuroquery_model.zip"
+)
+NEUROQUERY_SHA256 = "74c9963496ce56302e7385f4573df3ead6a5721dd3043888e0532639738b3f6f"
+
+# Activity maps: one fixed rule for every map, so maps can be compared.
+#   z < Z_MIN          -> 0 (not shown)
+#   Z_MIN <= z <= Z_MAX -> 1..255, linear
+#   z > Z_MAX          -> 255
+# Z_MIN = 3.1 is a common threshold for z-maps (p < 0.001, one-sided).
+Z_MIN = 3.1
+Z_MAX = 8.0
+
+# Part of matplotlib's magma used for activation (dark purple -> pale yellow);
+# the darkest end is skipped so weak activation still reads on a grey brain.
+COLORMAP = ("magma", 0.25, 1.0)
+
 
 # --------------------------------------------------------------------------
 # Small helpers
@@ -72,7 +94,7 @@ def download(url: str, dest: Path, expected_sha256: str | None) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         print(f"  downloading {url}")
-        with urllib.request.urlopen(url, timeout=120) as response:
+        with urllib.request.urlopen(url, timeout=900) as response:
             dest.write_bytes(response.read())
     digest = sha256(dest)
     if expected_sha256 is None:
@@ -251,6 +273,241 @@ def build_atlases(manifest: dict) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Activities (NeuroQuery)
+
+
+def load_neuroquery():
+    import zipfile
+
+    from neuroquery import NeuroQueryModel
+
+    archive = download(
+        NEUROQUERY_URL.format(commit=NEUROQUERY_COMMIT),
+        CACHE / "neuroquery" / "neuroquery_model.zip",
+        NEUROQUERY_SHA256,
+    )
+    model_dir = CACHE / "neuroquery" / "neuroquery_model"
+    if not model_dir.exists():
+        with zipfile.ZipFile(archive) as z:
+            for name in z.namelist():
+                if name.startswith("/") or ".." in Path(name).parts:
+                    raise SystemExit(f"Unsafe path in archive: {name}")
+            z.extractall(model_dir.parent)
+    return NeuroQueryModel.from_data_dir(str(model_dir))
+
+
+def encode_activation(z: np.ndarray) -> np.ndarray:
+    z = np.nan_to_num(z, nan=0.0)
+    t = np.clip((z - Z_MIN) / (Z_MAX - Z_MIN), 0.0, 1.0)
+    return np.where(z >= Z_MIN, 1 + np.round(t * 254), 0).astype(np.uint8)
+
+
+def colormap_stops(n: int = 32) -> list[str]:
+    import matplotlib
+
+    name, lo, hi = COLORMAP
+    cmap = matplotlib.colormaps[name]
+    return [
+        matplotlib.colors.to_hex(cmap(lo + (hi - lo) * i / (n - 1)))
+        for i in range(n)
+    ]
+
+
+def build_activities(manifest: dict, atlas_raw: dict) -> dict:
+    """Project NeuroQuery maps of everyday activities onto fsaverage5."""
+    cfg = yaml.safe_load((ROOT / "activities.yml").read_text())["activities"]
+    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    model = load_neuroquery()
+
+    destrieux_keys, destrieux_maps = atlas_raw["destrieux"]
+    not_cortex = {"Unknown", "Medial_wall"}
+    non_cortex_ids = [destrieux_keys.index(k) for k in not_cortex]
+    # The medial wall is the cut through the middle of the brain, not cortex.
+    # Projection there picks up deep (subcortical) values, so it is masked.
+    cortex = {h: ~np.isin(destrieux_maps[h], non_cortex_ids) for h in HEMIS}
+    n_cortex = sum(int(cortex[h].sum()) for h in HEMIS)
+    lobe_of = yaml.safe_load((ROOT / "lobes.yml").read_text())["destrieux"]
+
+    activities = []
+    raw = {}
+    for item in cfg:
+        result = model(item["query"])
+        img = result["brain_map"]
+
+        # Sample the volume between the white and pial surfaces (nilearn's
+        # depth sampling), one value per fsaverage5 vertex.
+        z = {
+            hemi: np.asarray(
+                surface.vol_to_surf(
+                    img, fs[f"pial_{hemi}"], inner_mesh=fs[f"white_{hemi}"]
+                ),
+                dtype=np.float64,
+            )
+            for hemi in HEMIS
+        }
+        for hemi in HEMIS:
+            z[hemi][~cortex[hemi]] = 0.0
+        q = {hemi: encode_activation(z[hemi]) for hemi in HEMIS}
+        raw[item["id"]] = {"z": z, "q": q, "img": img}
+
+        # Where the highlighted area falls: each region's share of the summed
+        # activation (per vertex) across both hemispheres.
+        weights = {h: q[h].astype(np.float64) / 255 for h in HEMIS}
+        total = max(sum(w.sum() for w in weights.values()), 1e-9)
+        regions = []
+        for hemi in HEMIS:
+            for index, key in enumerate(destrieux_keys):
+                if key in not_cortex:
+                    continue
+                share = weights[hemi][destrieux_maps[hemi] == index].sum() / total
+                regions.append({"hemi": hemi, "key": key, "share": share})
+        regions.sort(key=lambda r: -r["share"])
+        top = [
+            {**r, "share": round(r["share"], 3)}
+            for r in regions[:6]
+            if r["share"] >= 0.03
+        ]
+        networks = []
+        for index, key in YEO_NETWORKS:
+            share = sum(
+                weights[h][atlas_raw["yeo7"][h] == index].sum() for h in HEMIS
+            ) / total
+            networks.append({"key": key, "share": round(float(share), 3)})
+        networks.sort(key=lambda n: -n["share"])
+
+        words = result["similar_words"]
+        terms = [
+            str(t) for t in words.index[words["weight_in_brain_map"] > 0][:8]
+        ]
+        recognised = [
+            str(t) for t in words.index[words["weight_in_query"] > 0]
+        ]
+
+        shown = sum(int((q[h] > 0).sum()) for h in HEMIS)
+
+        activities.append(
+            {
+                "id": item["id"],
+                "query": item["query"],
+                "recognisedTerms": recognised,
+                "relatedTerms": terms,
+                # Highest z on the cortex surface, and the share of cortex
+                # vertices shown (z >= zMin).
+                "peakZ": round(float(max(np.nanmax(z[h]) for h in HEMIS)), 2),
+                "coverage": round(shown / n_cortex, 3),
+                "topRegions": [
+                    {
+                        "hemi": r["hemi"],
+                        "key": r["key"],
+                        "lobe": lobe_of[r["key"]],
+                        "share": float(r["share"]),
+                    }
+                    for r in top
+                ],
+                "networks": networks,
+                **{
+                    hemi: write_array(
+                        f"activity/{item['id']}.{hemi}.u8.bin", q[hemi], "uint8"
+                    )
+                    for hemi in HEMIS
+                },
+            }
+        )
+        print(
+            f"  {item['id']:22s} peak z {activities[-1]['peakZ']:5.2f}"
+            f"  coverage {activities[-1]['coverage']:.3f}"
+            f"  terms {', '.join(terms[:4])}"
+        )
+
+    doc = {
+        "pipelineVersion": PIPELINE_VERSION,
+        "space": "fsaverage5",
+        "model": {
+            "name": "NeuroQuery",
+            "version": version("neuroquery"),
+            "data": f"neuroquery/neuroquery_data@{NEUROQUERY_COMMIT}",
+            "paper": "https://doi.org/10.7554/eLife.53385",
+        },
+        "projection": (
+            "nilearn.surface.vol_to_surf, depth sampling between the white "
+            "and pial fsaverage5 surfaces"
+        ),
+        "normalisation": {
+            "zMin": Z_MIN,
+            "zMax": Z_MAX,
+            "rule": (
+                "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, "
+                "linear; z above zMax = 255. Same rule for every map."
+            ),
+        },
+        "colormap": {
+            "name": COLORMAP[0],
+            "range": [COLORMAP[1], COLORMAP[2]],
+            "stops": colormap_stops(),
+        },
+        "activities": activities,
+    }
+    (OUT / "activities.json").write_text(json.dumps(doc, indent=2) + "\n")
+    return raw
+
+
+def plot_activities(manifest: dict, raw: dict) -> None:
+    """Volume map (as NeuroQuery shows it) next to our surface version."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from nilearn import plotting
+
+    out = PLOTS / "activities"
+    out.mkdir(parents=True, exist_ok=True)
+    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    sulc = {
+        h: np.fromfile(OUT / manifest["mesh"]["sulc"][h]["file"], dtype=np.uint8)
+        .astype(float)
+        for h in HEMIS
+    }
+    cmap = matplotlib.colors.ListedColormap(colormap_stops(256))
+    for activity_id, data in raw.items():
+        fig = plt.figure(figsize=(18, 4.2))
+        ax = fig.add_axes((0.0, 0.0, 0.34, 1.0))
+        plotting.plot_glass_brain(
+            data["img"],
+            threshold=Z_MIN,
+            vmax=Z_MAX,
+            display_mode="lzr",
+            plot_abs=False,
+            colorbar=True,
+            axes=ax,
+            figure=fig,
+            title=f"{activity_id}: volume z-map, z >= {Z_MIN}",
+        )
+        i = 0
+        for hemi in HEMIS:
+            for view in ("lateral", "medial"):
+                ax3d = fig.add_axes((0.36 + i * 0.16, 0.0, 0.16, 1.0), projection="3d")
+                values = data["q"][hemi].astype(float)
+                plotting.plot_surf_stat_map(
+                    fs[f"infl_{hemi}"],
+                    np.where(values > 0, values, np.nan),
+                    hemi=hemi,
+                    view=view,
+                    bg_map=sulc[hemi],
+                    cmap=cmap,
+                    vmin=1,
+                    vmax=255,
+                    colorbar=False,
+                    axes=ax3d,
+                    figure=fig,
+                )
+                ax3d.set_title(f"{hemi} {view} (site data)")
+                i += 1
+        fig.savefig(out / f"{activity_id}.png", dpi=70)
+        plt.close(fig)
+    print(f"  activity plots written to {out}")
+
+
+# --------------------------------------------------------------------------
 # Checks
 
 
@@ -349,6 +606,9 @@ def make_plots(manifest: dict, mesh_raw: dict, atlas_raw: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plots", action="store_true", help="write check plots")
+    parser.add_argument(
+        "--skip-activities", action="store_true", help="mesh and atlases only"
+    )
     args = parser.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -370,11 +630,18 @@ def main() -> None:
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
+    activity_raw = None
+    if not args.skip_activities:
+        print("Activities")
+        activity_raw = build_activities(manifest, atlas_raw)
+
     print("Checks")
     check_roundtrip(manifest, mesh_raw)
     size_report()
     if args.plots:
         make_plots(manifest, mesh_raw, atlas_raw)
+        if activity_raw:
+            plot_activities(manifest, activity_raw)
 
 
 if __name__ == "__main__":

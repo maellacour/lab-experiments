@@ -1,0 +1,1427 @@
+{
+  "pipelineVersion": "1",
+  "space": "fsaverage5",
+  "model": {
+    "name": "NeuroQuery",
+    "version": "1.1.0",
+    "data": "neuroquery/neuroquery_data@4580f86267fb7c14ac1f601e298cbed898d79f2d",
+    "paper": "https://doi.org/10.7554/eLife.53385"
+  },
+  "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
+  "normalisation": {
+    "zMin": 3.1,
+    "zMax": 8.0,
+    "rule": "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; z above zMax = 255. Same rule for every map."
+  },
+  "colormap": {
+    "name": "magma",
+    "range": [
+      0.25,
+      1.0
+    ],
+    "stops": [
+      "#51127c",
+      "#5a167e",
+      "#641a80",
+      "#6d1d81",
+      "#762181",
+      "#802582",
+      "#8b2981",
+      "#942c80",
+      "#9e2f7f",
+      "#a8327d",
+      "#b2357b",
+      "#bd3977",
+      "#c73d73",
+      "#d0416f",
+      "#d9466b",
+      "#e24d66",
+      "#ea5661",
+      "#f05f5e",
+      "#f4695c",
+      "#f8745c",
+      "#fa7f5e",
+      "#fc8c63",
+      "#fd9869",
+      "#fea36f",
+      "#feae77",
+      "#feb97f",
+      "#fec68a",
+      "#fed194",
+      "#fddc9e",
+      "#fde7a9",
+      "#fcf2b4",
+      "#fcfdbf"
+    ]
+  },
+  "activities": [
+    {
+      "id": "reading",
+      "query": "reading words",
+      "recognisedTerms": [
+        "word",
+        "reading"
+      ],
+      "relatedTerms": [
+        "word",
+        "left",
+        "visual",
+        "temporal",
+        "fusiform",
+        "parietal",
+        "visual word",
+        "language"
+      ],
+      "peakZ": 17.31,
+      "coverage": 0.053,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_oc-temp_lat",
+          "lobe": "temporal",
+          "share": 0.133
+        },
+        {
+          "hemi": "left",
+          "key": "S_precentral-inf-part",
+          "lobe": "frontal",
+          "share": 0.125
+        },
+        {
+          "hemi": "left",
+          "key": "G_temporal_inf",
+          "lobe": "temporal",
+          "share": 0.119
+        },
+        {
+          "hemi": "left",
+          "key": "G_oc-temp_lat-fusifor",
+          "lobe": "temporal",
+          "share": 0.101
+        },
+        {
+          "hemi": "left",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.089
+        },
+        {
+          "hemi": "left",
+          "key": "G_front_inf-Triangul",
+          "lobe": "frontal",
+          "share": 0.071
+        }
+      ],
+      "networks": [
+        {
+          "key": "dorsal-attention",
+          "share": 0.335
+        },
+        {
+          "key": "default",
+          "share": 0.198
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.168
+        },
+        {
+          "key": "visual",
+          "share": 0.105
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.104
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.046
+        },
+        {
+          "key": "limbic",
+          "share": 0.045
+        }
+      ],
+      "left": {
+        "file": "activity/reading.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/reading.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "music",
+      "query": "listening to music",
+      "recognisedTerms": [
+        "music",
+        "listening"
+      ],
+      "relatedTerms": [
+        "auditory",
+        "speech",
+        "music",
+        "auditory cortex",
+        "insula",
+        "temporal",
+        "sound",
+        "sentence"
+      ],
+      "peakZ": 24.67,
+      "coverage": 0.102,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.15
+        },
+        {
+          "hemi": "left",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.112
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.11
+        },
+        {
+          "hemi": "right",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.106
+        },
+        {
+          "hemi": "left",
+          "key": "G_and_S_subcentral",
+          "lobe": "frontal",
+          "share": 0.049
+        },
+        {
+          "hemi": "right",
+          "key": "S_circular_insula_inf",
+          "lobe": "insula",
+          "share": 0.048
+        }
+      ],
+      "networks": [
+        {
+          "key": "somatomotor",
+          "share": 0.64
+        },
+        {
+          "key": "default",
+          "share": 0.249
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.101
+        },
+        {
+          "key": "limbic",
+          "share": 0.008
+        },
+        {
+          "key": "visual",
+          "share": 0.001
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.001
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/music.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/music.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "faces",
+      "query": "face recognition",
+      "recognisedTerms": [
+        "face recognition"
+      ],
+      "relatedTerms": [
+        "face",
+        "face recognition",
+        "ffa",
+        "fusiform",
+        "occipital",
+        "visual",
+        "right",
+        "sts"
+      ],
+      "peakZ": 31.7,
+      "coverage": 0.06,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "G_oc-temp_lat-fusifor",
+          "lobe": "temporal",
+          "share": 0.149
+        },
+        {
+          "hemi": "right",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.107
+        },
+        {
+          "hemi": "right",
+          "key": "G_and_S_occipital_inf",
+          "lobe": "occipital",
+          "share": 0.094
+        },
+        {
+          "hemi": "left",
+          "key": "G_oc-temp_lat-fusifor",
+          "lobe": "temporal",
+          "share": 0.089
+        },
+        {
+          "hemi": "left",
+          "key": "G_and_S_occipital_inf",
+          "lobe": "occipital",
+          "share": 0.069
+        },
+        {
+          "hemi": "right",
+          "key": "S_oc-temp_med_and_Lingual",
+          "lobe": "occipital",
+          "share": 0.064
+        }
+      ],
+      "networks": [
+        {
+          "key": "visual",
+          "share": 0.64
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.174
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.057
+        },
+        {
+          "key": "limbic",
+          "share": 0.056
+        },
+        {
+          "key": "default",
+          "share": 0.037
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.028
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.008
+        }
+      ],
+      "left": {
+        "file": "activity/faces.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/faces.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "speaking",
+      "query": "speech production",
+      "recognisedTerms": [
+        "speech production"
+      ],
+      "relatedTerms": [
+        "speech",
+        "motor",
+        "insula",
+        "auditory",
+        "sma",
+        "left",
+        "temporal",
+        "stg"
+      ],
+      "peakZ": 15.69,
+      "coverage": 0.093,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.172
+        },
+        {
+          "hemi": "left",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.134
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.132
+        },
+        {
+          "hemi": "right",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.102
+        },
+        {
+          "hemi": "left",
+          "key": "G_and_S_subcentral",
+          "lobe": "frontal",
+          "share": 0.056
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Plan_tempo",
+          "lobe": "temporal",
+          "share": 0.041
+        }
+      ],
+      "networks": [
+        {
+          "key": "somatomotor",
+          "share": 0.617
+        },
+        {
+          "key": "default",
+          "share": 0.294
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.082
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.003
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.002
+        },
+        {
+          "key": "visual",
+          "share": 0.001
+        },
+        {
+          "key": "limbic",
+          "share": 0.001
+        }
+      ],
+      "left": {
+        "file": "activity/speaking.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/speaking.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "understanding-speech",
+      "query": "speech comprehension",
+      "recognisedTerms": [
+        "speech",
+        "comprehension"
+      ],
+      "relatedTerms": [
+        "speech",
+        "sentence",
+        "auditory",
+        "temporal",
+        "left",
+        "language",
+        "motor",
+        "inferior"
+      ],
+      "peakZ": 15.18,
+      "coverage": 0.084,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.186
+        },
+        {
+          "hemi": "left",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.153
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.144
+        },
+        {
+          "hemi": "right",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.103
+        },
+        {
+          "hemi": "left",
+          "key": "G_and_S_subcentral",
+          "lobe": "frontal",
+          "share": 0.054
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Plan_tempo",
+          "lobe": "temporal",
+          "share": 0.041
+        }
+      ],
+      "networks": [
+        {
+          "key": "somatomotor",
+          "share": 0.584
+        },
+        {
+          "key": "default",
+          "share": 0.333
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.075
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.004
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.002
+        },
+        {
+          "key": "visual",
+          "share": 0.001
+        },
+        {
+          "key": "limbic",
+          "share": 0.001
+        }
+      ],
+      "left": {
+        "file": "activity/understanding-speech.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/understanding-speech.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "hands",
+      "query": "finger tapping hand movement",
+      "recognisedTerms": [
+        "hand",
+        "movement",
+        "finger tapping"
+      ],
+      "relatedTerms": [
+        "hand",
+        "motor",
+        "movement",
+        "cerebellum",
+        "m1",
+        "task",
+        "premotor",
+        "finger"
+      ],
+      "peakZ": 23.81,
+      "coverage": 0.131,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_central",
+          "lobe": "frontal",
+          "share": 0.108
+        },
+        {
+          "hemi": "left",
+          "key": "S_postcentral",
+          "lobe": "parietal",
+          "share": 0.104
+        },
+        {
+          "hemi": "left",
+          "key": "G_postcentral",
+          "lobe": "parietal",
+          "share": 0.095
+        },
+        {
+          "hemi": "right",
+          "key": "S_central",
+          "lobe": "frontal",
+          "share": 0.093
+        },
+        {
+          "hemi": "right",
+          "key": "S_postcentral",
+          "lobe": "parietal",
+          "share": 0.087
+        },
+        {
+          "hemi": "left",
+          "key": "G_precentral",
+          "lobe": "frontal",
+          "share": 0.076
+        }
+      ],
+      "networks": [
+        {
+          "key": "somatomotor",
+          "share": 0.713
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.257
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.019
+        },
+        {
+          "key": "visual",
+          "share": 0.011
+        },
+        {
+          "key": "limbic",
+          "share": 0.0
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.0
+        },
+        {
+          "key": "default",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/hands.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/hands.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "motor-planning",
+      "query": "motor planning",
+      "recognisedTerms": [
+        "motor planning"
+      ],
+      "relatedTerms": [
+        "motor",
+        "parietal",
+        "m1",
+        "sound",
+        "hand",
+        "premotor",
+        "sma",
+        "finger"
+      ],
+      "peakZ": 27.19,
+      "coverage": 0.17,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_central",
+          "lobe": "frontal",
+          "share": 0.106
+        },
+        {
+          "hemi": "right",
+          "key": "S_central",
+          "lobe": "frontal",
+          "share": 0.101
+        },
+        {
+          "hemi": "left",
+          "key": "G_postcentral",
+          "lobe": "parietal",
+          "share": 0.083
+        },
+        {
+          "hemi": "left",
+          "key": "G_precentral",
+          "lobe": "frontal",
+          "share": 0.082
+        },
+        {
+          "hemi": "left",
+          "key": "S_postcentral",
+          "lobe": "parietal",
+          "share": 0.068
+        },
+        {
+          "hemi": "right",
+          "key": "G_precentral",
+          "lobe": "frontal",
+          "share": 0.067
+        }
+      ],
+      "networks": [
+        {
+          "key": "somatomotor",
+          "share": 0.749
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.19
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.058
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.002
+        },
+        {
+          "key": "visual",
+          "share": 0.0
+        },
+        {
+          "key": "limbic",
+          "share": 0.0
+        },
+        {
+          "key": "default",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/motor-planning.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/motor-planning.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "pain",
+      "query": "pain",
+      "recognisedTerms": [
+        "pain"
+      ],
+      "relatedTerms": [
+        "pain",
+        "insula",
+        "thalamus",
+        "brainstem",
+        "somatosensory",
+        "cingulate",
+        "stimulation",
+        "s1"
+      ],
+      "peakZ": 9.55,
+      "coverage": 0.051,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "G_pariet_inf-Supramar",
+          "lobe": "parietal",
+          "share": 0.209
+        },
+        {
+          "hemi": "right",
+          "key": "Lat_Fis-post",
+          "lobe": "temporal",
+          "share": 0.186
+        },
+        {
+          "hemi": "left",
+          "key": "G_pariet_inf-Supramar",
+          "lobe": "parietal",
+          "share": 0.126
+        },
+        {
+          "hemi": "right",
+          "key": "G_insular_short",
+          "lobe": "insula",
+          "share": 0.053
+        },
+        {
+          "hemi": "right",
+          "key": "G_and_S_paracentral",
+          "lobe": "frontal",
+          "share": 0.04
+        },
+        {
+          "hemi": "left",
+          "key": "G_and_S_cingul-Mid-Ant",
+          "lobe": "cingulate",
+          "share": 0.034
+        }
+      ],
+      "networks": [
+        {
+          "key": "ventral-attention",
+          "share": 0.5
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.39
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.07
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.037
+        },
+        {
+          "key": "limbic",
+          "share": 0.003
+        },
+        {
+          "key": "visual",
+          "share": 0.0
+        },
+        {
+          "key": "default",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/pain.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/pain.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "memories",
+      "query": "episodic memory retrieval",
+      "recognisedTerms": [
+        "retrieval",
+        "episodic memory"
+      ],
+      "relatedTerms": [
+        "memory",
+        "parietal",
+        "precuneus",
+        "hippocampus",
+        "temporal",
+        "left",
+        "task",
+        "word"
+      ],
+      "peakZ": 10.2,
+      "coverage": 0.083,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_oc-temp_med_and_Lingual",
+          "lobe": "occipital",
+          "share": 0.131
+        },
+        {
+          "hemi": "right",
+          "key": "G_precuneus",
+          "lobe": "parietal",
+          "share": 0.106
+        },
+        {
+          "hemi": "right",
+          "key": "G_oc-temp_med-Parahip",
+          "lobe": "temporal",
+          "share": 0.1
+        },
+        {
+          "hemi": "left",
+          "key": "G_oc-temp_med-Parahip",
+          "lobe": "temporal",
+          "share": 0.093
+        },
+        {
+          "hemi": "left",
+          "key": "S_intrapariet_and_P_trans",
+          "lobe": "parietal",
+          "share": 0.074
+        },
+        {
+          "hemi": "left",
+          "key": "S_parieto_occipital",
+          "lobe": "occipital",
+          "share": 0.065
+        }
+      ],
+      "networks": [
+        {
+          "key": "default",
+          "share": 0.261
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.245
+        },
+        {
+          "key": "visual",
+          "share": 0.206
+        },
+        {
+          "key": "limbic",
+          "share": 0.156
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.132
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.001
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/memories.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/memories.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "navigation",
+      "query": "spatial navigation",
+      "recognisedTerms": [
+        "spatial navigation"
+      ],
+      "relatedTerms": [
+        "parahippocampal",
+        "hippocampus",
+        "parietal",
+        "precuneus",
+        "occipital",
+        "temporal",
+        "working",
+        "visual"
+      ],
+      "peakZ": 19.95,
+      "coverage": 0.131,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_oc-temp_med_and_Lingual",
+          "lobe": "occipital",
+          "share": 0.105
+        },
+        {
+          "hemi": "left",
+          "key": "G_oc-temp_med-Parahip",
+          "lobe": "temporal",
+          "share": 0.105
+        },
+        {
+          "hemi": "right",
+          "key": "G_oc-temp_med-Parahip",
+          "lobe": "temporal",
+          "share": 0.094
+        },
+        {
+          "hemi": "right",
+          "key": "S_oc-temp_med_and_Lingual",
+          "lobe": "occipital",
+          "share": 0.074
+        },
+        {
+          "hemi": "right",
+          "key": "G_precuneus",
+          "lobe": "parietal",
+          "share": 0.07
+        },
+        {
+          "hemi": "left",
+          "key": "G_parietal_sup",
+          "lobe": "parietal",
+          "share": 0.043
+        }
+      ],
+      "networks": [
+        {
+          "key": "visual",
+          "share": 0.485
+        },
+        {
+          "key": "limbic",
+          "share": 0.152
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.149
+        },
+        {
+          "key": "default",
+          "share": 0.149
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.064
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.001
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/navigation.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/navigation.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "arithmetic",
+      "query": "mental calculation",
+      "recognisedTerms": [
+        "mental",
+        "calculation"
+      ],
+      "relatedTerms": [
+        "parietal",
+        "frontal",
+        "intraparietal",
+        "auditory",
+        "language",
+        "left",
+        "ips",
+        "occipital"
+      ],
+      "peakZ": 19.53,
+      "coverage": 0.159,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "S_intrapariet_and_P_trans",
+          "lobe": "parietal",
+          "share": 0.153
+        },
+        {
+          "hemi": "left",
+          "key": "S_intrapariet_and_P_trans",
+          "lobe": "parietal",
+          "share": 0.145
+        },
+        {
+          "hemi": "left",
+          "key": "G_parietal_sup",
+          "lobe": "parietal",
+          "share": 0.089
+        },
+        {
+          "hemi": "left",
+          "key": "G_pariet_inf-Supramar",
+          "lobe": "parietal",
+          "share": 0.072
+        },
+        {
+          "hemi": "right",
+          "key": "G_parietal_sup",
+          "lobe": "parietal",
+          "share": 0.069
+        },
+        {
+          "hemi": "left",
+          "key": "S_postcentral",
+          "lobe": "parietal",
+          "share": 0.058
+        }
+      ],
+      "networks": [
+        {
+          "key": "dorsal-attention",
+          "share": 0.558
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.24
+        },
+        {
+          "key": "visual",
+          "share": 0.075
+        },
+        {
+          "key": "default",
+          "share": 0.056
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.038
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.034
+        },
+        {
+          "key": "limbic",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/arithmetic.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/arithmetic.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "inhibition",
+      "query": "response inhibition",
+      "recognisedTerms": [
+        "response inhibition"
+      ],
+      "relatedTerms": [
+        "motor",
+        "task",
+        "inferior",
+        "parietal",
+        "cingulate",
+        "inferior frontal gyrus",
+        "frontal",
+        "ifg"
+      ],
+      "peakZ": 8.94,
+      "coverage": 0.138,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "S_intrapariet_and_P_trans",
+          "lobe": "parietal",
+          "share": 0.088
+        },
+        {
+          "hemi": "left",
+          "key": "S_precentral-inf-part",
+          "lobe": "frontal",
+          "share": 0.071
+        },
+        {
+          "hemi": "left",
+          "key": "G_precentral",
+          "lobe": "frontal",
+          "share": 0.066
+        },
+        {
+          "hemi": "left",
+          "key": "G_front_sup",
+          "lobe": "frontal",
+          "share": 0.055
+        },
+        {
+          "hemi": "right",
+          "key": "S_precentral-inf-part",
+          "lobe": "frontal",
+          "share": 0.054
+        },
+        {
+          "hemi": "left",
+          "key": "S_central",
+          "lobe": "frontal",
+          "share": 0.048
+        }
+      ],
+      "networks": [
+        {
+          "key": "dorsal-attention",
+          "share": 0.273
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.226
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.219
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.217
+        },
+        {
+          "key": "default",
+          "share": 0.065
+        },
+        {
+          "key": "visual",
+          "share": 0.0
+        },
+        {
+          "key": "limbic",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/inhibition.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/inhibition.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "food",
+      "query": "food reward craving",
+      "recognisedTerms": [
+        "reward",
+        "craving",
+        "food"
+      ],
+      "relatedTerms": [
+        "reward",
+        "insula",
+        "striatum",
+        "visual",
+        "parahippocampal",
+        "ofc",
+        "prefrontal",
+        "somatosensory"
+      ],
+      "peakZ": 11.81,
+      "coverage": 0.009,
+      "topRegions": [
+        {
+          "hemi": "right",
+          "key": "G_subcallosal",
+          "lobe": "cingulate",
+          "share": 0.163
+        },
+        {
+          "hemi": "left",
+          "key": "S_orbital_med-olfact",
+          "lobe": "frontal",
+          "share": 0.162
+        },
+        {
+          "hemi": "right",
+          "key": "S_orbital_med-olfact",
+          "lobe": "frontal",
+          "share": 0.151
+        },
+        {
+          "hemi": "right",
+          "key": "G_and_S_cingul-Ant",
+          "lobe": "cingulate",
+          "share": 0.12
+        },
+        {
+          "hemi": "left",
+          "key": "G_subcallosal",
+          "lobe": "cingulate",
+          "share": 0.112
+        },
+        {
+          "hemi": "right",
+          "key": "G_rectus",
+          "lobe": "frontal",
+          "share": 0.053
+        }
+      ],
+      "networks": [
+        {
+          "key": "limbic",
+          "share": 0.713
+        },
+        {
+          "key": "default",
+          "share": 0.172
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.106
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.01
+        },
+        {
+          "key": "visual",
+          "share": 0.0
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.0
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.0
+        }
+      ],
+      "left": {
+        "file": "activity/food.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/food.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    {
+      "id": "languages",
+      "query": "bilingual language switching",
+      "recognisedTerms": [
+        "language",
+        "switching"
+      ],
+      "relatedTerms": [
+        "language",
+        "task",
+        "auditory",
+        "frontal",
+        "superior",
+        "left",
+        "speech",
+        "precuneus"
+      ],
+      "peakZ": 9.96,
+      "coverage": 0.056,
+      "topRegions": [
+        {
+          "hemi": "left",
+          "key": "S_temporal_sup",
+          "lobe": "temporal",
+          "share": 0.253
+        },
+        {
+          "hemi": "left",
+          "key": "S_precentral-inf-part",
+          "lobe": "frontal",
+          "share": 0.121
+        },
+        {
+          "hemi": "left",
+          "key": "G_front_inf-Opercular",
+          "lobe": "frontal",
+          "share": 0.102
+        },
+        {
+          "hemi": "left",
+          "key": "G_front_inf-Triangul",
+          "lobe": "frontal",
+          "share": 0.098
+        },
+        {
+          "hemi": "left",
+          "key": "G_precentral",
+          "lobe": "frontal",
+          "share": 0.068
+        },
+        {
+          "hemi": "left",
+          "key": "G_temp_sup-Lateral",
+          "lobe": "temporal",
+          "share": 0.045
+        }
+      ],
+      "networks": [
+        {
+          "key": "default",
+          "share": 0.453
+        },
+        {
+          "key": "ventral-attention",
+          "share": 0.192
+        },
+        {
+          "key": "frontoparietal",
+          "share": 0.154
+        },
+        {
+          "key": "somatomotor",
+          "share": 0.111
+        },
+        {
+          "key": "dorsal-attention",
+          "share": 0.086
+        },
+        {
+          "key": "limbic",
+          "share": 0.004
+        },
+        {
+          "key": "visual",
+          "share": 0.001
+        }
+      ],
+      "left": {
+        "file": "activity/languages.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "activity/languages.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    }
+  ]
+}

@@ -13,8 +13,8 @@ python3 -m venv .venv
 .venv/bin/python build_brain_data.py --plots
 ```
 
-Downloads (fsaverage5 via nilearn, Destrieux, Yeo 2011, later the NeuroQuery
-model) are cached in `pipeline/.cache/` (git-ignored). Check plots go to
+Downloads (fsaverage5 via nilearn, Destrieux, Yeo 2011, and the NeuroQuery
+model, about 56 MB) are cached in `pipeline/.cache/` (git-ignored). Check plots go to
 `pipeline/.cache/plots/`.
 
 Running it twice gives byte-identical files: no timestamps, fixed inputs
@@ -36,9 +36,30 @@ every file with its dtype, length and how to decode it.
 | `atlas/destrieux.{hemi}.u8.bin` | Destrieux label index per vertex |
 | `atlas/lobes.{hemi}.u8.bin` | Lobe per vertex (0 = none), from `lobes.yml` |
 | `atlas/yeo7.{hemi}.u8.bin` | Yeo 7-network index per vertex (0 = none) |
+| `activity/{id}.{hemi}.u8.bin` | Activation per vertex for one activity (see below) |
+| `activities.json` | Per activity: exact query, terms NeuroQuery used, top regions, network shares, files; plus the normalisation rule and colour map |
+
+## Activity maps
+
+For each entry in `activities.yml`:
+
+1. The query text goes to the NeuroQuery pre-trained model, which returns a
+   z-map (a volume in MNI space).
+2. `nilearn.surface.vol_to_surf` samples it on fsaverage5, between the white
+   and pial surfaces (depth sampling).
+3. Medial-wall vertices (Destrieux "Medial_wall" / "Unknown") are set to 0:
+   they are not cortex, and projection there picks up deep, subcortical values.
+4. One rule for every map: z below 3.1 is not shown (0); z from 3.1 to 8 maps
+   linearly to 1..255; z above 8 is 255. Only positive values are kept.
+5. Top regions: each Destrieux region's share of the summed activation over
+   both hemispheres (per vertex). Network shares: the same, per Yeo network.
+
+Check plots in `.cache/plots/activities/` show NeuroQuery's volume map (glass
+brain) next to the surface data the site uses.
 
 ## Files
 
 - `build_brain_data.py`: the pipeline.
 - `lobes.yml`: hand-written Destrieux → lobe table (**needs review**).
+- `activities.yml`: activity id → NeuroQuery query text (**needs review**).
 - `requirements.txt`: direct dependencies. `requirements.lock`: full freeze.

@@ -1,0 +1,39 @@
+# Everyday activities -> the exact text sent to NeuroQuery.
+#
+# `id` is stable (file names, URLs, src/content/brain/activities.ts).
+# `query` is what the model reads; it is shown on the site next to the map.
+# Display names and explanations live in src/content/brain/activities.ts.
+#
+# NEEDS REVIEW (Maël): query wording. NeuroQuery maps a query onto the terms
+# of its vocabulary; the terms it actually used are exported in
+# activities.json (`relatedTerms`) so each wording can be checked.
+
+activities:
+  - id: reading
+    query: reading words
+  - id: music
+    query: listening to music
+  - id: faces
+    query: face recognition
+  - id: speaking
+    query: speech production
+  - id: understanding-speech
+    query: speech comprehension
+  - id: hands
+    query: finger tapping hand movement
+  - id: motor-planning
+    query: motor planning
+  - id: pain
+    query: pain
+  - id: memories
+    query: episodic memory retrieval
+  - id: navigation
+    query: spatial navigation
+  - id: arithmetic
+    query: mental calculation
+  - id: inhibition
+    query: response inhibition
+  - id: food
+    query: food reward craving
+  - id: languages
+    query: bilingual language switching
