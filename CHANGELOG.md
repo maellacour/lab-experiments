@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
 ### Added
 
 - The Lab: a site for interactive, data-driven visualisations at
@@ -54,3 +56,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The texts on the brain page are drafted from the cited publications and
   await review: all 45 are marked `needs-review`, none is approved yet. The
   status is shown on `/brain/data` and tracked in `sources/REVIEW.md`.
+
+[Unreleased]: https://github.com/maellacour/lab-experiments/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/maellacour/lab-experiments/releases/tag/v1.0.0
