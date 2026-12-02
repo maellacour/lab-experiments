@@ -53,6 +53,10 @@ For each entry in `activities.yml`:
    linearly to 1..255; z above 8 is 255. Only positive values are kept.
 5. Top regions: each Destrieux region's share of the summed activation over
    both hemispheres (per vertex). Network shares: the same, per Yeo network.
+6. Best view: for each camera preset of the site (left, right, top, underside,
+   front, back, inside left, inside right), a coarse depth buffer finds which
+   vertices of the folded brain the camera can see. The preset that sees the
+   most activation is exported as `view`.
 
 Check plots in `.cache/plots/activities/` show NeuroQuery's volume map (glass
 brain) next to the surface data the site uses.

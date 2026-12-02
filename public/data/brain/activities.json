@@ -142,6 +142,7 @@
           "share": 0.045
         }
       ],
+      "view": "bottom",
       "left": {
         "file": "activity/reading.left.u8.bin",
         "dtype": "uint8",
@@ -240,6 +241,7 @@
           "share": 0.0
         }
       ],
+      "view": "left",
       "left": {
         "file": "activity/music.left.u8.bin",
         "dtype": "uint8",
@@ -337,6 +339,7 @@
           "share": 0.008
         }
       ],
+      "view": "bottom",
       "left": {
         "file": "activity/faces.left.u8.bin",
         "dtype": "uint8",
@@ -434,6 +437,7 @@
           "share": 0.001
         }
       ],
+      "view": "left",
       "left": {
         "file": "activity/speaking.left.u8.bin",
         "dtype": "uint8",
@@ -532,6 +536,7 @@
           "share": 0.001
         }
       ],
+      "view": "left",
       "left": {
         "file": "activity/understanding-speech.left.u8.bin",
         "dtype": "uint8",
@@ -631,6 +636,7 @@
           "share": 0.0
         }
       ],
+      "view": "top",
       "left": {
         "file": "activity/hands.left.u8.bin",
         "dtype": "uint8",
@@ -728,6 +734,7 @@
           "share": 0.0
         }
       ],
+      "view": "top",
       "left": {
         "file": "activity/motor-planning.left.u8.bin",
         "dtype": "uint8",
@@ -825,6 +832,7 @@
           "share": 0.0
         }
       ],
+      "view": "right",
       "left": {
         "file": "activity/pain.left.u8.bin",
         "dtype": "uint8",
@@ -923,6 +931,7 @@
           "share": 0.0
         }
       ],
+      "view": "medial-right",
       "left": {
         "file": "activity/memories.left.u8.bin",
         "dtype": "uint8",
@@ -1020,6 +1029,7 @@
           "share": 0.0
         }
       ],
+      "view": "bottom",
       "left": {
         "file": "activity/navigation.left.u8.bin",
         "dtype": "uint8",
@@ -1118,6 +1128,7 @@
           "share": 0.0
         }
       ],
+      "view": "top",
       "left": {
         "file": "activity/arithmetic.left.u8.bin",
         "dtype": "uint8",
@@ -1215,6 +1226,7 @@
           "share": 0.0
         }
       ],
+      "view": "top",
       "left": {
         "file": "activity/inhibition.left.u8.bin",
         "dtype": "uint8",
@@ -1312,6 +1324,7 @@
           "share": 0.0
         }
       ],
+      "view": "right",
       "left": {
         "file": "activity/taste.left.u8.bin",
         "dtype": "uint8",
@@ -1410,6 +1423,7 @@
           "share": 0.001
         }
       ],
+      "view": "left",
       "left": {
         "file": "activity/languages.left.u8.bin",
         "dtype": "uint8",

@@ -81,6 +81,20 @@ Z_MAX = 8.0
 # the darkest end is skipped so weak activation still reads on a grey brain.
 COLORMAP = ("magma", 0.25, 1.0)
 
+# Camera presets the site can turn to (ids match src/lib/brain/views.ts):
+# direction from the brain to the camera (RAS), and the hemispheres shown.
+# The "medial" views hide the other hemisphere to look at the inner side.
+CAMERA_VIEWS = {
+    "left": ((-1, 0, 0), HEMIS),
+    "right": ((1, 0, 0), HEMIS),
+    "top": ((0, 0, 1), HEMIS),
+    "bottom": ((0, 0, -1), HEMIS),
+    "front": ((0, 1, 0), HEMIS),
+    "back": ((0, -1, 0), HEMIS),
+    "medial-left": ((1, 0, 0), ("left",)),
+    "medial-right": ((-1, 0, 0), ("right",)),
+}
+
 
 # --------------------------------------------------------------------------
 # Small helpers
@@ -296,6 +310,67 @@ def load_neuroquery():
     return NeuroQueryModel.from_data_dir(str(model_dir))
 
 
+def vertex_normals(mesh) -> np.ndarray:
+    """Unit outward normal per vertex (area-weighted face normals)."""
+    coords = np.asarray(mesh.coordinates, dtype=np.float64)
+    faces = np.asarray(mesh.faces)
+    a, b, c = (coords[faces[:, i]] for i in range(3))
+    face_normals = np.cross(b - a, c - a)
+    normals = np.zeros_like(coords)
+    for i in range(3):
+        np.add.at(normals, faces[:, i], face_normals)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    # FreeSurfer faces wind so normals point out of the brain; fail loudly
+    # if that ever changes, since view scoring depends on it.
+    if np.mean(np.einsum("ij,ij->i", normals, coords - coords.mean(axis=0)) > 0) < 0.6:
+        raise SystemExit("Vertex normals do not point outward")
+    return normals
+
+
+def view_visibility(meshes: dict, direction, hemis) -> dict:
+    """How well a far-away camera sees each vertex, per shown hemisphere.
+
+    A coarse depth buffer: surface points (vertices, edge midpoints, face
+    centres) are dropped on a 2.5 mm grid facing the camera, keeping the
+    nearest depth per cell. A vertex is seen if it is within 2.5 mm of that
+    depth; it then counts by how directly its surface faces the camera.
+    """
+    cell = tolerance = 2.5
+    d = np.asarray(direction, dtype=np.float64)
+    d /= np.linalg.norm(d)
+    helper = np.array([0.0, 0.0, 1.0]) if abs(d[2]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    u = np.cross(helper, d)
+    u /= np.linalg.norm(u)
+    v = np.cross(d, u)
+
+    samples = []
+    for hemi in hemis:
+        coords = np.asarray(meshes[hemi].coordinates, dtype=np.float64)
+        faces = np.asarray(meshes[hemi].faces)
+        a, b, c = (coords[faces[:, i]] for i in range(3))
+        samples += [coords, (a + b) / 2, (b + c) / 2, (c + a) / 2, (a + b + c) / 3]
+    points = np.concatenate(samples)
+    origin = np.array([(points @ u).min(), (points @ v).min()])
+
+    def cells(xyz):
+        ij = np.floor((np.stack([xyz @ u, xyz @ v], axis=1) - origin) / cell)
+        return ij.astype(np.int64)
+
+    ij = cells(points)
+    shape = ij.max(axis=0) + 1
+    nearest = np.full(shape, -np.inf)
+    np.maximum.at(nearest, (ij[:, 0], ij[:, 1]), points @ d)
+
+    out = {}
+    for hemi in hemis:
+        coords = np.asarray(meshes[hemi].coordinates, dtype=np.float64)
+        ij = cells(coords)
+        visible = coords @ d >= nearest[ij[:, 0], ij[:, 1]] - tolerance
+        facing = np.clip(vertex_normals(meshes[hemi]) @ d, 0.0, None)
+        out[hemi] = visible * facing
+    return out
+
+
 def encode_activation(z: np.ndarray) -> np.ndarray:
     z = np.nan_to_num(z, nan=0.0)
     t = np.clip((z - Z_MIN) / (Z_MAX - Z_MIN), 0.0, 1.0)
@@ -330,6 +405,10 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
     # Projection there picks up deep (subcortical) values, so it is masked.
     cortex = {h: ~np.isin(destrieux_maps[h], non_cortex_ids) for h in HEMIS}
     n_cortex = sum(int(cortex[h].sum()) for h in HEMIS)
+    pial = {h: surface.load_surf_mesh(fs[f"pial_{h}"]) for h in HEMIS}
+    # Per camera preset and hemisphere: how well the camera sees each vertex
+    # of the folded brain (0 = hidden or facing away, 1 = facing the camera).
+    seen = {view: view_visibility(pial, *spec) for view, spec in CAMERA_VIEWS.items()}
     lobe_of = yaml.safe_load((ROOT / "lobes.yml").read_text())["destrieux"]
 
     activities = []
@@ -379,6 +458,13 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
             networks.append({"key": key, "share": round(float(share), 3)})
         networks.sort(key=lambda n: -n["share"])
 
+        # Best camera preset: the one that sees the most activation.
+        view_scores = {
+            view: sum(float((weights[h] * vis[h]).sum()) for h in vis)
+            for view, vis in seen.items()
+        }
+        best_view = max(view_scores, key=view_scores.get)
+
         words = result["similar_words"]
         terms = [
             str(t) for t in words.index[words["weight_in_brain_map"] > 0][:8]
@@ -409,6 +495,7 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
                     for r in top
                 ],
                 "networks": networks,
+                "view": best_view,
                 **{
                     hemi: write_array(
                         f"activity/{item['id']}.{hemi}.u8.bin", q[hemi], "uint8"
@@ -420,6 +507,7 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
         print(
             f"  {item['id']:22s} peak z {activities[-1]['peakZ']:5.2f}"
             f"  coverage {activities[-1]['coverage']:.3f}"
+            f"  view {best_view:12s}"
             f"  terms {', '.join(terms[:4])}"
         )
 
