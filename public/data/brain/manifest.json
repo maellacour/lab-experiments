@@ -1,11 +1,11 @@
 {
-  "pipelineVersion": "1",
+  "pipelineVersion": "2",
   "space": "fsaverage5",
   "sources": {
     "nilearn": "0.14.1",
     "nibabel": "5.5.0",
     "neuroquery": "1.1.0",
-    "yeo2011": "ThomasYeoLab/CBIG@634f676630929a71297852d01dd92a287103e861"
+    "yeo2011": "CBIG commit 634f676630929a71297852d01dd92a287103e861 (committed 2026-10-01)"
   },
   "mesh": {
     "verticesPerHemi": 10242,

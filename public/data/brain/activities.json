@@ -1,11 +1,11 @@
 {
-  "pipelineVersion": "1",
+  "pipelineVersion": "2",
   "space": "fsaverage5",
   "model": {
     "name": "NeuroQuery",
     "version": "1.1.0",
-    "data": "neuroquery/neuroquery_data@4580f86267fb7c14ac1f601e298cbed898d79f2d",
-    "paper": "https://doi.org/10.7554/eLife.53385"
+    "data": "neuroquery_data commit 4580f86267fb7c14ac1f601e298cbed898d79f2d (committed 2021-09-24)",
+    "corpusStudies": 13459
   },
   "projection": "nilearn.surface.vol_to_surf, depth sampling between the white and pial fsaverage5 surfaces",
   "normalisation": {
