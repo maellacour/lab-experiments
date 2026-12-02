@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Experiment } from "@/content/experiments";
-import { ReviewBadge } from "@/components/review-badge";
 
 // Image-forward card with a gradient scrim, like the portfolio's project cards.
 // The preview picture sits on a soft accent glow.
@@ -33,10 +32,7 @@ export function ExperimentCard({ experiment }: { experiment: Experiment }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
         <h3 className="font-display flex items-start justify-between gap-3 text-xl font-bold tracking-tight sm:text-2xl">
-          <span>
-            {experiment.title}
-            <ReviewBadge reviewed={experiment.reviewed} />
-          </span>
+          <span>{experiment.title}</span>
           <ArrowUpRight className="text-muted-foreground group-hover:text-primary mt-1 size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </h3>
         <p className="text-muted-foreground text-pretty">

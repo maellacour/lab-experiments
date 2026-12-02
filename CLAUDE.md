@@ -90,8 +90,8 @@ Mobile matters as much as desktop.
 
 - All user-visible copy lives in `src/content/` (TypeScript, typed), ready for
   a later FR version. Components never hard-code copy.
-- Every drafted entry has `reviewed: false` until Maël approves it. In
-  development a "needs review" badge shows next to it.
+- Every drafted entry has `reviewed: false` until Maël approves it. The flag
+  is not shown in the UI; search for it to list remaining drafts.
 - Copy rules (same as the portfolio): plain verbs, sentence case, active voice.
   No em dashes as sentence punctuation, no "not just X, but Y", no forced lists
   of three, no hollow connectors.

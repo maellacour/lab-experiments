@@ -1,6 +1,5 @@
 import { X } from "lucide-react";
 import { anatomyLayers, type AtlasId } from "@/content/brain/anatomy";
-import { ReviewBadge } from "@/components/review-badge";
 import { cn } from "@/lib/utils";
 
 export function AnatomySection({
@@ -56,7 +55,6 @@ export function AnatomySection({
           </button>
           <h2 className="font-display pr-8 text-xl font-bold tracking-tight">
             {region.name}
-            <ReviewBadge reviewed={region.reviewed} />
           </h2>
           <p className="mt-2 text-pretty">{region.summary}</p>
           <h3 className="text-muted-foreground mt-3 font-mono text-xs tracking-wider uppercase">
@@ -71,7 +69,6 @@ export function AnatomySection({
       ) : (
         <p className="text-muted-foreground text-sm text-pretty">
           {current.intro}
-          <ReviewBadge reviewed={current.reviewed} />
         </p>
       )}
 

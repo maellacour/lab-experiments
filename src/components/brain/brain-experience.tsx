@@ -18,7 +18,6 @@ import {
 import { activities, activitiesIntro } from "@/content/brain/activities";
 import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames } from "@/content/brain/regions";
-import { ReviewBadge } from "@/components/review-badge";
 import { loadActivities, type ActivitiesDoc } from "@/lib/brain/activities";
 import type { Surface } from "@/lib/brain/load";
 import { VIEWS, type ViewId } from "@/lib/brain/views";
@@ -339,7 +338,6 @@ export function BrainExperience() {
           </header>
           <p className="text-muted-foreground -mt-2 text-sm text-pretty lg:text-base">
             {brainIntro.description}
-            <ReviewBadge reviewed={brainIntro.reviewed} />
           </p>
 
           <div

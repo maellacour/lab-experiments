@@ -3,7 +3,6 @@ import { home } from "@/content/home";
 import { experiments } from "@/content/experiments";
 import { PageShell } from "@/components/layout/page-shell";
 import { ExperimentCard } from "@/components/experiment-card";
-import { ReviewBadge } from "@/components/review-badge";
 
 export const metadata: Metadata = {
   description: home.description,
@@ -19,10 +18,7 @@ export default function LabIndex() {
         </p>
         <h1 className="font-display text-foreground mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
           <span className="block">{home.title[0]}</span>
-          <span className="text-muted-foreground block">
-            {home.title[1]}
-            <ReviewBadge reviewed={home.reviewed} />
-          </span>
+          <span className="text-muted-foreground block">{home.title[1]}</span>
         </h1>
         <p className="text-muted-foreground mt-6 max-w-xl text-xl leading-relaxed text-pretty">
           {home.description}

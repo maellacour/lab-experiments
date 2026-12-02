@@ -1,5 +1,4 @@
 import { explainer } from "@/content/brain/explainer";
-import { ReviewBadge } from "@/components/review-badge";
 
 export function ExplainerSection() {
   return (
@@ -9,10 +8,7 @@ export function ExplainerSection() {
       </h2>
       {explainer.sections.map((s) => (
         <section key={s.title}>
-          <h3 className="font-semibold">
-            {s.title}
-            <ReviewBadge reviewed={s.reviewed} />
-          </h3>
+          <h3 className="font-semibold">{s.title}</h3>
           <p className="text-muted-foreground mt-1 text-pretty">{s.body}</p>
         </section>
       ))}

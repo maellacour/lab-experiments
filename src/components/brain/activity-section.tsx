@@ -3,7 +3,6 @@ import { activities, activitiesIntro } from "@/content/brain/activities";
 import { networks } from "@/content/brain/anatomy";
 import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames, lobeNames } from "@/content/brain/regions";
-import { ReviewBadge } from "@/components/review-badge";
 import type { ActivitiesDoc } from "@/lib/brain/activities";
 import { cn } from "@/lib/utils";
 import { activityIcons } from "./activity-icons";
@@ -46,7 +45,6 @@ export function ActivitySection({
           >
             {explainer.linkText}
           </button>
-          <ReviewBadge reviewed={intro.reviewed} />
         </span>
       </p>
 
@@ -92,7 +90,6 @@ export function ActivitySection({
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight">
               {copy.name}
-              <ReviewBadge reviewed={copy.reviewed} />
             </h2>
             <p className="mt-2 text-pretty">{copy.summary}</p>
             {copy.note && (
