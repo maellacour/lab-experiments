@@ -18,8 +18,11 @@ export default function LabIndex() {
           {home.eyebrow}
         </p>
         <h1 className="font-display text-foreground mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          {home.title}
-          <ReviewBadge reviewed={home.reviewed} />
+          <span className="block">{home.title[0]}</span>
+          <span className="text-muted-foreground block">
+            {home.title[1]}
+            <ReviewBadge reviewed={home.reviewed} />
+          </span>
         </h1>
         <p className="text-muted-foreground mt-6 max-w-xl text-xl leading-relaxed text-pretty">
           {home.description}
