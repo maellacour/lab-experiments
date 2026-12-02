@@ -34,19 +34,19 @@ const BrainCanvas = dynamic(() => import("./brain-canvas"), {
 type Mode = "anatomy" | "activity";
 
 const MODES: { id: Mode; label: string }[] = [
-  { id: "anatomy", label: "Anatomy" },
   { id: "activity", label: activitiesIntro.label },
+  { id: "anatomy", label: "Anatomy" },
 ];
 
-// Activity shown when the Activities tab is first opened.
+// The page opens on the Activities tab with this activity.
 const FIRST_ACTIVITY = "music";
 
 export function BrainExperience() {
-  const [mode, setMode] = useState<Mode>("anatomy");
+  const [mode, setMode] = useState<Mode>("activity");
   const [layer, setLayer] = useState<AtlasId>("lobes");
   const [surface, setSurface] = useState<Surface>("pial");
   const [selected, setSelected] = useState<string | null>(null);
-  const [activityId, setActivityId] = useState<string | null>(null);
+  const [activityId, setActivityId] = useState<string | null>(FIRST_ACTIVITY);
   const [doc, setDoc] = useState<ActivitiesDoc | null>(null);
   const [docError, setDocError] = useState(false);
   const [view, setView] = useState<{ id: ViewId; nonce: number }>({
