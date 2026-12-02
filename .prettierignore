@@ -1,0 +1,13 @@
+.next
+out
+build
+node_modules
+package-lock.json
+pipeline
+public/data
+
+# Authored docs, not machine-formatted
+CLAUDE.md
+README.md
+CREDITS.md
+CHANGELOG.md
