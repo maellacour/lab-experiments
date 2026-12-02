@@ -45,13 +45,16 @@ src/lib/brain/      data loading, shader material, camera views
 public/data/brain/  pipeline outputs (committed)
 public/images/      static brain picture (pipeline output)
 pipeline/           offline Python pipeline, see pipeline/README.md
-licenses/           licence texts that travel with the data
+sources/            provenance: registry, checksums, references, verify.py
 ```
 
 ## Content
 
-Every text on the site lives in `src/content/`. Entries drafted but not yet
-approved carry `reviewed: false`; search for it to list what is left to review.
+Every text on the site lives in `src/content/`. The brain texts are in
+`src/content/brain/*.json`: each factual text has an `id`, the `refs` it
+relies on (keys of `sources/references.bib`) and a `status` (`needs-source`,
+`needs-review` or `approved`). Only Maël sets `approved`; the review log is
+`sources/REVIEW.md`. A production build fails if any text is `needs-source`.
 Activity queries are in `pipeline/activities.yml`, and the lobe grouping in
 `pipeline/lobes.yml`.
 
@@ -72,8 +75,22 @@ python3 -m venv .venv
 ```
 
 Details, file formats and the normalisation rule: [pipeline/README.md](pipeline/README.md).
-Sources and licences: [CREDITS.md](CREDITS.md). The brain data is for education
-only, not for clinical use.
+The brain data is for education only, not for clinical use.
+
+## Sources and verification
+
+[`sources/`](sources/README.md) is the single entry point for provenance:
+where every source comes from (URL, version, licence, citation), the checksum
+of every input file, how every shipped file was produced, and the publication
+behind each sentence on the site. One command checks it all:
+
+```bash
+pip install -r sources/requirements.txt
+python sources/verify.py
+```
+
+The same check runs on GitHub for every push and pull request. The site shows
+the same information at `/brain/data`.
 
 ## Deployment
 
