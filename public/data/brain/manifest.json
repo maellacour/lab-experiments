@@ -1,0 +1,520 @@
+{
+  "pipelineVersion": "1",
+  "space": "fsaverage5",
+  "sources": {
+    "nilearn": "0.14.1",
+    "nibabel": "5.5.0",
+    "neuroquery": "1.1.0",
+    "yeo2011": "ThomasYeoLab/CBIG@634f676630929a71297852d01dd92a287103e861"
+  },
+  "mesh": {
+    "verticesPerHemi": 10242,
+    "faces": {
+      "left": {
+        "file": "mesh/faces.u16.bin",
+        "dtype": "uint16",
+        "length": 61440
+      },
+      "right": {
+        "file": "mesh/faces.u16.bin",
+        "dtype": "uint16",
+        "length": 61440
+      }
+    },
+    "surfaces": {
+      "pial": {
+        "left": {
+          "file": "mesh/left.pial.u16.bin",
+          "dtype": "uint16",
+          "length": 30726,
+          "components": 3,
+          "min": [
+            -68.788803,
+            -104.692032,
+            -48.324432
+          ],
+          "max": [
+            1.221563,
+            68.947372,
+            78.123993
+          ],
+          "maxErrorMm": 0.001325
+        },
+        "right": {
+          "file": "mesh/right.pial.u16.bin",
+          "dtype": "uint16",
+          "length": 30726,
+          "components": 3,
+          "min": [
+            -0.124603,
+            -104.431068,
+            -48.392254
+          ],
+          "max": [
+            69.846436,
+            69.156105,
+            79.210953
+          ],
+          "maxErrorMm": 0.001324
+        }
+      },
+      "inflated": {
+        "left": {
+          "file": "mesh/left.inflated.u16.bin",
+          "dtype": "uint16",
+          "length": 30726,
+          "components": 3,
+          "min": [
+            -41.5033,
+            -107.992859,
+            -72.938942
+          ],
+          "max": [
+            41.491089,
+            107.983215,
+            72.953262
+          ],
+          "maxErrorMm": 0.001647
+        },
+        "right": {
+          "file": "mesh/right.inflated.u16.bin",
+          "dtype": "uint16",
+          "length": 30726,
+          "components": 3,
+          "min": [
+            -40.896538,
+            -107.674767,
+            -73.290001
+          ],
+          "max": [
+            40.881977,
+            107.651215,
+            73.312653
+          ],
+          "maxErrorMm": 0.001643
+        }
+      }
+    },
+    "sulc": {
+      "limit": 1.353644,
+      "left": {
+        "file": "mesh/left.sulc.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "mesh/right.sulc.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    }
+  },
+  "atlases": {
+    "destrieux": {
+      "labels": [
+        {
+          "index": 0,
+          "key": "Unknown"
+        },
+        {
+          "index": 1,
+          "key": "G_and_S_frontomargin"
+        },
+        {
+          "index": 2,
+          "key": "G_and_S_occipital_inf"
+        },
+        {
+          "index": 3,
+          "key": "G_and_S_paracentral"
+        },
+        {
+          "index": 4,
+          "key": "G_and_S_subcentral"
+        },
+        {
+          "index": 5,
+          "key": "G_and_S_transv_frontopol"
+        },
+        {
+          "index": 6,
+          "key": "G_and_S_cingul-Ant"
+        },
+        {
+          "index": 7,
+          "key": "G_and_S_cingul-Mid-Ant"
+        },
+        {
+          "index": 8,
+          "key": "G_and_S_cingul-Mid-Post"
+        },
+        {
+          "index": 9,
+          "key": "G_cingul-Post-dorsal"
+        },
+        {
+          "index": 10,
+          "key": "G_cingul-Post-ventral"
+        },
+        {
+          "index": 11,
+          "key": "G_cuneus"
+        },
+        {
+          "index": 12,
+          "key": "G_front_inf-Opercular"
+        },
+        {
+          "index": 13,
+          "key": "G_front_inf-Orbital"
+        },
+        {
+          "index": 14,
+          "key": "G_front_inf-Triangul"
+        },
+        {
+          "index": 15,
+          "key": "G_front_middle"
+        },
+        {
+          "index": 16,
+          "key": "G_front_sup"
+        },
+        {
+          "index": 17,
+          "key": "G_Ins_lg_and_S_cent_ins"
+        },
+        {
+          "index": 18,
+          "key": "G_insular_short"
+        },
+        {
+          "index": 19,
+          "key": "G_occipital_middle"
+        },
+        {
+          "index": 20,
+          "key": "G_occipital_sup"
+        },
+        {
+          "index": 21,
+          "key": "G_oc-temp_lat-fusifor"
+        },
+        {
+          "index": 22,
+          "key": "G_oc-temp_med-Lingual"
+        },
+        {
+          "index": 23,
+          "key": "G_oc-temp_med-Parahip"
+        },
+        {
+          "index": 24,
+          "key": "G_orbital"
+        },
+        {
+          "index": 25,
+          "key": "G_pariet_inf-Angular"
+        },
+        {
+          "index": 26,
+          "key": "G_pariet_inf-Supramar"
+        },
+        {
+          "index": 27,
+          "key": "G_parietal_sup"
+        },
+        {
+          "index": 28,
+          "key": "G_postcentral"
+        },
+        {
+          "index": 29,
+          "key": "G_precentral"
+        },
+        {
+          "index": 30,
+          "key": "G_precuneus"
+        },
+        {
+          "index": 31,
+          "key": "G_rectus"
+        },
+        {
+          "index": 32,
+          "key": "G_subcallosal"
+        },
+        {
+          "index": 33,
+          "key": "G_temp_sup-G_T_transv"
+        },
+        {
+          "index": 34,
+          "key": "G_temp_sup-Lateral"
+        },
+        {
+          "index": 35,
+          "key": "G_temp_sup-Plan_polar"
+        },
+        {
+          "index": 36,
+          "key": "G_temp_sup-Plan_tempo"
+        },
+        {
+          "index": 37,
+          "key": "G_temporal_inf"
+        },
+        {
+          "index": 38,
+          "key": "G_temporal_middle"
+        },
+        {
+          "index": 39,
+          "key": "Lat_Fis-ant-Horizont"
+        },
+        {
+          "index": 40,
+          "key": "Lat_Fis-ant-Vertical"
+        },
+        {
+          "index": 41,
+          "key": "Lat_Fis-post"
+        },
+        {
+          "index": 42,
+          "key": "Medial_wall"
+        },
+        {
+          "index": 43,
+          "key": "Pole_occipital"
+        },
+        {
+          "index": 44,
+          "key": "Pole_temporal"
+        },
+        {
+          "index": 45,
+          "key": "S_calcarine"
+        },
+        {
+          "index": 46,
+          "key": "S_central"
+        },
+        {
+          "index": 47,
+          "key": "S_cingul-Marginalis"
+        },
+        {
+          "index": 48,
+          "key": "S_circular_insula_ant"
+        },
+        {
+          "index": 49,
+          "key": "S_circular_insula_inf"
+        },
+        {
+          "index": 50,
+          "key": "S_circular_insula_sup"
+        },
+        {
+          "index": 51,
+          "key": "S_collat_transv_ant"
+        },
+        {
+          "index": 52,
+          "key": "S_collat_transv_post"
+        },
+        {
+          "index": 53,
+          "key": "S_front_inf"
+        },
+        {
+          "index": 54,
+          "key": "S_front_middle"
+        },
+        {
+          "index": 55,
+          "key": "S_front_sup"
+        },
+        {
+          "index": 56,
+          "key": "S_interm_prim-Jensen"
+        },
+        {
+          "index": 57,
+          "key": "S_intrapariet_and_P_trans"
+        },
+        {
+          "index": 58,
+          "key": "S_oc_middle_and_Lunatus"
+        },
+        {
+          "index": 59,
+          "key": "S_oc_sup_and_transversal"
+        },
+        {
+          "index": 60,
+          "key": "S_occipital_ant"
+        },
+        {
+          "index": 61,
+          "key": "S_oc-temp_lat"
+        },
+        {
+          "index": 62,
+          "key": "S_oc-temp_med_and_Lingual"
+        },
+        {
+          "index": 63,
+          "key": "S_orbital_lateral"
+        },
+        {
+          "index": 64,
+          "key": "S_orbital_med-olfact"
+        },
+        {
+          "index": 65,
+          "key": "S_orbital-H_Shaped"
+        },
+        {
+          "index": 66,
+          "key": "S_parieto_occipital"
+        },
+        {
+          "index": 67,
+          "key": "S_pericallosal"
+        },
+        {
+          "index": 68,
+          "key": "S_postcentral"
+        },
+        {
+          "index": 69,
+          "key": "S_precentral-inf-part"
+        },
+        {
+          "index": 70,
+          "key": "S_precentral-sup-part"
+        },
+        {
+          "index": 71,
+          "key": "S_suborbital"
+        },
+        {
+          "index": 72,
+          "key": "S_subparietal"
+        },
+        {
+          "index": 73,
+          "key": "S_temporal_inf"
+        },
+        {
+          "index": 74,
+          "key": "S_temporal_sup"
+        },
+        {
+          "index": 75,
+          "key": "S_temporal_transverse"
+        }
+      ],
+      "left": {
+        "file": "atlas/destrieux.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "atlas/destrieux.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    "lobes": {
+      "labels": [
+        {
+          "index": 0,
+          "key": null
+        },
+        {
+          "index": 1,
+          "key": "frontal"
+        },
+        {
+          "index": 2,
+          "key": "parietal"
+        },
+        {
+          "index": 3,
+          "key": "temporal"
+        },
+        {
+          "index": 4,
+          "key": "occipital"
+        },
+        {
+          "index": 5,
+          "key": "insula"
+        },
+        {
+          "index": 6,
+          "key": "cingulate"
+        }
+      ],
+      "left": {
+        "file": "atlas/lobes.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "atlas/lobes.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    },
+    "yeo7": {
+      "labels": [
+        {
+          "index": 0,
+          "key": null
+        },
+        {
+          "index": 1,
+          "key": "visual"
+        },
+        {
+          "index": 2,
+          "key": "somatomotor"
+        },
+        {
+          "index": 3,
+          "key": "dorsal-attention"
+        },
+        {
+          "index": 4,
+          "key": "ventral-attention"
+        },
+        {
+          "index": 5,
+          "key": "limbic"
+        },
+        {
+          "index": 6,
+          "key": "frontoparietal"
+        },
+        {
+          "index": 7,
+          "key": "default"
+        }
+      ],
+      "left": {
+        "file": "atlas/yeo7.left.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      },
+      "right": {
+        "file": "atlas/yeo7.right.u8.bin",
+        "dtype": "uint8",
+        "length": 10242
+      }
+    }
+  }
+}

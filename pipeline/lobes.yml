@@ -1,0 +1,107 @@
+# Destrieux 2009 label -> lobe, used to derive the coarse "lobes" atlas.
+#
+# NEEDS REVIEW (Maël). This is a teaching simplification written by hand, not
+# a published atlas. Lobe borders are conventions: labels marked "# boundary"
+# sit across two lobes and were assigned to the one they mostly belong to.
+# `null` = not cortex we colour (medial wall, unknown).
+#
+# Six classes, as usually taught: the four lobes plus the insula and the
+# cingulate cortex (often grouped as the "limbic lobe").
+
+lobes:
+  - id: frontal
+  - id: parietal
+  - id: temporal
+  - id: occipital
+  - id: insula
+  - id: cingulate
+
+destrieux:
+  Unknown: null
+  Medial_wall: null
+
+  # Frontal
+  G_and_S_frontomargin: frontal
+  G_and_S_transv_frontopol: frontal
+  G_and_S_paracentral: frontal # boundary: paracentral lobule spans pre/postcentral
+  G_and_S_subcentral: frontal # boundary: below the central sulcus
+  G_front_inf-Opercular: frontal
+  G_front_inf-Orbital: frontal
+  G_front_inf-Triangul: frontal
+  G_front_middle: frontal
+  G_front_sup: frontal
+  G_orbital: frontal
+  G_precentral: frontal
+  G_rectus: frontal
+  Lat_Fis-ant-Horizont: frontal
+  Lat_Fis-ant-Vertical: frontal
+  S_central: frontal # boundary: the frontal/parietal border itself
+  S_front_inf: frontal
+  S_front_middle: frontal
+  S_front_sup: frontal
+  S_orbital_lateral: frontal
+  S_orbital_med-olfact: frontal
+  S_orbital-H_Shaped: frontal
+  S_precentral-inf-part: frontal
+  S_precentral-sup-part: frontal
+  S_suborbital: frontal
+
+  # Parietal
+  G_pariet_inf-Angular: parietal
+  G_pariet_inf-Supramar: parietal
+  G_parietal_sup: parietal
+  G_postcentral: parietal
+  G_precuneus: parietal
+  S_interm_prim-Jensen: parietal
+  S_intrapariet_and_P_trans: parietal
+  S_postcentral: parietal
+  S_subparietal: parietal
+  S_cingul-Marginalis: parietal # boundary: marginal ramus, behind the paracentral lobule
+
+  # Temporal
+  G_temp_sup-G_T_transv: temporal
+  G_temp_sup-Lateral: temporal
+  G_temp_sup-Plan_polar: temporal
+  G_temp_sup-Plan_tempo: temporal
+  G_temporal_inf: temporal
+  G_temporal_middle: temporal
+  G_oc-temp_lat-fusifor: temporal # boundary: fusiform runs into occipital
+  G_oc-temp_med-Parahip: temporal
+  Lat_Fis-post: temporal # boundary: posterior Sylvian fissure, also parietal
+  Pole_temporal: temporal
+  S_collat_transv_ant: temporal
+  S_oc-temp_lat: temporal # boundary
+  S_temporal_inf: temporal
+  S_temporal_sup: temporal
+  S_temporal_transverse: temporal
+
+  # Occipital
+  G_and_S_occipital_inf: occipital
+  G_cuneus: occipital
+  G_occipital_middle: occipital
+  G_occipital_sup: occipital
+  G_oc-temp_med-Lingual: occipital
+  Pole_occipital: occipital
+  S_calcarine: occipital
+  S_collat_transv_post: occipital
+  S_oc_middle_and_Lunatus: occipital
+  S_oc_sup_and_transversal: occipital
+  S_occipital_ant: occipital
+  S_oc-temp_med_and_Lingual: occipital # boundary
+  S_parieto_occipital: occipital # boundary: the parietal/occipital border itself
+
+  # Insula
+  G_Ins_lg_and_S_cent_ins: insula
+  G_insular_short: insula
+  S_circular_insula_ant: insula
+  S_circular_insula_inf: insula
+  S_circular_insula_sup: insula
+
+  # Cingulate
+  G_and_S_cingul-Ant: cingulate
+  G_and_S_cingul-Mid-Ant: cingulate
+  G_and_S_cingul-Mid-Post: cingulate
+  G_cingul-Post-dorsal: cingulate
+  G_cingul-Post-ventral: cingulate
+  G_subcallosal: cingulate
+  S_pericallosal: cingulate
