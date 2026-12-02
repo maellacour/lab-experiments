@@ -22,6 +22,7 @@ import {
   type ActivityIcon,
 } from "@/content/brain/activities";
 import { networks } from "@/content/brain/anatomy";
+import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames, lobeNames } from "@/content/brain/regions";
 import { ReviewBadge } from "@/components/review-badge";
 import type { ActivitiesDoc } from "@/lib/brain/activities";
@@ -51,11 +52,13 @@ export function ActivitySection({
   error,
   selected,
   onSelect,
+  onExplain,
 }: {
   doc: ActivitiesDoc | null;
   error: boolean;
   selected: string | null;
   onSelect: (id: string) => void;
+  onExplain: () => void;
 }) {
   const copy = activities.find((a) => a.id === selected);
   const data = doc?.activities.find((a) => a.id === selected);
@@ -66,7 +69,13 @@ export function ActivitySection({
       <p className="text-muted-foreground flex gap-2 text-sm text-pretty">
         <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
         <span>
-          {intro.reminder}
+          {intro.reminder}{" "}
+          <button
+            onClick={onExplain}
+            className="text-foreground focus-visible:ring-ring rounded font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            {explainer.linkText}
+          </button>
           <ReviewBadge reviewed={intro.reviewed} />
         </span>
       </p>

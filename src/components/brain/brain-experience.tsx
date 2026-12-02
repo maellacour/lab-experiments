@@ -9,6 +9,7 @@ import {
   type AtlasId,
 } from "@/content/brain/anatomy";
 import { activitiesIntro } from "@/content/brain/activities";
+import { explainer } from "@/content/brain/explainer";
 import { destrieuxNames } from "@/content/brain/regions";
 import { ReviewBadge } from "@/components/review-badge";
 import { loadActivities, type ActivitiesDoc } from "@/lib/brain/activities";
@@ -18,6 +19,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { ActivitySection } from "./activity-section";
 import { AnatomySection } from "./anatomy-section";
+import { ExplainerSection } from "./explainer-section";
 import { ViewControls } from "./view-controls";
 
 const BrainCanvas = dynamic(() => import("./brain-canvas"), {
@@ -31,11 +33,12 @@ const BrainCanvas = dynamic(() => import("./brain-canvas"), {
   ),
 });
 
-type Mode = "anatomy" | "activity";
+type Mode = "activity" | "anatomy" | "explain";
 
 const MODES: { id: Mode; label: string }[] = [
   { id: "activity", label: activitiesIntro.label },
   { id: "anatomy", label: "Anatomy" },
+  { id: "explain", label: explainer.label },
 ];
 
 // The page opens on the Activities tab with this activity.
@@ -69,7 +72,7 @@ export function BrainExperience() {
 
   // Activity metadata is only fetched once the Activities tab is opened.
   useEffect(() => {
-    if (mode !== "activity" || doc) return;
+    if (mode === "anatomy" || doc) return;
     let cancelled = false;
     loadActivities()
       .then((d) => !cancelled && setDoc(d))
@@ -100,8 +103,28 @@ export function BrainExperience() {
     if (next === "activity" && !activityId) setActivityId(FIRST_ACTIVITY);
   };
 
+  // The explainer keeps the current activity map on screen.
+  // Arrow keys move between tabs (WAI-ARIA tabs pattern).
+  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const index = MODES.findIndex((m) => m.id === mode);
+    const next =
+      e.key === "ArrowRight"
+        ? (index + 1) % MODES.length
+        : e.key === "ArrowLeft"
+          ? (index - 1 + MODES.length) % MODES.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? MODES.length - 1
+              : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    changeMode(MODES[next].id);
+    document.getElementById(`tab-${MODES[next].id}`)?.focus();
+  };
+
   const activity =
-    mode === "activity"
+    mode !== "anatomy"
       ? (doc?.activities.find((a) => a.id === activityId) ?? null)
       : null;
 
@@ -124,7 +147,7 @@ export function BrainExperience() {
       {/* Canvas: top of the screen on mobile, left of the panel on desktop. */}
       <div className="fixed inset-x-0 top-0 z-0 h-[60svh] lg:right-[27rem] lg:bottom-0 lg:h-auto">
         <BrainCanvas
-          mode={mode}
+          mode={mode === "anatomy" ? "anatomy" : "activity"}
           activity={activity}
           colormap={doc?.colormap.stops ?? null}
           regionNames={destrieuxNames.names}
@@ -181,7 +204,9 @@ export function BrainExperience() {
                 id={`tab-${m.id}`}
                 aria-selected={mode === m.id}
                 aria-controls={`panel-${m.id}`}
+                tabIndex={mode === m.id ? 0 : -1}
                 onClick={() => changeMode(m.id)}
+                onKeyDown={onTabKey}
                 className={cn(
                   "focus-visible:ring-ring -mb-px border-b-2 px-1 pb-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   mode === m.id
@@ -199,21 +224,24 @@ export function BrainExperience() {
             id={`panel-${mode}`}
             aria-labelledby={`tab-${mode}`}
           >
-            {mode === "anatomy" ? (
+            {mode === "anatomy" && (
               <AnatomySection
                 layer={layer}
                 onLayer={changeLayer}
                 selected={selected}
                 onSelect={setSelected}
               />
-            ) : (
+            )}
+            {mode === "activity" && (
               <ActivitySection
                 doc={doc}
                 error={docError}
                 selected={activityId}
                 onSelect={setActivityId}
+                onExplain={() => changeMode("explain")}
               />
             )}
+            {mode === "explain" && <ExplainerSection />}
           </div>
         </div>
       </aside>
