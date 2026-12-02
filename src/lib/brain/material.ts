@@ -28,6 +28,7 @@ uniform vec2 uHover;  // hovered index per atlas, -1 = none
 varying vec3 vColor;
 varying vec3 vNormal;
 varying vec3 vViewPosition;
+varying float vSulc;
 
 float matches(float label, float target) {
   return target < 0.0 ? 0.0 : 1.0 - step(0.5, abs(label - target));
@@ -50,6 +51,7 @@ void main() {
   vec3 lobe = tint(grey, uLobeColors[int(aLobe + 0.5)] * folds, aLobe, uFocus.x, uHover.x);
   vec3 network = tint(grey, uNetworkColors[int(aNetwork + 0.5)] * folds, aNetwork, uFocus.y, uHover.y);
   vColor = mix(lobe, network, uAtlasMix);
+  vSulc = aSulc;
 
   vec3 position = mix(aPial, aInflated, uInflate);
   vec3 normal = normalize(mix(aNormalPial, aNormalInflated, uInflate));
@@ -67,16 +69,31 @@ uniform float uRimStrength;
 varying vec3 vColor;
 varying vec3 vNormal;
 varying vec3 vViewPosition;
+varying float vSulc;
+
+// Lights live in view space, so they follow the camera and every view is lit
+// the same way: a key light from the upper left, the camera as a fill.
+const vec3 KEY = vec3(-0.45, 0.65, 0.62);
 
 void main() {
   vec3 n = normalize(vNormal);
   vec3 v = normalize(vViewPosition);
+  vec3 key = normalize(KEY);
+
   float facing = max(dot(n, v), 0.0);
-  // Headlight: the light follows the camera, so every view is lit the same.
-  float light = 0.35 + 0.65 * facing;
+  float keyDiffuse = max(dot(n, key), 0.0);
+  float sky = 0.5 + 0.5 * n.y; // soft top-down ambient
+  float light = 0.16 + 0.12 * sky + 0.5 * keyDiffuse + 0.32 * facing;
+
+  // Subtle highlight on the crowns of the gyri, muted inside the sulci.
+  float spec = pow(max(dot(n, normalize(key + v)), 0.0), 48.0);
+  spec *= 0.14 * (1.0 - 0.8 * vSulc);
+
   // Soft accent glow on the silhouette.
   float rim = pow(1.0 - facing, 3.0);
-  gl_FragColor = vec4(vColor * light + uRimColor * rim * uRimStrength, 1.0);
+
+  vec3 color = vColor * light + spec + uRimColor * rim * uRimStrength;
+  gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
 }
 `;
