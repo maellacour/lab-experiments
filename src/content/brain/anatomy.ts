@@ -31,7 +31,10 @@ export const brainIntro = {
   eyebrow: "Experiment",
   title: "Your brain, every day",
   description:
-    "Explore the main parts of the human brain. Drag to turn it, scroll or pinch to zoom, and pick an area to see what it does.",
+    "Pick an everyday activity and see where brain imaging studies report activity. Drag to turn the brain, scroll or pinch to zoom.",
+  anatomyHint: "Hover or pick an area",
+  showPanel: "Show details",
+  hidePanel: "Hide details",
   ogSubtitle:
     "A 3D brain showing where thousands of studies report activity for everyday tasks.",
   fallbackAlt:

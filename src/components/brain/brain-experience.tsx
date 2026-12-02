@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTheme } from "next-themes";
+import {
+  ChevronDown,
+  ChevronUp,
+  PanelRightClose,
+  PanelRightOpen,
+} from "lucide-react";
 import {
   anatomyLayers,
   brainIntro,
@@ -15,7 +21,7 @@ import { destrieuxNames } from "@/content/brain/regions";
 import { ReviewBadge } from "@/components/review-badge";
 import { loadActivities, type ActivitiesDoc } from "@/lib/brain/activities";
 import type { Surface } from "@/lib/brain/load";
-import type { ViewId } from "@/lib/brain/views";
+import { VIEWS, type ViewId } from "@/lib/brain/views";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useWebGL2 } from "@/lib/use-webgl2";
 import brainImage from "../../../public/images/brain-music.png";
@@ -23,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { ActivitySection } from "./activity-section";
 import { AnatomySection } from "./anatomy-section";
 import { ExplainerSection } from "./explainer-section";
+import { NowShowing, type NowShowingContent } from "./now-showing";
 import { ViewControls } from "./view-controls";
 
 const BrainCanvas = dynamic(() => import("./brain-canvas"), {
@@ -47,14 +54,17 @@ const MODES: { id: Mode; label: string }[] = [
 // The page opens on the Activities tab with this activity.
 const FIRST_ACTIVITY = "music";
 // Autoplay: time each activity stays on screen before the next one.
-const AUTOPLAY_MS = 7000;
+const AUTOPLAY_MS = 5000;
+
+const roundButton =
+  "text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring grid size-8 shrink-0 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none";
 
 export function BrainExperience() {
   const [mode, setMode] = useState<Mode>("activity");
   const [layer, setLayer] = useState<AtlasId>("lobes");
   const [surface, setSurface] = useState<Surface>("pial");
   const [selected, setSelected] = useState<string | null>(null);
-  const [activityId, setActivityId] = useState<string | null>(FIRST_ACTIVITY);
+  const [activityId, setActivityId] = useState<string>(FIRST_ACTIVITY);
   const [doc, setDoc] = useState<ActivitiesDoc | null>(null);
   const [docError, setDocError] = useState(false);
   const [view, setView] = useState<{ id: ViewId; nonce: number }>({
@@ -62,6 +72,8 @@ export function BrainExperience() {
     nonce: 0,
   });
   const [playing, setPlaying] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const panelToggled = useRef(false);
   const reducedMotion = useReducedMotion();
   const webgl = useWebGL2();
   const { resolvedTheme } = useTheme();
@@ -77,7 +89,7 @@ export function BrainExperience() {
     return { colors, names };
   }, []);
 
-  // Activity metadata is only fetched once the Activities tab is opened.
+  // Activity metadata is only fetched once it is needed.
   useEffect(() => {
     if (mode === "anatomy" || doc) return;
     let cancelled = false;
@@ -92,20 +104,40 @@ export function BrainExperience() {
     };
   }, [mode, doc]);
 
+  const goTo = (id: ViewId) => setView((v) => ({ id, nonce: v.nonce + 1 }));
+  const stepActivity = (delta: number) =>
+    setActivityId((id) => {
+      const index = activities.findIndex((a) => a.id === id);
+      const count = activities.length;
+      return activities[(index + delta + count) % count].id;
+    });
+
   // Autoplay starts on its own once the brain can render, unless the
-  // visitor prefers reduced motion. It stops for good when they take over.
+  // visitor prefers reduced motion. It stops when they take over: picking an
+  // activity, changing tab, or moving the brain.
   useEffect(() => {
     if (webgl && !reducedMotion) setPlaying(true);
   }, [webgl, reducedMotion]);
 
   useEffect(() => {
     if (!playing || mode !== "activity") return;
-    const timer = window.setTimeout(() => {
-      const index = activities.findIndex((a) => a.id === activityId);
-      setActivityId(activities[(index + 1) % activities.length].id);
-    }, AUTOPLAY_MS);
+    const timer = window.setTimeout(() => stepActivity(1), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
   }, [playing, mode, activityId]);
+
+  // The explainer keeps the current activity map on screen.
+  const activity =
+    mode !== "anatomy"
+      ? (doc?.activities.find((a) => a.id === activityId) ?? null)
+      : null;
+
+  // Each activity comes with the camera preset that sees most of its map
+  // (computed by the pipeline); turn the brain to it.
+  const shownId = activity?.id;
+  const bestView = activity?.view;
+  useEffect(() => {
+    if (shownId && bestView && bestView in VIEWS) goTo(bestView as ViewId);
+  }, [shownId, bestView]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -115,7 +147,17 @@ export function BrainExperience() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const goTo = (id: ViewId) => setView((v) => ({ id, nonce: v.nonce + 1 }));
+  // Keep keyboard focus on the button that brings the panel back (or hides
+  // it again) after a toggle.
+  useEffect(() => {
+    if (!panelToggled.current) return;
+    document.getElementById(panelOpen ? "panel-hide" : "panel-show")?.focus();
+  }, [panelOpen]);
+  const togglePanel = (open: boolean) => {
+    panelToggled.current = true;
+    setPanelOpen(open);
+  };
+
   const changeLayer = (id: AtlasId) => {
     setLayer(id);
     setSelected(null);
@@ -123,7 +165,8 @@ export function BrainExperience() {
   const changeMode = (next: Mode) => {
     setPlaying(false);
     setMode(next);
-    if (next === "activity" && !activityId) setActivityId(FIRST_ACTIVITY);
+    // Anatomy shows the whole brain; activity views may hide one half.
+    if (next === "anatomy") goTo("default");
   };
 
   // Arrow keys move between tabs (WAI-ARIA tabs pattern).
@@ -145,11 +188,18 @@ export function BrainExperience() {
     document.getElementById(`tab-${MODES[next].id}`)?.focus();
   };
 
-  // The explainer keeps the current activity map on screen.
-  const activity =
-    mode !== "anatomy"
-      ? (doc?.activities.find((a) => a.id === activityId) ?? null)
-      : null;
+  // What the card on top of the brain says is on screen.
+  const currentLayer = anatomyLayers.find((l) => l.id === layer)!;
+  const region = currentLayer.regions.find((r) => r.key === selected);
+  const nowShowing: NowShowingContent =
+    mode === "anatomy"
+      ? { kind: "anatomy", layer: currentLayer.label, region }
+      : {
+          kind: "activity",
+          copy: activities.find((a) => a.id === activityId)!,
+          query: activity?.query,
+          doc,
+        };
 
   // View controls only make sense with the 3D brain.
   const controls =
@@ -158,8 +208,12 @@ export function BrainExperience() {
         surface={surface}
         onSurface={setSurface}
         view={view.id}
-        onView={goTo}
+        onView={(id) => {
+          setPlaying(false);
+          goTo(id);
+        }}
         onReset={() => {
+          setPlaying(false);
           setSelected(null);
           setSurface("pial");
           goTo("default");
@@ -169,8 +223,16 @@ export function BrainExperience() {
 
   return (
     <div className="relative">
-      {/* Canvas: top of the screen on mobile, left of the panel on desktop. */}
-      <div className="fixed inset-x-0 top-0 z-0 h-[60svh] lg:right-[27rem] lg:bottom-0 lg:h-auto">
+      {/* Canvas: top of the screen on mobile, left of the panel on desktop,
+          the whole screen when the panel is hidden. */}
+      <div
+        className={cn(
+          "fixed inset-x-0 top-0 z-0",
+          panelOpen
+            ? "h-[60svh] lg:right-[27rem] lg:bottom-0 lg:h-auto"
+            : "h-svh",
+        )}
+      >
         {webgl === false ? (
           <figure className="flex h-full flex-col items-center justify-center gap-3 px-6 pt-16">
             <Image
@@ -184,52 +246,101 @@ export function BrainExperience() {
             </figcaption>
           </figure>
         ) : webgl ? (
-          <BrainCanvas
-            mode={mode === "anatomy" ? "anatomy" : "activity"}
-            activity={activity}
-            colormap={doc?.colormap.stops ?? null}
-            regionNames={destrieuxNames.names}
-            layer={layer}
-            surface={surface}
-            selected={selected}
-            view={view}
-            colors={colors}
-            names={names}
-            onSelect={setSelected}
-            reducedMotion={reducedMotion}
-            dark={resolvedTheme !== "light"}
-          />
+          <>
+            <BrainCanvas
+              mode={mode === "anatomy" ? "anatomy" : "activity"}
+              activity={activity}
+              colormap={doc?.colormap.stops ?? null}
+              regionNames={destrieuxNames.names}
+              layer={layer}
+              surface={surface}
+              selected={selected}
+              view={view}
+              colors={colors}
+              names={names}
+              onSelect={setSelected}
+              reducedMotion={reducedMotion}
+              dark={resolvedTheme !== "light"}
+              drift={playing && mode === "activity"}
+              onInteract={() => setPlaying(false)}
+            />
+            <div className="absolute top-16 left-4 lg:top-20 lg:left-6">
+              <NowShowing
+                content={nowShowing}
+                compact={panelOpen}
+                transport={
+                  mode === "activity"
+                    ? {
+                        playing,
+                        onToggle: () => setPlaying((p) => !p),
+                        onStep: stepActivity,
+                        durationMs: AUTOPLAY_MS,
+                      }
+                    : undefined
+                }
+              />
+            </div>
+          </>
         ) : null}
-        <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
+        {/* On mobile the view controls live in the panel while it is open. */}
+        <div
+          className={cn(
+            "absolute left-1/2 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2",
+            panelOpen ? "bottom-6 hidden lg:block" : "bottom-20 lg:bottom-6",
+          )}
+        >
           {controls}
         </div>
       </div>
+
+      {!panelOpen && (
+        <button
+          id="panel-show"
+          onClick={() => togglePanel(true)}
+          className="border-border/60 bg-background/75 hover:bg-muted focus-visible:ring-ring fixed bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md transition-colors focus-visible:ring-2 focus-visible:outline-none lg:top-20 lg:right-4 lg:bottom-auto lg:left-auto lg:translate-x-0"
+        >
+          <ChevronUp aria-hidden className="size-4 lg:hidden" />
+          <PanelRightOpen aria-hidden className="hidden size-4 lg:block" />
+          {brainIntro.showPanel}
+        </button>
+      )}
 
       {/* Panel: a bottom sheet that scrolls over the canvas on mobile, a
           floating side panel on desktop. */}
       <aside
         aria-label="Brain explorer"
-        className="border-border/60 bg-background/85 relative z-10 mt-[54svh] min-h-[46svh] rounded-t-3xl border px-5 pt-3 pb-12 shadow-2xl backdrop-blur-xl lg:fixed lg:top-20 lg:right-4 lg:bottom-4 lg:mt-0 lg:min-h-0 lg:w-[25rem] lg:overflow-y-auto lg:rounded-3xl lg:px-6 lg:pt-6"
+        className={cn(
+          "border-border/60 bg-background/85 relative z-10 mt-[54svh] min-h-[46svh] rounded-t-3xl border px-5 pt-3 pb-12 shadow-2xl backdrop-blur-xl lg:fixed lg:top-20 lg:right-4 lg:bottom-4 lg:mt-0 lg:min-h-0 lg:w-[25rem] lg:overflow-y-auto lg:rounded-3xl lg:px-6 lg:pt-5",
+          !panelOpen && "hidden",
+        )}
       >
-        <div
-          aria-hidden
-          className="bg-border mx-auto mb-4 h-1.5 w-10 rounded-full lg:hidden"
-        />
-        <div className="flex flex-col gap-5">
-          <header>
-            <p className="text-primary font-mono text-xs tracking-widest uppercase">
-              {brainIntro.eyebrow}
-            </p>
-            <h1 className="font-display mt-2 text-3xl leading-tight font-bold tracking-tight">
-              {brainIntro.title}
-            </h1>
-            <p className="text-muted-foreground mt-2 text-pretty">
-              {brainIntro.description}
-              <ReviewBadge reviewed={brainIntro.reviewed} />
-            </p>
-          </header>
-
+        <div className="flex flex-col gap-4">
           <div className="lg:hidden">{controls}</div>
+
+          <header className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-primary font-mono text-xs tracking-widest uppercase">
+                {brainIntro.eyebrow}
+              </p>
+              <h1 className="font-display mt-1.5 text-2xl leading-tight font-bold tracking-tight lg:text-3xl">
+                {brainIntro.title}
+              </h1>
+            </div>
+            <button
+              id="panel-hide"
+              onClick={() => togglePanel(false)}
+              aria-label={brainIntro.hidePanel}
+              title={brainIntro.hidePanel}
+              className={roundButton}
+            >
+              <ChevronDown aria-hidden className="size-4 lg:hidden" />
+              <PanelRightClose aria-hidden className="hidden size-4 lg:block" />
+            </button>
+          </header>
+          <p className="text-muted-foreground -mt-2 text-sm text-pretty lg:text-base">
+            {brainIntro.description}
+            <ReviewBadge reviewed={brainIntro.reviewed} />
+          </p>
 
           <div
             role="tablist"
@@ -281,8 +392,6 @@ export function BrainExperience() {
                   setActivityId(id);
                 }}
                 playing={playing}
-                onTogglePlay={webgl ? () => setPlaying((p) => !p) : undefined}
-                autoplayMs={AUTOPLAY_MS}
                 onExplain={() => changeMode("explain")}
               />
             )}

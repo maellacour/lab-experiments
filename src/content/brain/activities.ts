@@ -34,8 +34,13 @@ export const activitiesIntro = {
   reviewed: false,
   label: "Activities",
   prompt: "Pick an everyday activity to see where studies report activity.",
+  nowShowing: "Now showing",
   play: "Play all activities",
   pause: "Pause",
+  previous: "Previous activity",
+  next: "Next activity",
+  dataLabel: "The data behind this map",
+  scaleNote: "Same colour scale for every activity.",
   reminder:
     "Each map sums up thousands of published brain imaging studies. It shows where activity is often reported for this kind of task, not a scan of one person.",
   queryLabel: "Query sent to NeuroQuery",

@@ -1,0 +1,35 @@
+import {
+  BookOpen,
+  Calculator,
+  Compass,
+  Ear,
+  EighthNotes,
+  Hand,
+  Images,
+  Languages,
+  Mic,
+  OctagonX,
+  ScanFace,
+  Target,
+  Utensils,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import type { ActivityIcon } from "@/content/brain/activities";
+
+export const activityIcons: Record<ActivityIcon, LucideIcon> = {
+  book: BookOpen,
+  music: EighthNotes,
+  face: ScanFace,
+  mic: Mic,
+  ear: Ear,
+  hand: Hand,
+  target: Target,
+  zap: Zap,
+  images: Images,
+  compass: Compass,
+  calculator: Calculator,
+  stop: OctagonX,
+  utensils: Utensils,
+  languages: Languages,
+};

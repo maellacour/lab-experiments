@@ -44,6 +44,10 @@ export type BrainCanvasProps = {
   onSelect: (key: string | null) => void;
   reducedMotion: boolean;
   dark: boolean;
+  /** Keep the brain turning slowly (used while autoplay runs). */
+  drift: boolean;
+  /** The visitor started dragging or zooming the brain. */
+  onInteract: () => void;
 };
 
 // Accent (--primary, oklch(0.55 0.26 316)) as sRGB, for the silhouette glow.
@@ -151,6 +155,8 @@ function Scene({
   onSelect,
   reducedMotion,
   dark,
+  drift,
+  onInteract,
   showTooltip,
 }: SceneProps) {
   const invalidate = useThree((s) => s.invalidate);
@@ -358,7 +364,13 @@ function Scene({
 
   return (
     <>
-      <CameraRig view={view} surface={surface} reducedMotion={reducedMotion} />
+      <CameraRig
+        view={view}
+        surface={surface}
+        reducedMotion={reducedMotion}
+        drift={drift}
+        onInteract={onInteract}
+      />
       {meshes.map(({ hemi, geometry }) => (
         <mesh
           key={hemi}
@@ -396,15 +408,21 @@ function CameraRig({
   view,
   surface,
   reducedMotion,
+  drift,
+  onInteract,
 }: {
   view: { id: ViewId; nonce: number };
   surface: Surface;
   reducedMotion: boolean;
+  drift: boolean;
+  onInteract: () => void;
 }) {
   const controls = useRef<CameraControls>(null);
+  const invalidate = useThree((s) => s.invalidate);
   const aspect = useThree((s) => s.size.width / s.size.height);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const [idle, setIdle] = useState(true);
+  const applied = useRef<{ id: ViewId; nonce: number } | null>(null);
 
   // Distance that fits the brain in the viewport, portrait or landscape.
   const radius = surface === "inflated" ? 118 : 96;
@@ -415,17 +433,32 @@ function CameraRig({
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
-    const dir = new THREE.Vector3(...VIEWS[view.id].direction)
-      .normalize()
-      .multiplyScalar(distance);
-    c.setLookAt(dir.x, dir.y, dir.z, 0, 0, 0, !reducedMotion);
+    if (applied.current !== view) {
+      // A new view was requested: turn to it.
+      applied.current = view;
+      const dir = new THREE.Vector3(...VIEWS[view.id].direction)
+        .normalize()
+        .multiplyScalar(distance);
+      c.setLookAt(dir.x, dir.y, dir.z, 0, 0, 0, !reducedMotion);
+    } else {
+      // The viewport or the surface changed: keep the visitor's angle and
+      // only refit the distance.
+      c.dollyTo(distance, !reducedMotion);
+    }
   }, [view, distance, reducedMotion]);
 
-  // Slow turn until the visitor first touches the brain.
-  const spinning = idle && !reducedMotion && view.id === "default";
+  // Slow turn: until the visitor first touches the brain, and while autoplay
+  // runs. It eases toward a moving target, so it blends with view changes.
+  const spinning = !reducedMotion && (drift || (idle && view.id === "default"));
   useFrame((_, delta) => {
-    if (spinning) controls.current?.rotate(delta * 0.12, 0, false);
+    if (spinning) {
+      controls.current?.rotate(delta * (drift ? 0.07 : 0.12), 0, true);
+    }
   });
+  // The canvas only renders on demand; kick it when the turn (re)starts.
+  useEffect(() => {
+    if (spinning) invalidate();
+  }, [spinning, invalidate]);
 
   return (
     <CameraControls
@@ -434,7 +467,10 @@ function CameraRig({
       minDistance={radius * 1.2}
       maxDistance={distance * 2}
       smoothTime={reducedMotion ? 0 : 0.35}
-      onStart={() => setIdle(false)}
+      onStart={() => {
+        setIdle(false);
+        onInteract();
+      }}
     />
   );
 }

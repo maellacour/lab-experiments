@@ -17,6 +17,8 @@ export type ActivityData = {
     share: number;
   }[];
   networks: { key: string; share: number }[];
+  /** Camera preset (a ViewId) that sees most of this map. */
+  view: string;
   left: HemiFile;
   right: HemiFile;
 };

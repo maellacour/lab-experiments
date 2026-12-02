@@ -8,6 +8,7 @@ export type ViewId =
   | "left"
   | "right"
   | "top"
+  | "bottom"
   | "front"
   | "back"
   | "medial-left"
@@ -29,6 +30,11 @@ export const VIEWS: Record<
     hemis: ["left", "right"],
   },
   top: { label: "Top", direction: [0, -0.001, 1], hemis: ["left", "right"] },
+  bottom: {
+    label: "Underside",
+    direction: [0, 0.001, -1],
+    hemis: ["left", "right"],
+  },
   front: { label: "Front", direction: [0, 1, 0], hemis: ["left", "right"] },
   back: { label: "Back", direction: [0, -1, 0], hemis: ["left", "right"] },
   // Medial views hide the other hemisphere so the inner surface is visible.
