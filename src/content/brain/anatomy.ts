@@ -32,6 +32,10 @@ export const brainIntro = {
   title: "Your brain, every day",
   description:
     "Explore the main parts of the human brain. Drag to turn it, scroll or pinch to zoom, and pick an area to see what it does.",
+  fallbackAlt:
+    "The left side of the brain, with the hearing areas highlighted for listening to music.",
+  fallback:
+    "Your browser cannot show the 3D brain, so here is a picture of the music map. Everything in the panel still works.",
 };
 
 export const lobes: AnatomyLayer = {

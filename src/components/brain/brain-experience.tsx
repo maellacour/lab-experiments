@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import {
   anatomyLayers,
@@ -16,6 +17,8 @@ import { loadActivities, type ActivitiesDoc } from "@/lib/brain/activities";
 import type { Surface } from "@/lib/brain/load";
 import type { ViewId } from "@/lib/brain/views";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { useWebGL2 } from "@/lib/use-webgl2";
+import brainImage from "../../../public/images/brain-music.png";
 import { cn } from "@/lib/utils";
 import { ActivitySection } from "./activity-section";
 import { AnatomySection } from "./anatomy-section";
@@ -57,6 +60,7 @@ export function BrainExperience() {
     nonce: 0,
   });
   const reducedMotion = useReducedMotion();
+  const webgl = useWebGL2();
   const { resolvedTheme } = useTheme();
 
   // Key -> colour / name lookups per atlas, from the content files.
@@ -128,39 +132,55 @@ export function BrainExperience() {
       ? (doc?.activities.find((a) => a.id === activityId) ?? null)
       : null;
 
-  const controls = (
-    <ViewControls
-      surface={surface}
-      onSurface={setSurface}
-      view={view.id}
-      onView={goTo}
-      onReset={() => {
-        setSelected(null);
-        setSurface("pial");
-        goTo("default");
-      }}
-    />
-  );
+  // View controls only make sense with the 3D brain.
+  const controls =
+    webgl === false ? null : (
+      <ViewControls
+        surface={surface}
+        onSurface={setSurface}
+        view={view.id}
+        onView={goTo}
+        onReset={() => {
+          setSelected(null);
+          setSurface("pial");
+          goTo("default");
+        }}
+      />
+    );
 
   return (
     <div className="relative">
       {/* Canvas: top of the screen on mobile, left of the panel on desktop. */}
       <div className="fixed inset-x-0 top-0 z-0 h-[60svh] lg:right-[27rem] lg:bottom-0 lg:h-auto">
-        <BrainCanvas
-          mode={mode === "anatomy" ? "anatomy" : "activity"}
-          activity={activity}
-          colormap={doc?.colormap.stops ?? null}
-          regionNames={destrieuxNames.names}
-          layer={layer}
-          surface={surface}
-          selected={selected}
-          view={view}
-          colors={colors}
-          names={names}
-          onSelect={setSelected}
-          reducedMotion={reducedMotion}
-          dark={resolvedTheme !== "light"}
-        />
+        {webgl === false ? (
+          <figure className="flex h-full flex-col items-center justify-center gap-3 px-6 pt-16">
+            <Image
+              src={brainImage}
+              alt={brainIntro.fallbackAlt}
+              priority
+              className="h-auto max-h-[70%] w-auto max-w-full"
+            />
+            <figcaption className="text-muted-foreground max-w-sm text-center text-sm">
+              {brainIntro.fallback}
+            </figcaption>
+          </figure>
+        ) : webgl ? (
+          <BrainCanvas
+            mode={mode === "anatomy" ? "anatomy" : "activity"}
+            activity={activity}
+            colormap={doc?.colormap.stops ?? null}
+            regionNames={destrieuxNames.names}
+            layer={layer}
+            surface={surface}
+            selected={selected}
+            view={view}
+            colors={colors}
+            names={names}
+            onSelect={setSelected}
+            reducedMotion={reducedMotion}
+            dark={resolvedTheme !== "light"}
+          />
+        ) : null}
         <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
           {controls}
         </div>
