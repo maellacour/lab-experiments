@@ -13,12 +13,21 @@ python3 -m venv .venv
 .venv/bin/python build_brain_data.py --plots
 ```
 
-Downloads (fsaverage5 via nilearn, Destrieux, Yeo 2011, and the NeuroQuery
-model, about 56 MB) are cached in `pipeline/.cache/` (git-ignored). Check plots go to
-`pipeline/.cache/plots/`.
+Inputs are the files listed in `sources/registry.yml`, nothing else. They are
+downloaded to `pipeline/.cache/sources/` (git-ignored), or read from the
+installed package for fsaverage5, and each one is checked against
+`sources/lock.json`. A file whose sha256 differs is refused and nothing is
+built from it. The first time a file is fetched, it is added to the lock.
 
-Running it twice gives byte-identical files: no timestamps, fixed inputs
-(Yeo files pinned to a commit and a SHA-256).
+Every output is recorded in `sources/derived.json`: its sha256, the step that
+made it, its inputs, the config files read and the parameters (for an
+activity map: the exact query, the model version, the threshold). See
+[`sources/README.md`](../sources/README.md) for how to verify all of it.
+
+Running it twice gives byte-identical outputs: no timestamps, locked inputs.
+To get a clean record, commit changes to `pipeline/` before the final run:
+`derived.json` notes the commit of the pipeline code and whether it had
+uncommitted changes. Check plots go to `pipeline/.cache/plots/`.
 
 To upgrade a dependency, edit `requirements.txt`, reinstall, then
 `pip freeze > requirements.lock`, rebuild and compare the plots.
@@ -64,6 +73,7 @@ brain) next to the surface data the site uses.
 ## Files
 
 - `build_brain_data.py`: the pipeline.
+- `provenance.py`: fetches and checks inputs, records outputs.
 - `lobes.yml`: hand-written Destrieux → lobe table (**needs review**).
 - `activities.yml`: activity id → NeuroQuery query text (**needs review**).
 - `requirements.txt`: direct dependencies. `requirements.lock`: full freeze.

@@ -6,6 +6,10 @@ Idempotent: running it twice gives byte-identical outputs (no timestamps).
     python build_brain_data.py          # build everything
     python build_brain_data.py --plots  # also write check plots to .cache/plots
 
+Provenance: every input is listed in sources/registry.yml and checked against
+sources/lock.json before use; every output is recorded in sources/derived.json
+(see provenance.py). A file that does not match the lock is refused.
+
 File format: every .bin file is a raw little-endian typed array, one value per
 vertex (or 3 per vertex / per face). manifest.json gives each file's dtype,
 length and, for quantised arrays, how to decode them.
@@ -14,40 +18,39 @@ length and, for quantised arrays, how to decode them.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import urllib.request
+import sys
 from importlib.metadata import version
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
 import yaml
-from nilearn import datasets, surface
-
-PIPELINE_VERSION = "1"
+from nilearn import surface
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "public" / "data" / "brain"
+sys.path.insert(0, str(ROOT))  # found even when Python runs isolated (-I)
+
+from provenance import Derived, Sources  # noqa: E402
+
+PIPELINE_VERSION = "2"
+
+# Set in main(): where outputs go, where downloads are cached, and the
+# provenance recorders.
+OUT_ROOT = ROOT.parent
+OUT = OUT_ROOT / "public" / "data" / "brain"
+IMAGES = OUT_ROOT / "public" / "images"
 CACHE = ROOT / ".cache"
 PLOTS = CACHE / "plots"
+SOURCES: Sources
+DERIVED: Derived
 
 HEMIS = ("left", "right")
 FS_HEMI = {"left": "lh", "right": "rh"}
 
-# Yeo 2011 7-network parcellation on fsaverage5, from the CBIG repository
-# (MIT). Pinned to a commit and checked by hash.
-YEO_COMMIT = "634f676630929a71297852d01dd92a287103e861"
-YEO_URL = (
-    "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/{commit}/"
-    "stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering/"
-    "1000subjects_reference/Yeo_JNeurophysiol11_SplitLabels/fsaverage5/label/"
-    "{hemi}.Yeo2011_7Networks_N1000.annot"
-)
-YEO_SHA256 = {
-    "lh": "4d2ea20fa33afa722d35884d27b3577486d8d7e15520d7d23efdd84956139190",
-    "rh": "53fa768b6c33a3bc8fb5b147d18049684514fcd07e2cbacceeca17cfc21d9e9b",
-}
+# Yeo 2011 network order, from CBIG's 7NetworksOrderedNames.csv (1 Visual,
+# 2 Somatomotor, 3 Dorsal Attention, 4 Salience / Ventral Attention, 5 Limbic,
+# 6 Control, 7 Default).
 YEO_NETWORKS = [
     # Index in the .annot -> stable id used by the site.
     (1, "visual"),
@@ -59,27 +62,27 @@ YEO_NETWORKS = [
     (7, "default"),
 ]
 
-# NeuroQuery pre-trained model (BSD-3-Clause), from the authors' data
-# repository on GitHub (the OSF copy used by `fetch_neuroquery_model` was
-# returning HTTP 500). Same model, pinned to a commit and checked by hash.
-NEUROQUERY_COMMIT = "4580f86267fb7c14ac1f601e298cbed898d79f2d"
-NEUROQUERY_URL = (
-    "https://raw.githubusercontent.com/neuroquery/neuroquery_data/"
-    "{commit}/neuroquery_model.zip"
-)
-NEUROQUERY_SHA256 = "74c9963496ce56302e7385f4573df3ead6a5721dd3043888e0532639738b3f6f"
-
 # Activity maps: one fixed rule for every map, so maps can be compared.
 #   z < Z_MIN          -> 0 (not shown)
 #   Z_MIN <= z <= Z_MAX -> 1..255, linear
 #   z > Z_MAX          -> 255
-# Z_MIN = 3.1 is a common threshold for z-maps (p < 0.001, one-sided).
+# Z_MIN = 3.1: the one-sided tail probability of a standard normal above 3.1
+# is 0.00097 (scipy.stats.norm.sf(3.1)), just under 0.001.
 Z_MIN = 3.1
 Z_MAX = 8.0
 
 # Part of matplotlib's magma used for activation (dark purple -> pale yellow);
 # the darkest end is skipped so weak activation still reads on a grey brain.
 COLORMAP = ("magma", 0.25, 1.0)
+
+PROJECTION = (
+    "nilearn.surface.vol_to_surf, depth sampling between the white and pial "
+    "fsaverage5 surfaces"
+)
+ENCODING_RULE = (
+    "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, linear; "
+    "z above zMax = 255. Same rule for every map."
+)
 
 # Camera presets the site can turn to (ids match src/lib/brain/views.ts):
 # direction from the brain to the camera (RAS), and the hemispheres shown.
@@ -100,31 +103,47 @@ CAMERA_VIEWS = {
 # Small helpers
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def fsaverage() -> dict[str, str]:
+    """Paths of the fsaverage5 files, checked against the lock."""
+    return {
+        f"{kind}_{hemi}": str(SOURCES.path("fsaverage5", f"{kind}_{hemi}.gii.gz"))
+        for kind in ("pial", "infl", "white", "sulc")
+        for hemi in HEMIS
+    }
 
 
-def download(url: str, dest: Path, expected_sha256: str | None) -> Path:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if not dest.exists():
-        print(f"  downloading {url}")
-        with urllib.request.urlopen(url, timeout=900) as response:
-            dest.write_bytes(response.read())
-    digest = sha256(dest)
-    if expected_sha256 is None:
-        print(f"  sha256 {dest.name} = {digest} (not pinned yet)")
-    elif digest != expected_sha256:
-        raise SystemExit(f"Checksum mismatch for {dest}: {digest}")
-    return dest
+def fs_id(kind: str, hemi: str) -> str:
+    return f"fsaverage5/{kind}_{hemi}.gii.gz"
 
 
-def write_array(rel_path: str, array: np.ndarray, dtype: str) -> dict:
-    """Write a little-endian typed array and return its manifest entry."""
+def annot_id(source: str, hemi: str) -> str:
+    stem = "aparc.a2009s" if source == "destrieux-2009" else "Yeo2011_7Networks_N1000"
+    return f"{source}/{FS_HEMI[hemi]}.{stem}.annot"
+
+
+def write_array(
+    rel_path: str,
+    array: np.ndarray,
+    dtype: str,
+    step: str,
+    inputs: list[str],
+    params: dict | None = None,
+    config: list[str] | None = None,
+) -> dict:
+    """Write a little-endian typed array, record how it was made, and return
+    its manifest entry."""
     data = np.ascontiguousarray(array, dtype=np.dtype(dtype).newbyteorder("<"))
     path = OUT / rel_path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data.tobytes())
+    DERIVED.record(path, step, inputs, {"dtype": dtype, **(params or {})}, config)
     return {"file": rel_path, "dtype": dtype, "length": int(data.size)}
+
+
+def write_json(rel_path: str, document: dict, step: str, inputs, config=None) -> None:
+    path = OUT / rel_path
+    path.write_text(json.dumps(document, indent=2) + "\n")
+    DERIVED.record(path, step, inputs, {}, config)
 
 
 def quantise_positions(coords: np.ndarray) -> tuple[np.ndarray, dict]:
@@ -147,7 +166,7 @@ def quantise_positions(coords: np.ndarray) -> tuple[np.ndarray, dict]:
 
 def build_mesh(manifest: dict) -> dict:
     """Pial + inflated surfaces, shared faces, sulcal depth. Returns raw data."""
-    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    fs = fsaverage()
     raw: dict = {"faces": {}, "pial": {}, "inflated": {}, "sulc": {}}
 
     for hemi in HEMIS:
@@ -173,19 +192,37 @@ def build_mesh(manifest: dict) -> dict:
     # fsaverage hemispheres share the icosahedral topology; store faces once
     # when they match.
     if np.array_equal(raw["faces"]["left"], raw["faces"]["right"]):
-        entry = write_array("mesh/faces.u16.bin", raw["faces"]["left"], "uint16")
+        entry = write_array(
+            "mesh/faces.u16.bin",
+            raw["faces"]["left"],
+            "uint16",
+            "mesh-faces",
+            [fs_id(k, h) for k in ("pial", "infl") for h in HEMIS],
+            {"note": "triangles, identical for both hemispheres and surfaces"},
+        )
         mesh["faces"] = {"left": entry, "right": entry}
     else:
         for hemi in HEMIS:
             mesh["faces"][hemi] = write_array(
-                f"mesh/{hemi}.faces.u16.bin", raw["faces"][hemi], "uint16"
+                f"mesh/{hemi}.faces.u16.bin",
+                raw["faces"][hemi],
+                "uint16",
+                "mesh-faces",
+                [fs_id("pial", hemi), fs_id("infl", hemi)],
             )
 
     for surf in ("pial", "inflated"):
         mesh["surfaces"][surf] = {}
         for hemi in HEMIS:
             q, decode = quantise_positions(raw[surf][hemi])
-            entry = write_array(f"mesh/{hemi}.{surf}.u16.bin", q, "uint16")
+            entry = write_array(
+                f"mesh/{hemi}.{surf}.u16.bin",
+                q,
+                "uint16",
+                "mesh-positions",
+                [fs_id("infl" if surf == "inflated" else "pial", hemi)],
+                {"quantisation": "per axis, min + q * (max - min) / 65535", **decode},
+            )
             mesh["surfaces"][surf][hemi] = {**entry, "components": 3, **decode}
 
     # Sulcal depth for the grey shading. Symmetric range shared by both hemis,
@@ -197,7 +234,19 @@ def build_mesh(manifest: dict) -> dict:
     for hemi in HEMIS:
         clipped = np.clip(raw["sulc"][hemi], -limit, limit)
         q = np.round((clipped + limit) / (2 * limit) * 255).astype(np.uint8)
-        mesh["sulc"][hemi] = write_array(f"mesh/{hemi}.sulc.u8.bin", q, "uint8")
+        mesh["sulc"][hemi] = write_array(
+            f"mesh/{hemi}.sulc.u8.bin",
+            q,
+            "uint8",
+            "mesh-sulcal-depth",
+            # The clipping limit is computed over both hemispheres.
+            [fs_id("sulc", h) for h in HEMIS],
+            {
+                "quantisation": "-limit + q * 2 * limit / 255",
+                "limit": round(limit, 6),
+                "limit_rule": "99th percentile of |sulc| over both hemispheres",
+            },
+        )
 
     manifest["mesh"] = mesh
     return raw
@@ -213,22 +262,28 @@ def build_atlases(manifest: dict) -> dict:
     raw: dict = {}
 
     # Destrieux 2009, as distributed with FreeSurfer's fsaverage5.
-    destrieux = datasets.fetch_atlas_surf_destrieux(data_dir=str(CACHE))
-    keys = [
-        label.decode() if isinstance(label, bytes) else str(label)
-        for label in destrieux["labels"]
-    ]
-    destrieux_maps = {
-        "left": np.asarray(destrieux["map_left"]),
-        "right": np.asarray(destrieux["map_right"]),
+    annots = {
+        hemi: nib.freesurfer.read_annot(
+            str(SOURCES.path("destrieux-2009", f"{FS_HEMI[hemi]}.aparc.a2009s.annot"))
+        )
+        for hemi in HEMIS
     }
+    keys = [name.decode("utf-8") for name in annots["left"][2]]
+    if [name.decode("utf-8") for name in annots["right"][2]] != keys:
+        raise SystemExit("Destrieux label names differ between hemispheres")
+    destrieux_maps = {hemi: np.asarray(annots[hemi][0]) for hemi in HEMIS}
     if len(keys) > 255:
         raise SystemExit("Too many Destrieux labels for uint8")
     atlases["destrieux"] = {
         "labels": [{"index": i, "key": key} for i, key in enumerate(keys)],
         **{
             hemi: write_array(
-                f"atlas/destrieux.{hemi}.u8.bin", destrieux_maps[hemi], "uint8"
+                f"atlas/destrieux.{hemi}.u8.bin",
+                destrieux_maps[hemi],
+                "uint8",
+                "atlas-destrieux",
+                [annot_id("destrieux-2009", hemi)],
+                {"values": "label index, as stored in the annotation file"},
             )
             for hemi in HEMIS
         },
@@ -253,7 +308,13 @@ def build_atlases(manifest: dict) -> dict:
         + [{"index": i + 1, "key": lid} for i, lid in enumerate(lobe_ids)],
         **{
             hemi: write_array(
-                f"atlas/lobes.{hemi}.u8.bin", lut[destrieux_maps[hemi]], "uint8"
+                f"atlas/lobes.{hemi}.u8.bin",
+                lut[destrieux_maps[hemi]],
+                "uint8",
+                "atlas-lobes",
+                [annot_id("destrieux-2009", hemi)],
+                {"values": "0 = none, then 1-based index into lobes.yml `lobes`"},
+                ["pipeline/lobes.yml"],
             )
             for hemi in HEMIS
         },
@@ -267,10 +328,8 @@ def build_atlases(manifest: dict) -> dict:
     raw["yeo7"] = {}
     for hemi in HEMIS:
         fs_hemi = FS_HEMI[hemi]
-        path = download(
-            YEO_URL.format(commit=YEO_COMMIT, hemi=fs_hemi),
-            CACHE / "yeo2011" / f"{fs_hemi}.Yeo2011_7Networks_N1000.annot",
-            YEO_SHA256[fs_hemi],
+        path = SOURCES.path(
+            "yeo2011-7networks", f"{fs_hemi}.Yeo2011_7Networks_N1000.annot"
         )
         labels, _ctab, _names = nib.freesurfer.read_annot(str(path))
         labels = np.where(labels < 0, 0, labels)
@@ -278,7 +337,12 @@ def build_atlases(manifest: dict) -> dict:
             raise SystemExit(f"Unexpected Yeo label {labels.max()}")
         raw["yeo7"][hemi] = labels
         atlases["yeo7"][hemi] = write_array(
-            f"atlas/yeo7.{hemi}.u8.bin", labels, "uint8"
+            f"atlas/yeo7.{hemi}.u8.bin",
+            labels,
+            "uint8",
+            "atlas-yeo7",
+            [annot_id("yeo2011-7networks", hemi)],
+            {"values": "0 = none, 1..7 = network order of the annotation file"},
         )
 
     manifest["atlases"] = atlases
@@ -290,24 +354,30 @@ def build_atlases(manifest: dict) -> dict:
 # Activities (NeuroQuery)
 
 
+MODEL_ID = "neuroquery-model/neuroquery_model.zip"
+
+
 def load_neuroquery():
+    """The pre-trained model and the number of studies it was trained on."""
     import zipfile
 
     from neuroquery import NeuroQueryModel
 
-    archive = download(
-        NEUROQUERY_URL.format(commit=NEUROQUERY_COMMIT),
-        CACHE / "neuroquery" / "neuroquery_model.zip",
-        NEUROQUERY_SHA256,
-    )
-    model_dir = CACHE / "neuroquery" / "neuroquery_model"
+    SOURCES.package_version("neuroquery")
+    archive = SOURCES.path("neuroquery-model", "neuroquery_model.zip")
+    model_dir = archive.parent / "neuroquery_model"
     if not model_dir.exists():
         with zipfile.ZipFile(archive) as z:
             for name in z.namelist():
                 if name.startswith("/") or ".." in Path(name).parts:
                     raise SystemExit(f"Unsafe path in archive: {name}")
             z.extractall(model_dir.parent)
-    return NeuroQueryModel.from_data_dir(str(model_dir))
+    # One line per study of the training corpus, plus a header.
+    with open(model_dir / "corpus_metadata.csv", newline="") as handle:
+        import csv
+
+        n_studies = sum(1 for _ in csv.reader(handle)) - 1
+    return NeuroQueryModel.from_data_dir(str(model_dir)), n_studies
 
 
 def vertex_normals(mesh) -> np.ndarray:
@@ -391,8 +461,9 @@ def colormap_stops(n: int = 32) -> list[str]:
 def build_activities(manifest: dict, atlas_raw: dict) -> dict:
     """Project NeuroQuery maps of everyday activities onto fsaverage5."""
     cfg = yaml.safe_load((ROOT / "activities.yml").read_text())["activities"]
-    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
-    model = load_neuroquery()
+    fs = fsaverage()
+    model, n_studies = load_neuroquery()
+    SOURCES.package_version("nilearn")
 
     # Start from an empty folder so removed activities leave no stale files.
     for stale in (OUT / "activity").glob("*.bin"):
@@ -498,7 +569,27 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
                 "view": best_view,
                 **{
                     hemi: write_array(
-                        f"activity/{item['id']}.{hemi}.u8.bin", q[hemi], "uint8"
+                        f"activity/{item['id']}.{hemi}.u8.bin",
+                        q[hemi],
+                        "uint8",
+                        "activity-map",
+                        [
+                            MODEL_ID,
+                            fs_id("pial", hemi),
+                            fs_id("white", hemi),
+                            annot_id("destrieux-2009", hemi),
+                        ],
+                        {
+                            "activity": item["id"],
+                            "query": item["query"],
+                            "model": f"neuroquery {version('neuroquery')}",
+                            "projection": PROJECTION,
+                            "mask": "Destrieux Unknown and Medial_wall set to 0",
+                            "z_min": Z_MIN,
+                            "z_max": Z_MAX,
+                            "encoding": ENCODING_RULE,
+                        },
+                        ["pipeline/activities.yml"],
                     )
                     for hemi in HEMIS
                 },
@@ -517,21 +608,12 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
         "model": {
             "name": "NeuroQuery",
             "version": version("neuroquery"),
-            "data": f"neuroquery/neuroquery_data@{NEUROQUERY_COMMIT}",
-            "paper": "https://doi.org/10.7554/eLife.53385",
+            "data": SOURCES.registry["neuroquery-model"]["version"],
+            # Counted from corpus_metadata.csv inside the model archive.
+            "corpusStudies": n_studies,
         },
-        "projection": (
-            "nilearn.surface.vol_to_surf, depth sampling between the white "
-            "and pial fsaverage5 surfaces"
-        ),
-        "normalisation": {
-            "zMin": Z_MIN,
-            "zMax": Z_MAX,
-            "rule": (
-                "0 = z below zMin (not shown); 1..255 = z from zMin to zMax, "
-                "linear; z above zMax = 255. Same rule for every map."
-            ),
-        },
+        "projection": PROJECTION,
+        "normalisation": {"zMin": Z_MIN, "zMax": Z_MAX, "rule": ENCODING_RULE},
         "colormap": {
             "name": COLORMAP[0],
             "range": [COLORMAP[1], COLORMAP[2]],
@@ -539,7 +621,15 @@ def build_activities(manifest: dict, atlas_raw: dict) -> dict:
         },
         "activities": activities,
     }
-    (OUT / "activities.json").write_text(json.dumps(doc, indent=2) + "\n")
+    write_json(
+        "activities.json",
+        doc,
+        "activity-summary",
+        [MODEL_ID]
+        + [fs_id(k, h) for k in ("pial", "white") for h in HEMIS]
+        + [annot_id(a, h) for a in ("destrieux-2009", "yeo2011-7networks") for h in HEMIS],
+        ["pipeline/activities.yml", "pipeline/lobes.yml"],
+    )
     return raw
 
 
@@ -553,7 +643,7 @@ def plot_activities(manifest: dict, raw: dict) -> None:
 
     out = PLOTS / "activities"
     out.mkdir(parents=True, exist_ok=True)
-    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    fs = fsaverage()
     sulc = {
         h: np.fromfile(OUT / manifest["mesh"]["sulc"][h]["file"], dtype=np.uint8)
         .astype(float)
@@ -704,9 +794,9 @@ def make_images(manifest: dict, activity_raw: dict) -> None:
     import matplotlib.pyplot as plt
     from nilearn import plotting
 
-    images = ROOT.parent / "public" / "images"
+    images = IMAGES
     images.mkdir(parents=True, exist_ok=True)
-    fs = datasets.fetch_surf_fsaverage("fsaverage5", data_dir=str(CACHE))
+    fs = fsaverage()
     sulc = np.fromfile(
         OUT / manifest["mesh"]["sulc"]["left"]["file"], dtype=np.uint8
     ).astype(float)
@@ -750,26 +840,71 @@ def make_images(manifest: dict, activity_raw: dict) -> None:
         im.crop(
             (max(left - pad, 0), max(top - pad, 0), right + pad, bottom + pad)
         ).save(path, optimize=True)
+    DERIVED.record(
+        path,
+        "static-image",
+        [
+            MODEL_ID,
+            fs_id("pial", "left"),
+            fs_id("white", "left"),
+            fs_id("sulc", "left"),
+            fs_id("sulc", "right"),
+            annot_id("destrieux-2009", "left"),
+        ],
+        {
+            "activity": "music",
+            "view": "left hemisphere, lateral, folded surface",
+            "renderer": f"nilearn plot_surf_stat_map, matplotlib {version('matplotlib')}",
+        },
+        ["pipeline/activities.yml"],
+    )
     print(f"  image written to {path}")
 
 
 def main() -> None:
+    global OUT_ROOT, OUT, IMAGES, CACHE, PLOTS, SOURCES, DERIVED
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plots", action="store_true", help="write check plots")
     parser.add_argument(
-        "--skip-activities", action="store_true", help="mesh and atlases only"
+        "--out-root",
+        type=Path,
+        default=OUT_ROOT,
+        help="folder that receives public/ (default: the repository)",
+    )
+    parser.add_argument(
+        "--cache", type=Path, default=CACHE, help="download cache folder"
+    )
+    parser.add_argument(
+        "--derived",
+        type=Path,
+        default=ROOT.parent / "sources" / "derived.json",
+        help="where to write the record of outputs",
+    )
+    parser.add_argument(
+        "--frozen",
+        action="store_true",
+        help="refuse any input that is not already in sources/lock.json",
     )
     args = parser.parse_args()
+
+    OUT_ROOT = args.out_root.resolve()
+    OUT = OUT_ROOT / "public" / "data" / "brain"
+    IMAGES = OUT_ROOT / "public" / "images"
+    CACHE = args.cache.resolve()
+    PLOTS = CACHE / "plots"
+    SOURCES = Sources(CACHE, frozen=args.frozen)
+    DERIVED = Derived(OUT_ROOT)
 
     OUT.mkdir(parents=True, exist_ok=True)
     manifest: dict = {
         "pipelineVersion": PIPELINE_VERSION,
         "space": "fsaverage5",
         "sources": {
-            "nilearn": version("nilearn"),
+            "nilearn": SOURCES.package_version("nilearn"),
             "nibabel": version("nibabel"),
-            "neuroquery": version("neuroquery"),
-            "yeo2011": f"ThomasYeoLab/CBIG@{YEO_COMMIT}",
+            "neuroquery": SOURCES.package_version("neuroquery"),
+            "yeo2011": SOURCES.registry["yeo2011-7networks"]["version"],
         },
     }
 
@@ -778,22 +913,39 @@ def main() -> None:
     print("Atlases")
     atlas_raw = build_atlases(manifest)
 
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_json(
+        "manifest.json",
+        manifest,
+        "manifest",
+        [fs_id(k, h) for k in ("pial", "infl", "sulc") for h in HEMIS]
+        + [annot_id(a, h) for a in ("destrieux-2009", "yeo2011-7networks") for h in HEMIS],
+        ["pipeline/lobes.yml"],
+    )
 
-    activity_raw = None
-    if not args.skip_activities:
-        print("Activities")
-        activity_raw = build_activities(manifest, atlas_raw)
-        print("Images")
-        make_images(manifest, activity_raw)
+    print("Activities")
+    activity_raw = build_activities(manifest, atlas_raw)
+    print("Images")
+    make_images(manifest, activity_raw)
+
+    SOURCES.save()
+    DERIVED.save(
+        args.derived,
+        {
+            "pipeline_version": PIPELINE_VERSION,
+            "space": "fsaverage5",
+            "model": {
+                "source_id": "neuroquery-model",
+                "package": f"neuroquery {version('neuroquery')}",
+            },
+        },
+    )
 
     print("Checks")
     check_roundtrip(manifest, mesh_raw)
     size_report()
     if args.plots:
         make_plots(manifest, mesh_raw, atlas_raw)
-        if activity_raw:
-            plot_activities(manifest, activity_raw)
+        plot_activities(manifest, activity_raw)
 
 
 if __name__ == "__main__":
