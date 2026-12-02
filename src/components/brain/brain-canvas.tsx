@@ -17,12 +17,24 @@ import {
   type Hemi,
   type Surface,
 } from "@/lib/brain/load";
-import { createBrainMaterial, setPalette } from "@/lib/brain/material";
+import type { HemiFile } from "@/lib/brain/activities";
+import {
+  colormapTexture,
+  createBrainMaterial,
+  setPalette,
+} from "@/lib/brain/material";
 import { VIEWS, type ViewId } from "@/lib/brain/views";
 
 // Loaded with next/dynamic (no SSR), so three.js only ships on /brain.
 
 export type BrainCanvasProps = {
+  mode: "anatomy" | "activity";
+  /** Activity map to show (activity mode), or null for none. */
+  activity: { id: string; left: HemiFile; right: HemiFile } | null;
+  /** Colour map stops for activation (sRGB hex), from activities.json. */
+  colormap: string[] | null;
+  /** Destrieux key -> readable name, for hover labels in activity mode. */
+  regionNames: Record<string, string>;
   layer: AtlasId;
   surface: Surface;
   selected: string | null;
@@ -36,6 +48,21 @@ export type BrainCanvasProps = {
 
 // Accent (--primary, oklch(0.55 0.26 316)) as sRGB, for the silhouette glow.
 const ACCENT = "#b02bb5";
+
+// Activity maps are small and fetched on demand, once each.
+const mapCache = new Map<string, Promise<Uint8Array>>();
+function fetchMap(file: string) {
+  if (!mapCache.has(file)) {
+    mapCache.set(
+      file,
+      fetch(`/data/brain/${file}`).then(async (r) => {
+        if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+        return new Uint8Array(await r.arrayBuffer());
+      }),
+    );
+  }
+  return mapCache.get(file)!;
+}
 
 export default function BrainCanvas(props: BrainCanvasProps) {
   const [data, setData] = useState<BrainData | null>(null);
@@ -81,7 +108,9 @@ export default function BrainCanvas(props: BrainCanvasProps) {
           dpr={[1, 2]}
           camera={{ fov: 30, near: 5, far: 3000, up: [0, 0, 1] }}
           gl={{ antialias: true, alpha: true }}
-          onPointerMissed={() => props.onSelect(null)}
+          onPointerMissed={() => {
+            if (props.mode === "anatomy") props.onSelect(null);
+          }}
           aria-hidden
         >
           <Scene data={data} {...props} showTooltip={showTooltip} />
@@ -109,6 +138,10 @@ type SceneProps = BrainCanvasProps & {
 
 function Scene({
   data,
+  mode,
+  activity,
+  colormap,
+  regionNames,
   layer,
   surface,
   selected,
@@ -151,12 +184,17 @@ function Scene({
           "aNetwork",
           new THREE.BufferAttribute(h.atlases.yeo7, 1),
         );
+        const n = h.sulc.length;
+        const actA = new THREE.BufferAttribute(new Uint8Array(n), 1, true);
+        const actB = new THREE.BufferAttribute(new Uint8Array(n), 1, true);
+        g.setAttribute("aActA", actA);
+        g.setAttribute("aActB", actB);
         const picking = {
           pial: new THREE.BufferAttribute(h.positions.pial, 3),
           inflated: new THREE.BufferAttribute(h.positions.inflated, 3),
         };
         g.setAttribute("position", picking.pial);
-        return { hemi, geometry: g, picking };
+        return { hemi, geometry: g, picking, actA, actB };
       }),
     [data],
   );
@@ -186,8 +224,50 @@ function Scene({
   useEffect(() => {
     uniforms.uRimColor.value.set(ACCENT);
     uniforms.uRimStrength.value = dark ? 0.55 : 0.12;
+    uniforms.uGlow.value = dark ? 0.35 : 0.1;
     invalidate();
   }, [uniforms, dark, invalidate]);
+
+  useEffect(() => {
+    if (!colormap) return;
+    const previous = uniforms.uColormap.value;
+    uniforms.uColormap.value = colormapTexture(colormap);
+    previous.dispose();
+    invalidate();
+  }, [uniforms, colormap, invalidate]);
+
+  // Crossfade to a new activity map: freeze what is on screen into A, load
+  // the new map into B, then blend A -> B.
+  useEffect(() => {
+    let cancelled = false;
+    const load = activity
+      ? Promise.all(HEMIS.map((h) => fetchMap(activity[h].file)))
+      : Promise.resolve(null);
+    load
+      .then((maps) => {
+        if (cancelled) return;
+        const t = uniforms.uActMix.value;
+        meshes.forEach((m, i) => {
+          const a = m.actA.array as Uint8Array;
+          const b = m.actB.array as Uint8Array;
+          for (let k = 0; k < a.length; k++) {
+            a[k] = Math.round(a[k] + (b[k] - a[k]) * t);
+          }
+          if (maps) b.set(maps[i]);
+          else b.fill(0);
+          m.actA.needsUpdate = true;
+          m.actB.needsUpdate = true;
+        });
+        uniforms.uActMix.value = reducedMotion ? 1 : 0;
+        invalidate();
+      })
+      .catch((err) => console.error(err));
+    return () => {
+      cancelled = true;
+    };
+    // Only a new activity should restart the crossfade.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activity, meshes]);
 
   const indexOf = (atlas: AtlasId, key: string | null) =>
     key ? data.labels[atlas].indexOf(key) : -1;
@@ -208,6 +288,8 @@ function Scene({
     const targets = [
       [uniforms.uInflate, surface === "inflated" ? 1 : 0],
       [uniforms.uAtlasMix, layer === "yeo7" ? 1 : 0],
+      [uniforms.uActivity, mode === "activity" ? 1 : 0],
+      [uniforms.uActMix, 1],
     ] as const;
     let moving = false;
     for (const [u, target] of targets) {
@@ -222,17 +304,36 @@ function Scene({
     if (moving) invalidate();
   });
 
-  const setHover = (key: string | null, x?: number, y?: number) => {
+  const setHover = (key: string | null) => {
     if (key !== hovered.current) {
       hovered.current = key;
-      const index = indexOf(layer, key);
+      const index = mode === "anatomy" ? indexOf(layer, key) : -1;
       uniforms.uHover.value.set(
         layer === "lobes" ? index : -1,
         layer === "yeo7" ? index : -1,
       );
       invalidate();
     }
-    showTooltip(key ? (names[layer][key] ?? null) : null, x, y);
+  };
+
+  // Region under the pointer: the anatomy layer in anatomy mode, the fine
+  // Destrieux region (with its side) in activity mode.
+  const hoverAt = (e: ThreeEvent<PointerEvent>, hemi: Hemi) => {
+    const vertex = pick(e, hemi);
+    const { clientX: x, clientY: y } = e.nativeEvent;
+    let key: string | null = null;
+    let text: string | null = null;
+    if (vertex !== null && mode === "anatomy") {
+      key = data.labels[layer][data.hemis[hemi].atlases[layer][vertex]];
+      text = key ? (names[layer][key] ?? null) : null;
+    } else if (vertex !== null) {
+      const fine = data.labels.destrieux[data.hemis[hemi].destrieux[vertex]];
+      const name = fine ? regionNames[fine] : undefined;
+      key = name ? `${hemi}:${fine}` : null;
+      text = name ? `${name} (${hemi})` : null;
+    }
+    setHover(key);
+    showTooltip(text, x, y);
   };
 
   const pick = (e: ThreeEvent<PointerEvent | MouseEvent>, hemi: Hemi) => {
@@ -250,7 +351,7 @@ function Scene({
         best = v;
       }
     }
-    return data.labels[layer][data.hemis[hemi].atlases[layer][best]] ?? null;
+    return best;
   };
 
   const visible = VIEWS[view.id].hemis;
@@ -269,17 +370,20 @@ function Scene({
           onPointerMove={(e) => {
             e.stopPropagation();
             if (e.pointerType !== "mouse") return;
-            setHover(
-              pick(e, hemi),
-              e.nativeEvent.clientX,
-              e.nativeEvent.clientY,
-            );
+            hoverAt(e, hemi);
           }}
-          onPointerOut={() => setHover(null)}
+          onPointerOut={() => {
+            setHover(null);
+            showTooltip(null);
+          }}
           onClick={(e) => {
             e.stopPropagation();
-            if (e.delta > 4) return; // a drag, not a click
-            const key = pick(e, hemi);
+            if (mode !== "anatomy" || e.delta > 4) return; // drag, not click
+            const vertex = pick(e, hemi);
+            if (vertex === null) return;
+            const key =
+              data.labels[layer][data.hemis[hemi].atlases[layer][vertex]] ??
+              null;
             onSelect(key === selected ? null : key);
           }}
         />

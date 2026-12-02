@@ -40,13 +40,15 @@ export type HemiData = {
   /** 0..255, 255 = deepest sulcus. */
   sulc: Uint8Array;
   atlases: Record<AtlasId, Uint8Array>;
+  /** Fine anatomical labels (Destrieux), for names on hover. */
+  destrieux: Uint8Array;
 };
 
 export type BrainData = {
   faces: Uint16Array;
   hemis: Record<Hemi, HemiData>;
   /** Label key per atlas index (index 0 = no region). */
-  labels: Record<AtlasId, (string | null)[]>;
+  labels: Record<AtlasId | "destrieux", (string | null)[]>;
 };
 
 // Gap between the two hemispheres in the inflated view, in mm.
@@ -90,6 +92,7 @@ export async function loadBrain(): Promise<BrainData> {
       sulc: await u8(mesh.sulc[hemi]),
       lobes: await u8(atlases.lobes[hemi]),
       yeo7: await u8(atlases.yeo7[hemi]),
+      destrieux: await u8(atlases.destrieux[hemi]),
     })),
   ]);
   const raw = { left: perHemi[0], right: perHemi[1] };
@@ -117,14 +120,20 @@ export async function loadBrain(): Promise<BrainData> {
       },
       sulc: r.sulc,
       atlases: { lobes: r.lobes, yeo7: r.yeo7 },
+      destrieux: r.destrieux,
     };
   }
 
-  const labelKeys = (id: AtlasId) => atlases[id].labels.map((l) => l.key);
+  const labelKeys = (id: AtlasId | "destrieux") =>
+    atlases[id].labels.map((l) => l.key);
   return {
     faces,
     hemis,
-    labels: { lobes: labelKeys("lobes"), yeo7: labelKeys("yeo7") },
+    labels: {
+      lobes: labelKeys("lobes"),
+      yeo7: labelKeys("yeo7"),
+      destrieux: labelKeys("destrieux"),
+    },
   };
 }
 
