@@ -81,7 +81,7 @@ export function ActivitySection({
       </p>
 
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Activity"
         className="grid grid-cols-2 gap-1.5"
       >
@@ -91,8 +91,7 @@ export function ActivitySection({
           return (
             <button
               key={a.id}
-              role="radio"
-              aria-checked={active}
+              aria-pressed={active}
               onClick={() => onSelect(a.id)}
               className={cn(
                 "focus-visible:ring-ring flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",

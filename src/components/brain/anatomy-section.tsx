@@ -20,15 +20,14 @@ export function AnatomySection({
   return (
     <div className="flex flex-col gap-5">
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Map"
         className="bg-muted/60 grid grid-cols-2 rounded-full p-1"
       >
         {anatomyLayers.map((l) => (
           <button
             key={l.id}
-            role="radio"
-            aria-checked={layer === l.id}
+            aria-pressed={layer === l.id}
             onClick={() => onLayer(l.id)}
             className={cn(
               "focus-visible:ring-ring rounded-full px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none",

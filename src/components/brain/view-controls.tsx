@@ -24,15 +24,14 @@ export function ViewControls({
   return (
     <div className="border-border/60 bg-background/75 flex flex-wrap items-center gap-2 rounded-2xl border p-1.5 shadow-lg backdrop-blur-md lg:flex-nowrap lg:rounded-full">
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Surface"
         className="bg-muted/60 flex rounded-full p-0.5"
       >
         {SURFACES.map((s) => (
           <button
             key={s.id}
-            role="radio"
-            aria-checked={surface === s.id}
+            aria-pressed={surface === s.id}
             onClick={() => onSurface(s.id)}
             className={cn(
               "focus-visible:ring-ring rounded-full px-3 py-1 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
